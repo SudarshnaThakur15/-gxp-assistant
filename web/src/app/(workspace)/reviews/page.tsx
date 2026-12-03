@@ -28,7 +28,7 @@ async function Inbox({ searchParams }: { searchParams: PageProps<"/reviews">["se
   const me = persona.data.current;
   const nameOf = (id: string) => persona.data.all.find((p) => p.id === id)?.name ?? id;
   if (!me.can_sign) {
-    return <EmptyState>Only a QP reviewer can review and sign. Switch to Elena Marsh (QP reviewer) to see the inbox.</EmptyState>;
+    return <EmptyState>Only a QP reviewer can review and sign. Switch to Damian Larrington (QP reviewer) to see the inbox.</EmptyState>;
   }
   const params = await searchParams;
   if (typeof params.item === "string" && /^\d+$/.test(params.item)) redirect(`/reviews/${params.item}`);

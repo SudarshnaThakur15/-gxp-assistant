@@ -105,7 +105,8 @@ that PQP's approved wording never drifts from one client to the next.
 
 ## Current limits
 
-- **Fictional data.** Clients, products and people are invented. PQP's real SOPs are kept out of the system.
+- **Fictional clients.** Clients, products and the people at the clients are invented; the PQP accounts use PQP's own
+  team. PQP's real SOPs are kept out of the system.
 - **No SME approval yet.** All 77 knowledge packs (66 SOPs, 2 statements of work, the audit pack and 8 training
   topics) are waiting for review, so every output is a draft for consultant review.
 - **Demo hosting.** The API runs on a free hosting plan that sleeps when idle: the first request after a quiet

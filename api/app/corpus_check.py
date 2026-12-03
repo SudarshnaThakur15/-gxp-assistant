@@ -21,6 +21,7 @@ GOLDEN = REPO_ROOT / "eval" / "golden.yaml"
 PERSONA_CLIENTS = {  # the clients each persona may see (api/migrations/009_pqp_tenant.sql)
     "test-consultant-halcyra": {"halcyra"}, "test-consultant-ferrowmoor": {"ferrowmoor"},
     "consultant-halcyra": {"halcyra"}, "consultant-ferrowmoor": {"ferrowmoor"},
+    "consultant-halcyra-2": {"halcyra"}, "consultant-ferrowmoor-2": {"ferrowmoor"},  # 015_pqp_team.sql
     "qp-reviewer": {"halcyra", "ferrowmoor"},
 }
 CITATION = re.compile(r"^(?P<code>[A-Z0-9-]+)@(?P<version>.+?) §(?P<section>\d+(?:\.\d+)*)$")

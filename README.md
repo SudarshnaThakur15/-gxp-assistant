@@ -44,12 +44,12 @@ screen (segregation of duties), and the API enforces the same rules:
 
 | Role | Home | Can do | Sees |
 |---|---|---|---|
-| Consultant (Maya Okafor: Bluefield; Ruth Calder: Kingsley) | Ask: chats like ChatGPT, past chats on the left | Ask questions and follow-ups; send a "not found" question to a team | Only their own questions and their own client's documents; a held answer once the QP reviewer signs it |
-| QP reviewer (Elena Marsh) | Review inbox | Ask, approve or reject held answers with an electronic signature; answer for Quality Assurance and QP Release | Questions from the engagements they cover, including held drafts |
-| Team member (Leo Brandt) | Team input | Answer questions sent to Commercial or Clinical Operations (e.g. pricing, which is deliberately not in the documents) | Only the requests addressed to their teams |
-| Auditor (Owen Price) | Auditor console | Nothing: read-only, cannot ask or sign | Every question, draft and audit entry, automated test runs labelled |
+| Consultant (Andrew Lovell and Emine Cesur: Bluefield; Tatiana Carvalho and Jack Kelly: Kingsley) | Ask: chats like ChatGPT, past chats on the left | Ask questions and follow-ups; send a "not found" question to a team | Only their own questions and their own client's documents; a held answer once the QP reviewer signs it |
+| QP reviewer (Damian Larrington) | Review inbox | Ask, approve or reject held answers with an electronic signature; answer for Quality Assurance and QP Release | Questions from the engagements they cover, including held drafts |
+| Team member (Jack Kelly) | Team input | Answer questions sent to Commercial or Clinical Operations (e.g. pricing, which is deliberately not in the documents) | Only the requests addressed to their teams |
+| Auditor (Emine Cesur) | Auditor console | Nothing: read-only, cannot ask or sign | Every question, draft and audit entry, automated test runs labelled |
 
-All personas are fictional; none is a member of PQP's real team. The earlier NorthBridge CDMO
+Every persona is a member of PQP's own team (`api/migrations/015_pqp_team.sql`); Emine Cesur and Jack Kelly each have a consultant account and a second account for their other role. The clients and their people are fictional. The earlier NorthBridge CDMO
 tenant is inactive (`api/migrations/009_pqp_tenant.sql`): its personas leave the switcher and its
 documents are withdrawn, but its history stays in the append-only audit trail.
 
