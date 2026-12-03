@@ -1,0 +1,15 @@
+code: EU-GMP-CH1
+title: "EudraLex Volume 4, Part I, Chapter 1: Pharmaceutical Quality System"
+version: "2013"
+status: effective
+doc_type: guideline
+effective_date: 2013-01-31
+review_date: null
+owner: European Commission
+tenant: public
+client: null
+confidentiality: public
+regulatory_status: in_force
+jurisdiction: [EU, GB]  # in force before the UK left the EU; Great Britain applies the same text
+source_url: https://health.ec.europa.eu/system/files/2016-11/vol4-chap1_2013-01_en_0.pdf
+retrieved: 2026-11-27

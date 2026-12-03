@@ -1,0 +1,103 @@
+# Master batch record and specification control (taxonomy DC-06), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/master-records.yaml, or an evidence class).
+
+id: DC-06
+title: Master batch record and specification control
+archetype: W
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How specifications, manufacturing formulae, processing and packaging instructions are written from the marketing
+  authorisation, independently checked, approved by the quality unit, and changed only through change control.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- master-records
+rules:
+- master-records
+requirements:
+- master-records
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} writes, checks, approves and changes its specifications and master
+      batch records, so that every batch is made and tested to the approved process.
+    basis:
+    - CH4-4.13
+    - CFR-211.186a
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to specifications for materials and products, and to manufacturing formulae, processing
+      instructions and packaging instructions, for products made at {{sites}}.
+    basis:
+    - CH4-4.19
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rules
+  parent: general
+  title: Rules
+  blocks:
+  - p: >-
+      Each specification and master record is written from the marketing authorisation or technical dossier,
+      prepared and signed by one person, checked independently and signed by a second, and approved and dated
+      by the quality unit before use ({{sop:DC-01}}). Every product, pack size and type has approved packaging
+      instructions.
+    basis:
+    - CH4-4.13
+    - CH4-4.19
+    - CFR-211.186a
+    - CFR-211.160a-spec
+  - p: >-
+      Batch records are issued only from the current approved master. A change to a specification or master
+      record goes through change control and the same check and approval ({{sop:EV-04}}).
+    basis:
+    - CH4-4.20-master
+    - CFR-211.160a-spec
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: Authors, checkers and approvers of specifications and master records are trained in this procedure.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

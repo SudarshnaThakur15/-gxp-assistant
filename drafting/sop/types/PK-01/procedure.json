@@ -1,0 +1,228 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "PK-01.labelling-control",
+ "version": "0.1.0",
+ "sop_type": "PK-01",
+ "title": "Label issuance, reconciliation and line clearance",
+ "note": "The task archetype (T): issue and check printed materials, clear and identify the line, run with on-line checks, reconcile, destroy coded leftovers.",
+ "lanes": [
+  {
+   "id": "sup",
+   "role": "R-PROD",
+   "duties": "Issues printed materials, clears the line and reconciles.",
+   "basis": [
+    "CH5-5.46-issue",
+    "CH5-5.50"
+   ]
+  },
+  {
+   "id": "op",
+   "role": "R-DOER",
+   "duties": "Runs the line and records the on-line checks.",
+   "basis": [
+    "CH5-5.59"
+   ]
+  },
+  {
+   "id": "chk",
+   "role": "R-VERIFIER",
+   "duties": "Checks the line clearance, the materials issued and the reconciliation.",
+   "basis": [
+    "CFR-211.125ab",
+    "CFR-211.130e"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "setup",
+   "title": "Set-up"
+  },
+  {
+   "id": "run",
+   "title": "Packaging"
+  },
+  {
+   "id": "close",
+   "title": "Reconciliation"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "pk.start",
+   "kind": "start",
+   "label": "Packaging scheduled",
+   "lane": "sup",
+   "phase": "setup",
+   "text": "A batch is scheduled for packaging",
+   "basis": [
+    "CH5-5.46-issue"
+   ]
+  },
+  {
+   "id": "pk.issue",
+   "kind": "task",
+   "label": "Issue printed materials",
+   "lane": "sup",
+   "phase": "setup",
+   "text": "Issue the counted printed materials for the batch, and have them checked against the packaging instructions.",
+   "records": [
+    "Issue record"
+   ],
+   "basis": [
+    "CH5-5.46-issue",
+    "CFR-211.125ab"
+   ]
+  },
+  {
+   "id": "pk.clear",
+   "kind": "task",
+   "label": "Clear and identify the line",
+   "lane": "chk",
+   "phase": "setup",
+   "text": "Inspect and clear the line against the checklist, and display the product name and batch number at each station.",
+   "records": [
+    "Line clearance checklist"
+   ],
+   "basis": [
+    "CH5-5.50",
+    "CFR-211.130e",
+    "CH5-5.51"
+   ]
+  },
+  {
+   "id": "pk.run",
+   "kind": "task",
+   "label": "Run with on-line checks",
+   "lane": "op",
+   "phase": "run",
+   "text": "Check printing, code readers and counters at start-up, and carry out and record the on-line checks during the run.",
+   "records": [
+    "On-line check records"
+   ],
+   "basis": [
+    "CH5-5.55",
+    "CH5-5.57",
+    "CH5-5.59"
+   ]
+  },
+  {
+   "id": "pk.recon",
+   "kind": "decision",
+   "label": "Reconciled?",
+   "lane": "sup",
+   "phase": "close",
+   "text": "Reconcile the bulk, the printed materials and the units produced, and decide whether they are within limits.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "No"
+    }
+   ],
+   "records": [
+    "Reconciliation"
+   ],
+   "basis": [
+    "CFR-211.125c",
+    "CH5-5.61"
+   ]
+  },
+  {
+   "id": "pk.investigate",
+   "kind": "subprocess",
+   "label": "Investigate",
+   "lane": "sup",
+   "phase": "close",
+   "calls": [
+    "EV-01"
+   ],
+   "text": "Investigate the discrepancy before the batch is released ({{sop:EV-01}}).",
+   "basis": [
+    "CH5-5.61",
+    "CFR-211.125c"
+   ]
+  },
+  {
+   "id": "pk.destroy",
+   "kind": "task",
+   "label": "Destroy coded leftovers",
+   "lane": "sup",
+   "phase": "close",
+   "text": "Destroy unused batch-coded materials and record it, and return uncoded materials to stock by the documented route.",
+   "records": [
+    "Destruction record"
+   ],
+   "basis": [
+    "CH5-5.62"
+   ]
+  },
+  {
+   "id": "pk.end",
+   "kind": "end",
+   "label": "Packaging closed",
+   "lane": "sup",
+   "phase": "close",
+   "text": "Packaging of the batch is closed",
+   "basis": [
+    "CH5-5.61"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "pk.start",
+   "to": "pk.issue",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "pk.issue",
+   "to": "pk.clear",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "pk.clear",
+   "to": "pk.run",
+   "kind": "sequence"
+  },
+  {
+   "id": "e04",
+   "from": "pk.run",
+   "to": "pk.recon",
+   "kind": "sequence"
+  },
+  {
+   "id": "e05",
+   "from": "pk.recon",
+   "to": "pk.destroy",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e06",
+   "from": "pk.recon",
+   "to": "pk.investigate",
+   "kind": "outcome",
+   "outcome": "no"
+  },
+  {
+   "id": "e07",
+   "from": "pk.investigate",
+   "to": "pk.destroy",
+   "kind": "sequence"
+  },
+  {
+   "id": "e08",
+   "from": "pk.destroy",
+   "to": "pk.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

@@ -1,0 +1,164 @@
+# Questions for the corrective and preventive action SOP (EV-03): its record system (L4), the
+# procedures it hands over to (L3) and its own questions (L6).
+#
+# No regulation prescribes the priorities, deadlines or effectiveness methods below. The defaults are
+# labelled industry practice (P), are NOT validated by a subject matter expert, and policy defaults
+# are only offered: the client must accept or replace each one before a draft can be generated.
+
+questions:
+  - id: capa_system
+    layer: L4
+    group: Systems
+    text: Where are CAPA records kept?
+    help: Named in the procedure steps that create records.
+    type: text
+    profile: systems.capa
+    required: true
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      QS-03: Quality risk management
+      EV-01: Deviation management
+      EV-04: Change control
+      PE-01: Training
+    profile: sop_index
+    required: false
+
+  - id: capa_sources
+    layer: L6
+    group: Scope
+    text: Where can a CAPA come from?
+    help: The default is the list in ICH Q10 3.2.2.
+    type: multi
+    options:
+      complaints: complaints
+      rejections: product rejections
+      nonconformances: non-conformances and deviations
+      recalls: recalls
+      audits: internal and external audits
+      inspections: regulatory inspections and their findings
+      trends: trends from process performance and product quality monitoring
+      management_review: management review
+      risk_assessments: risk assessments
+    required: true
+    default:
+      class: U
+      note: ICH Q10 3.2.2, with management review and risk assessments added as common practice.
+      mode: apply
+      value: [complaints, rejections, nonconformances, recalls, audits, inspections, trends, management_review, risk_assessments]
+
+  - id: capa_priorities
+    layer: L6
+    group: Priority
+    text: Which CAPA priorities does the client use, and what deadlines go with each?
+    type: table
+    columns:
+      - {key: priority, label: Priority, type: text}
+      - {key: criteria, label: Used when, type: text}
+      - {key: due_within, label: Actions completed within, type: text}
+      - {key: effectiveness, label: Effectiveness check, type: text}
+    min_rows: 2
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Industry practice, not SME-validated. Replace with the client's own priorities and deadlines.
+      value:
+        - priority: High
+          criteria: From a critical deviation, a recall, a regulatory commitment or a risk to patients.
+          due_within: 30 calendar days
+          effectiveness: Required, with criteria set in the plan
+        - priority: Medium
+          criteria: From a major deviation, a complaint or an audit finding.
+          due_within: 90 calendar days
+          effectiveness: Required, with criteria set in the plan
+        - priority: Low
+          criteria: Improvements and preventive actions with no current impact on quality.
+          due_within: 180 calendar days
+          effectiveness: As decided by QA when the plan is approved
+
+  - id: effectiveness_methods
+    layer: L6
+    group: Effectiveness
+    text: How may the effectiveness of a CAPA be checked?
+    type: multi
+    options:
+      recurrence: no recurrence of the problem over a defined period
+      trend: trend data showing the expected improvement
+      audit: a follow-up audit or review of the area
+      training: results of training assessments, where the action was training
+      metrics: a quality metric reaching its target
+    required: true
+    default: {value: [recurrence, trend, audit], class: P, mode: apply}
+
+  - id: effectiveness_timing
+    layer: L6
+    group: Effectiveness
+    text: When is the effectiveness of a CAPA checked?
+    type: choice
+    options:
+      planned: at the time set in the CAPA plan
+      three_months: about three months after the last action is completed
+      six_months: about six months after the last action is completed
+    policy: true
+    required: true
+    default: {value: planned, class: P, note: Common practice; long enough for the problem to have recurred.}
+
+  - id: extension_approval
+    layer: L6
+    group: Deadlines
+    text: Who approves an extension to a CAPA due date?
+    type: choice
+    options: {qa: quality assurance, hoq: the Head of Quality}
+    policy: true
+    required: true
+    default: {value: qa, class: P, note: Common practice.}
+
+  - id: closure_approval
+    layer: L6
+    group: Closure
+    text: Who approves the closure of a CAPA?
+    type: choice
+    options:
+      qa: quality assurance
+      owner_and_qa: the CAPA owner's manager and quality assurance
+    policy: true
+    required: true
+    default: {value: qa, class: P, note: Common practice.}
+
+  - id: trend_frequency
+    layer: L6
+    group: Trending
+    text: How often are CAPAs trended?
+    type: choice
+    options: {monthly: every month, quarterly: every quarter}
+    policy: true
+    required: true
+    default: {value: quarterly, class: P, note: Common practice.}
+
+  - id: trend_forum
+    layer: L6
+    group: Trending
+    text: Where are the CAPA trends reported?
+    type: multi
+    options:
+      management_review: management review
+      pqr: the product quality review
+      quality_meeting: the site quality meeting
+    option_when:
+      pqr: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+    required: true
+    default_rule: rules.trend_default
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are CAPA records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

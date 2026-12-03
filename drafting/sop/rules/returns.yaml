@@ -1,0 +1,36 @@
+# Decision tables for returned goods (EV-09).
+
+tables:
+- id: D-01.references
+  hit_policy: collect
+  rules:
+  - when:
+      includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    then:
+      cite:
+      - EU-GMP-CH5
+    basis: EU GMP 5.70
+  - when:
+      all:
+      - includes_any:
+        - answers.markets
+        - - EU
+          - GB
+      - includes:
+        - answers.org_types
+        - distributor
+    then:
+      cite:
+      - EU-GDP
+    basis: EU GDP 6.3
+  - when:
+      includes:
+      - answers.markets
+      - US
+    then:
+      cite:
+      - US-CFR-211
+    basis: 21 CFR 211.204

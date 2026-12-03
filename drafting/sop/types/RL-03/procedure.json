@@ -1,0 +1,71 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "RL-03.imp-release",
+  "version": "0.1.0",
+  "sop_type": "RL-03",
+  "title": "Release and import certification of investigational products",
+  "note": "The status flow archetype (S): QP certification (by the client's QP, or verified for batches certified in a listed country), then release by the sponsor for the authorised trial, then shipping to the trial sites.",
+  "lanes": [
+    {"id": "qp", "role": "R-QP",
+     "duties": "Assesses each batch against its product specification file and certifies it in the register.",
+     "basis": ["ANX13-38", "IMP-8-psf"]},
+    {"id": "qa", "role": "R-QA",
+     "duties": "Releases each certified batch for use in the authorised trial, and records both steps.",
+     "basis": ["ANX13-43", "ANX13-43-consistent"]},
+    {"id": "dist", "role": "R-DIST",
+     "duties": "Ships released batches as the shipping order instructs and keeps the inventory of shipments.",
+     "basis": ["ANX13-44", "ANX13-46"]}
+  ],
+  "phases": [
+    {"id": "certify", "title": "Certification"},
+    {"id": "release", "title": "Release for the trial"},
+    {"id": "ship", "title": "Shipping"}
+  ],
+  "nodes": [
+    {"id": "ir.start", "kind": "start", "label": "Batch ready", "lane": "qa", "phase": "certify",
+     "text": "A batch of investigational product is ready for certification or has been certified elsewhere", "basis": ["P"]},
+    {"id": "ir.assess", "kind": "decision", "label": "Certify?", "lane": "qp", "phase": "certify",
+     "when": {"eq": ["rules.qp_site", true]},
+     "text": "Assess the batch against its product specification file and the trial authorisation, taking account of the principles of Annex 16 ({{sop:RL-02}}), and decide whether to certify it.",
+     "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "No"}],
+     "basis": ["IMP-8-psf", "IMP-8-annex16", "ANX13-38"]},
+    {"id": "ir.certify", "kind": "task", "label": "Certify the batch", "lane": "qp", "phase": "certify",
+     "when": {"eq": ["rules.qp_site", true]},
+     "text": "Certify the batch in {{qp_register}}, keeping the register up to date as operations are carried out.",
+     "records": ["QP certification of the batch"], "basis": ["REG1569-12-register", "REG1569-12-keep", "ANX13-38"]},
+    {"id": "ir.hold", "kind": "task", "label": "Keep in quarantine", "lane": "qa", "phase": "certify",
+     "when": {"eq": ["rules.qp_site", true]},
+     "text": "Keep the batch in quarantine, record why it was not certified, and decide what happens to it ({{sop:CT-01}}).",
+     "records": ["Reason the batch was not certified"], "basis": ["ANX13-38"]},
+    {"id": "ir.not", "kind": "end", "label": "Batch not certified", "lane": "qa", "phase": "certify",
+     "when": {"eq": ["rules.qp_site", true]},
+     "text": "The batch is not certified", "basis": ["ANX13-38"]},
+    {"id": "ir.verify", "kind": "task", "label": "Verify the EU certification", "lane": "qa", "phase": "certify",
+     "when": {"all": [{"eq": ["answers.listed_imports", true]}, {"eq": ["rules.qp_site", false]}]},
+     "text": "For a batch certified in the EU or EEA and going to trial sites in Great Britain, have the QP named on the UK MIA(IMP) verify the written evidence of that certification before the first shipment of the batch.",
+     "records": ["Verification of the listed-country certification"], "basis": ["MHRA-IMP-verify", "MHRA-IMP-evidence"]},
+    {"id": "ir.release", "kind": "task", "label": "Release for the trial", "lane": "qa", "phase": "release",
+     "text": [
+       {"when": {"eq": ["rules.sponsor", true]}, "text": "Release the certified batch for use in the trial only once the trial is authorised and the details the QP considered match what the authorities accepted, and record the release in {{trial_file}}."},
+       {"text": "Where the sponsor has given the release to {{client}} in their agreement, release the certified batch for the trial only once the trial authorisations are in place, and record the release in {{trial_file}}; otherwise pass the certification to the sponsor for release."}
+     ],
+     "records": ["Release for the trial"], "basis": ["ANX13-43", "ANX13-43-consistent", "IMP-8-delegated", "MHRA-IMP-authorised"]},
+    {"id": "ir.ship", "kind": "task", "label": "Ship to trial sites", "lane": "dist", "phase": "ship",
+     "text": "Ship the batch as the shipping order instructs, only to the authorised trial sites and once the decoding arrangements are available there, under conditions that maintain its quality, and record each shipment and its addressee.",
+     "records": ["Shipment inventory"], "basis": ["ANX13-44", "ANX13-45", "ANX13-46", "IMP-8-storage"]},
+    {"id": "ir.end", "kind": "end", "label": "Batch shipped", "lane": "dist", "phase": "ship",
+     "text": "The batch is shipped to the trial sites", "basis": ["ANX13-44"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "ir.start", "to": "ir.assess", "kind": "sequence", "when": {"eq": ["rules.qp_site", true]}},
+    {"id": "e02", "from": "ir.start", "to": "ir.verify", "kind": "sequence", "when": {"eq": ["rules.qp_site", false]}},
+    {"id": "e03", "from": "ir.assess", "to": "ir.certify", "kind": "outcome", "outcome": "yes"},
+    {"id": "e04", "from": "ir.assess", "to": "ir.hold", "kind": "outcome", "outcome": "no"},
+    {"id": "e05", "from": "ir.hold", "to": "ir.not", "kind": "sequence"},
+    {"id": "e06", "from": "ir.certify", "to": "ir.release", "kind": "sequence"},
+    {"id": "e07", "from": "ir.verify", "to": "ir.release", "kind": "sequence"},
+    {"id": "e08", "from": "ir.release", "to": "ir.ship", "kind": "sequence"},
+    {"id": "e09", "from": "ir.ship", "to": "ir.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

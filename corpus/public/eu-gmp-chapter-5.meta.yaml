@@ -1,0 +1,15 @@
+code: EU-GMP-CH5
+title: "EudraLex Volume 4, Part I, Chapter 5: Production"
+version: "2014"
+status: effective
+doc_type: guideline
+effective_date: 2015-03-01
+review_date: null
+owner: European Commission
+tenant: public
+client: null
+confidentiality: public
+regulatory_status: in_force
+jurisdiction: [EU, GB]  # in force before the UK left the EU; Great Britain applies the same text
+source_url: https://health.ec.europa.eu/document/download/4a1fdb4f-6f6f-49c4-b264-8056e5bbe078_en?filename=chapter_5.pdf
+retrieved: 2026-11-27

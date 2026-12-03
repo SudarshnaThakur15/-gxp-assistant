@@ -1,0 +1,113 @@
+# Data integrity incidents (taxonomy EV-12), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/di-incidents.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries `notice`.
+
+id: EV-12
+title: Data integrity incidents
+archetype: C
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a suspected data integrity failure, whether an error, a system failure or deliberate falsification,
+  is reported without fear of blame, contained, classified, investigated across every affected batch and
+  record, notified to the authorities where significant, and corrected through CAPA.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, di-incidents]
+rules: [di-incidents]
+requirements: [di-incidents]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} handles a suspected data integrity failure: how it is reported,
+          contained, investigated and corrected, and when the authorities are told.
+        basis: [ANX11-13-incidents, MHRA-DI-3.9, Q10-3.2.2-di]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies at {{sites}} to any event that could make GMP data incomplete, inaccurate,
+          unattributable or unreliable, on paper or in a computerised system: errors, system failures, missing
+          or altered records, and suspected falsification. Incidents are reported, not only system failures and
+          data errors. Data governance as a whole is set out in {{sop:QS-08}}.
+        basis: [ANX11-13-incidents, P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: reporting
+    parent: general
+    title: Reporting without fear of blame
+    blocks:
+      - p: >-
+          Staff are trained to recognise data integrity failures and are encouraged to report errors, omissions
+          and unexpected results. A concern can be raised {{report_channel}}.
+        basis: [MHRA-DI-6.5-reporting, P]
+      - p: >-
+          Individuals are accountable for what they record and sign, including electronically. Suspected
+          deliberate falsification is handled confidentially, with senior management, apart from the
+          investigation of the data themselves.
+        basis: [CFR-11.10j-di, P]
+
+  - id: classification
+    parent: general
+    title: Classification
+    blocks:
+      - p: Incidents are classified as {{classification}}.
+        basis: [C]
+      - p: >-
+          A significant incident is notified to the competent authority ({{sop:EV-08}}).
+        when: {includes: [answers.markets, GB]}
+        basis: [MHRA-DI-3.9]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: All staff who record or review GMP data are trained in this procedure and in data integrity principles.
+        basis: [MHRA-DI-6.5-reporting, P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

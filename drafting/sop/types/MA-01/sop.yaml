@@ -1,0 +1,145 @@
+# Receipt, quarantine, sampling and release of materials (taxonomy MA-01), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/materials-receipt.yaml, or an evidence class).
+
+id: MA-01
+title: Receipt, quarantine, sampling and release of materials
+archetype: S
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How each delivery of starting and packaging material is checked on receipt, quarantined, labelled, sampled
+  and tested, and released for use or rejected by the quality control department.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- materials-receipt
+rules:
+- materials-receipt
+requirements:
+- materials-receipt
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} receives starting and packaging materials and makes sure that
+      only materials released by quality control are used.
+    basis:
+    - CH5-5.34
+    - CFR-211.80a
+    - CH4-4.22
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to every delivery of starting materials, intermediates and bulk bought in, and
+      primary, secondary and printed packaging materials at {{sites}}. Suppliers are approved under {{sop:AU-02}}.
+    basis:
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QC
+    meaning: Quality control
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: statuses
+  parent: general
+  title: Statuses of a material
+  blocks:
+  - table:
+      id: statuses
+      caption: Statuses of a material and who moves it on
+      header:
+      - Status
+      - Meaning
+      - Moved on by
+      - Next status
+      rows:
+      - cells:
+        - Quarantine
+        - Received, not yet sampled or tested. It cannot be used.
+        - '{{role:R-QC}}'
+        - Released or rejected
+      - cells:
+        - Released
+        - Tested and approved for use until its retest date.
+        - '{{role:R-QC}}, at its retest date'
+        - Quarantine for retest
+      - cells:
+        - Rejected
+        - It cannot be used.
+        - '{{role:R-QA}}'
+        - As decided under {{sop:MA-04}}
+    basis:
+    - CH5-5.5
+    - CFR-211.82b
+    - CH5-5.34
+  - p: Material status is held in {{erp}}, and each container carries a status label.
+    basis:
+    - C
+- id: rules
+  parent: general
+  title: Receipt and release
+  blocks:
+  - p: >-
+      Each delivery is checked against the order and the approved supplier, for container integrity and seals,
+      labels and contamination, and the checks are recorded. Damage or any other problem is investigated, recorded
+      and reported to quality control. Each batch in a delivery is handled separately and given its own receipt
+      number.
+    basis:
+    - CH5-5.3
+    - CH5-5.4
+    - CH5-5.30
+    - CH5-5.31
+    - CH5-5.47
+    - CFR-211.82
+    - CH4-4.22
+  - p: >-
+      Every batch is sampled and tested, at least for identity, before it is released. Results from the approved
+      manufacturer may be used for the other tests. Materials past their retest date are retested before use.
+    basis:
+    - CH5-5.35
+    - CFR-211.122a
+    - CFR-211.87
+    - CH5-5.34
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: Warehouse staff, samplers and quality control staff are trained in this procedure.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

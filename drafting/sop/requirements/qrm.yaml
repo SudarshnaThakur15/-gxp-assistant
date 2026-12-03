@@ -1,0 +1,273 @@
+# Requirements for quality risk management (QS-03). One quote each, word for word from the source
+# (pack_check verifies every quote whose source has a corpus copy). `class`: U universal (all the
+# regimes we cover), R regime-specific. `applies_when` uses the condition grammar over the answers
+# and rule flags; a requirement that applies must be met by at least one included clause or step.
+
+requirements:
+  # --- ICH Q9(R1): applies in every jurisdiction (EU/GB through GMP Part III and Chapter 1, US as FDA guidance)
+  - id: Q9R1-1-not-justify
+    source: ICH-Q9R1
+    locator: "1"
+    quote: >-
+      Quality risk management should not be used in a manner where decisions are made that justify a
+      practice that would otherwise, in accordance with regulations and/or guidance, be deemed
+      unacceptable.
+    class: U
+  - id: Q9R1-3-patient
+    source: ICH-Q9R1
+    locator: "3"
+    quote: >-
+      The evaluation of the risk to quality should be based on scientific knowledge and ultimately link
+      to the protection of the patient.
+    class: U
+  - id: Q9R1-3-commensurate
+    source: ICH-Q9R1
+    locator: "3"
+    quote: >-
+      The level of effort, formality and documentation of the quality risk management process should be
+      commensurate with the level of risk.
+    class: U
+  - id: Q9R1-4.1-team
+    source: ICH-Q9R1
+    locator: "4.1"
+    quote: >-
+      When teams are formed, they should include experts from the appropriate areas (e.g., quality unit,
+      product development, business development, engineering, regulatory affairs, production
+      operations, sales and marketing, supply chain, legal, statistics and clinical) in addition to
+      individuals who are knowledgeable about the quality risk management process.
+    class: U
+  - id: Q9R1-4.1-decision-makers
+    source: ICH-Q9R1
+    locator: "4.1"
+    quote: >-
+      assure that a quality risk management process is defined, deployed and reviewed and that adequate
+      resources and knowledge are available
+    class: U
+  - id: Q9R1-4.1-subjectivity
+    source: ICH-Q9R1
+    locator: "4.1"
+    quote: >-
+      assure that subjectivity in quality risk management activities is managed and minimized, to
+      facilitate scientifically robust risk-based decision-making.
+    class: U
+  - id: Q9R1-4.2-question
+    source: ICH-Q9R1
+    locator: "4.2"
+    quote: >-
+      Define the problem and/or risk question, including pertinent assumptions identifying the potential
+      for risk;
+    class: U
+  - id: Q9R1-4.2-background
+    source: ICH-Q9R1
+    locator: "4.2"
+    quote: >-
+      Assemble background information and/ or data on the potential hazard, harm or human health impact
+      relevant to the risk assessment;
+    class: U
+  - id: Q9R1-4.2-leader
+    source: ICH-Q9R1
+    locator: "4.2"
+    quote: "Identify a leader and necessary resources;"
+    class: U
+  - id: Q9R1-4.2-timeline
+    source: ICH-Q9R1
+    locator: "4.2"
+    quote: >-
+      Specify a timeline, deliverables and appropriate level of decision-making for the risk management
+      process.
+    class: U
+  - id: Q9R1-4.3-assessment
+    source: ICH-Q9R1
+    locator: "4.3"
+    quote: >-
+      Risk assessment consists of the identification of hazards and the analysis and evaluation of risks
+      associated with exposure to those hazards
+    class: U
+  - id: Q9R1-4.3-descriptors
+    source: ICH-Q9R1
+    locator: "4.3"
+    quote: >-
+      risk can be expressed using qualitative descriptors, such as “high”, “medium”, or “low”, which
+      should be defined in as much detail as possible.
+    class: U
+  - id: Q9R1-4.3-evaluation
+    source: ICH-Q9R1
+    locator: "4.3"
+    quote: Risk evaluation compares the identified and analyzed risk against given risk criteria.
+    class: U
+  - id: Q9R1-4.4-purpose
+    source: ICH-Q9R1
+    locator: "4.4"
+    quote: The purpose of risk control is to reduce the risk to an acceptable level.
+    class: U
+  - id: Q9R1-4.4-revisit
+    source: ICH-Q9R1
+    locator: "4.4"
+    quote: >-
+      it might be appropriate to revisit the risk assessment to identify and evaluate any possible change
+      in risk after implementing a risk reduction process.
+    class: U
+  - id: Q9R1-4.4-acceptance
+    source: ICH-Q9R1
+    locator: "4.4"
+    quote: >-
+      This (specified) acceptable level will depend on many parameters and should be decided on a
+      case-by-case basis.
+    class: U
+  - id: Q9R1-4.5-document
+    source: ICH-Q9R1
+    locator: "4.5"
+    quote: >-
+      The output/result of the quality risk management process should be appropriately communicated and
+      documented
+    class: U
+  - id: Q9R1-4.6-mechanism
+    source: ICH-Q9R1
+    locator: "4.6"
+    quote: A mechanism to review or monitor events should be implemented.
+    class: U
+  - id: Q9R1-4.6-frequency
+    source: ICH-Q9R1
+    locator: "4.6"
+    quote: The frequency of any review should be based upon the level of risk.
+    class: U
+  - id: Q9R1-5.1-system
+    source: ICH-Q9R1
+    locator: "5.1"
+    quote: >-
+      The overall approach for determining how much formality to apply during quality risk management
+      activities should be described within the quality system.
+    class: U
+  - id: Q9R1-5.1-resources
+    source: ICH-Q9R1
+    locator: "5.1"
+    quote: >-
+      Resource constraints should not be used to justify the use of lower levels of formality in the
+      quality risk management process.
+    class: U
+  - id: Q9R1-5.1-factors
+    source: ICH-Q9R1
+    locator: "5.1"
+    quote: >-
+      Higher levels of uncertainty, importance or complexity may require more formal quality risk
+      management approaches to manage potential risks and to support effective risk-based
+      decision-making.
+    class: U
+  - id: Q9R1-5.1-embedded
+    source: ICH-Q9R1
+    locator: "5.1"
+    quote: >-
+      One or more parts of the quality risk management process are not performed as stand-alone
+      activities but are addressed within other elements of the quality system
+    class: U
+  - id: Q9R1-5.2-formality
+    source: ICH-Q9R1
+    locator: "5.2"
+    quote: >-
+      Effective risk-based decision-making begins with determining the level of effort, formality and
+      documentation that should be applied during the quality risk management process.
+    class: U
+  - id: Q9R1-5.3-subjectivity
+    source: ICH-Q9R1
+    locator: "5.3"
+    quote: >-
+      All participants involved with quality risk management activities should acknowledge, anticipate,
+      and address the potential for subjectivity.
+    class: U
+  - id: Q9R1-5.3-controls
+    source: ICH-Q9R1
+    locator: "5.3"
+    quote: >-
+      it may be controlled by addressing bias and assumptions, the proper use of quality risk management
+      tools and maximizing the use of relevant data and sources of knowledge
+    class: U
+  - id: Q9R1-5-tools
+    source: ICH-Q9R1
+    locator: "5"
+    quote: Below is a non-exhaustive list of some of these tools
+    class: U
+  - id: Q9R1-6-integrate
+    source: ICH-Q9R1
+    locator: "6"
+    quote: Quality risk management should be integrated into existing operations and documented appropriately.
+    class: U
+  - id: Q9R1-6-training
+    source: ICH-Q9R1
+    locator: "6"
+    quote: >-
+      Training of both industry and regulatory personnel in quality risk management processes provides
+      for greater understanding of decision-making processes and builds confidence in quality risk
+      management outcomes.
+    class: U
+  - id: Q9R1-6.1-availability
+    source: ICH-Q9R1
+    locator: "6.1"
+    quote: >-
+      the level of formality that is applied to those activities may vary (see Section 5.1) and should be
+      commensurate with the level of risk associated with a loss of availability of the product(s).
+    class: U
+    applies_when: {eq: [answers.include_availability, true]}
+  - id: Q9R1-7-decision-maker
+    source: ICH-Q9R1
+    locator: "7"
+    quote: >-
+      Person(s) with the competence and authority to make appropriate and timely quality risk management
+      decisions.
+    class: U
+
+  # --- ICH Q10
+  - id: Q10-1.6.2
+    source: ICH-Q10
+    locator: "1.6.2"
+    quote: Quality risk management is integral to an effective pharmaceutical quality system.
+    class: U
+
+  # --- EU and GB
+  - id: EU-CH1-1.12
+    source: EU-GMP-CH1
+    locator: "1.12"
+    quote: >-
+      Quality risk management is a systematic process for the assessment, control, communication and
+      review of risks to the quality of the medicinal product. It can be applied both proactively and
+      retrospectively.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH1-1.13-ii
+    source: EU-GMP-CH1
+    locator: "1.13 (ii)"
+    quote: >-
+      The level of effort, formality and documentation of the quality risk management process is
+      commensurate with the level of risk
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX11-1
+    source: EU-GMP-ANX11
+    locator: "1"
+    quote: >-
+      Risk management should be applied throughout the lifecycle of the computerised system taking into
+      account patient safety, data integrity and product quality.
+    class: R
+    applies_when: {eq: [rules.computerised, true]}
+  - id: ANX1-scope-qrm
+    source: EU-GMP-ANX1
+    locator: "1 (Scope)"
+    quote: QRM applies to this document in its entirety and will not, normally, be referred to in specific paragraphs.
+    class: R
+    applies_when: {eq: [rules.sterile_manufacture, true]}
+  - id: ANX1-2.2
+    source: EU-GMP-ANX1
+    locator: "2.2"
+    quote: >-
+      Processes, equipment, facilities and manufacturing activities should be managed in accordance with
+      QRM principles to provide a proactive means of identifying, scientifically evaluating and
+      controlling potential risks to quality.
+    class: R
+    applies_when: {eq: [rules.sterile_manufacture, true]}
+  - id: ANX16-3.1
+    source: EU-GMP-ANX16
+    locator: "3.1"
+    quote: >-
+      The impact of the deviation should be assessed in accordance with a quality risk management
+      process using an appropriate approach such as described in Part III of the GMP Guide.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}

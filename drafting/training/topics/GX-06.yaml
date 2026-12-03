@@ -1,0 +1,117 @@
+id: GX-06
+title: Aseptic behaviour, gowning and contamination control
+subtitle: Working in clean areas without contaminating the product
+audience: Staff who enter or work in cleanrooms and controlled areas, and those who support them
+minutes: 60
+status: sme_review
+objectives:
+  - Explain how people are the main source of contamination in a clean area
+  - Gown correctly and keep your gown intact
+  - Move and work in the clean area in a way that protects the product
+  - Know why the contamination control strategy covers more than gowning
+slides:
+  - kind: bullets
+    title: Why behaviour matters
+    bullets:
+      - Sterile products cannot be made safe by testing alone
+      - People shed particles and microorganisms all the time
+      - Your gown, your movements and your discipline are controls, as real as a filter
+      - A small lapse in the clean area can affect a whole batch
+    notes: Ask people how many particles a person sheds; do not quote a number unless you have a source to hand.
+  - kind: rule
+    title: Testing cannot be the only control
+    req: ANX1-2.7
+    means:
+      - A passing end-of-batch test does not prove the batch is sterile
+      - Prevention in the process and the room is what protects the patient
+    notes: This is the logic behind the whole of the sterile products annex.
+  - kind: rule
+    title: A strategy that covers everything
+    req: ANX1-2.3
+    means:
+      - Contamination is controlled by design, procedures, technology and people together
+      - Your behaviour is the organisational and procedural part of that strategy
+      - Where you see a weak point, say so
+    notes: Introduce the term contamination control strategy and ask the group for examples of each type of control.
+  - kind: rule
+    title: Gowning is assessed, and reassessed
+    req: ANX1-7.4
+    means:
+      - Your gowning is checked, visually and with samples, before you are qualified
+      - It is checked again at least every year
+      - If the checks show a problem, you are retrained before you enter again
+    notes: Explain the group's own gowning qualification and requalification arrangements.
+  - kind: steps
+    title: Gowning in the right order
+    steps:
+      - {n: "1", text: "Remove outdoor clothing, jewellery and make-up as the procedure requires.", role: You}
+      - {n: "2", text: "Wash and sanitise your hands.", role: You}
+      - {n: "3", text: "Put on each item of cleanroom clothing in the order set by the procedure, without touching the outside.", role: You}
+      - {n: "4", text: "Check yourself in the mirror: no skin, hair or personal clothing showing.", role: You}
+      - {n: "5", text: "Enter through the airlock and do not re-enter without gowning again.", role: You}
+    notes: The exact order and items depend on the grade of the area. Use the site's own gowning SOP.
+  - kind: columns
+    title: Behaviour in the clean area
+    columns:
+      - heading: Do
+        tone: good
+        items:
+          - Move slowly and deliberately
+          - Keep your hands and arms away from exposed product
+          - Keep to the paths and the airflow
+          - Report a tear, a spill or a dropped item at once
+          - Leave and re-gown if your gown is damaged
+      - heading: Do not
+        tone: bad
+        items:
+          - Talk across open product
+          - Lean over open containers
+          - Touch your face or gown
+          - Bring in paper, pens or personal items
+          - Carry on after a break in your gown
+    notes: Ask each person to name the behaviour they find hardest.
+  - kind: rule
+    title: Illness and open wounds
+    req: CH2-2.17
+    means:
+      - Tell your supervisor if you are unwell, or have an infection or an open wound
+      - You may be moved to other work for a time, which is normal and not a penalty
+    notes: Handle this part with care and make clear that nobody will be blamed.
+  - kind: scenario
+    title: Scenario, the torn glove
+    situation: During a filling operation you notice a small tear in your glove, near the fingertip. The line is running well and a stop would delay the batch.
+    questions:
+      - What do you do now?
+      - Who do you tell?
+      - What happens to the product and the operation?
+    answer: "Stop the operation safely, move away from the product and tell your supervisor. A damaged glove is a breach of control: the area, the product and the operation are assessed under the deviation procedure before anything continues."
+    notes: Stress that stopping early is the right response, not a failure.
+quiz:
+  - q: Why is a sterility test not enough on its own?
+    right: Sterility cannot be assured by testing the finished product alone
+    wrong: [The test is always inaccurate, Tests are too expensive, Regulators do not accept test results]
+    why: Sole reliance should not be placed on a terminal process or finished product test.
+    req: ANX1-2.7
+  - q: How often is gowning competence reassessed?
+    right: At least every year
+    wrong: [Only when you join, Every five years, Only after a failure]
+    why: Aseptic gowning is confirmed by assessment and periodic reassessment at least annually.
+    req: ANX1-7.4
+  - q: You notice a tear in your gown inside the clean area. What do you do?
+    right: Stop, leave the product area and report it
+    wrong: [Finish the task first, Cover it with tape, Ignore it if it is small]
+    why: A damaged gown is a breach in control and must be assessed.
+  - q: Which is part of the contamination control strategy?
+    right: Design, procedures, technology and people
+    wrong: [Testing only, Cleaning only, Gowning only]
+    why: The strategy covers design, procedural, technical and organisational controls and monitoring.
+    req: ANX1-2.3
+  - q: You have a cold on the day you are due in the clean area. What do you do?
+    right: Tell your supervisor before you gown
+    wrong: [Gown up and carry on, Wear an extra mask, Say nothing if you feel fine]
+    why: People with an infectious illness are kept from the work as far as is practicable.
+    req: CH2-2.17
+  - q: How should you move in the clean area?
+    right: Slowly and deliberately
+    wrong: ["Quickly, to spend less time inside", "Normally, as outside", "Whatever is fastest"]
+    why: Fast movement raises particle counts and disturbs the airflow.

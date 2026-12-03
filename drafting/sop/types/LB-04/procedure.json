@@ -1,0 +1,53 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "LB-04.stability",
+  "version": "0.1.0",
+  "sop_type": "LB-04",
+  "title": "Stability programme",
+  "note": "The periodic programme archetype (P): place batches on study under an approved protocol, pull and test at each time point, evaluate against specification and trend, investigate and report, summarise and review.",
+  "lanes": [
+    {"id": "qc", "role": "R-QC",
+     "duties": "Writes the protocols, places batches on study, pulls and tests samples at each time point and evaluates the results.",
+     "basis": ["EU-CH6-6.29", "CFR-211.166a"]},
+    {"id": "qa", "role": "R-QA",
+     "duties": "Approves the protocols, reports confirmed failures and adverse trends, and reviews the programme periodically.",
+     "basis": ["EU-CH6-6.35", "EU-CH6-6.36"]}
+  ],
+  "phases": [
+    {"id": "setup", "title": "Placing batches on study"},
+    {"id": "test", "title": "Testing and evaluation"}
+  ],
+  "nodes": [
+    {"id": "st.start", "kind": "start", "label": "Batch to place", "lane": "qc", "phase": "setup",
+     "text": "A batch is due to be placed on stability: the annual batch, or one after a significant change or deviation", "basis": ["EU-CH6-6.32", "EU-CH6-6.33"]},
+    {"id": "st.protocol", "kind": "task", "label": "Place on study", "lane": "qc", "phase": "setup",
+     "text": "Place the batch on study under the approved protocol, store the samples under the protocol's conditions, and schedule its time points in {{stability_system}}.",
+     "records": ["Stability protocol and placement"], "basis": ["EU-CH6-6.29", "EU-CH6-6.30", "CFR-211.166a"]},
+    {"id": "st.test", "kind": "task", "label": "Pull and test", "lane": "qc", "phase": "test",
+     "text": "Pull the samples at each time point and test them by the protocol's methods ({{sop:LB-01}}).",
+     "records": ["Stability test results"], "basis": ["CFR-211.166a4", "CFR-211.194e"]},
+    {"id": "st.evaluate", "kind": "decision", "label": "Within limits and trend?", "lane": "qc", "phase": "test",
+     "text": "Evaluate the results against the specification and the trend of earlier time points and batches.",
+     "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "OOS or adverse trend"}],
+     "basis": ["EU-CH6-6.35", "Q1-purpose"]},
+    {"id": "st.investigate", "kind": "subprocess", "label": "Investigate and report", "lane": "qa", "phase": "test",
+     "calls": ["EV-05"],
+     "text": "Investigate the result ({{sop:EV-05}}), and report a confirmed failure or significant negative trend affecting batches on the market to the competent authorities ({{sop:EV-08}}).",
+     "records": ["Investigation and notification"], "basis": ["EU-CH6-6.35"]},
+    {"id": "st.summary", "kind": "task", "label": "Update the summary", "lane": "qa", "phase": "test",
+     "text": "Share the results with key personnel and the Qualified Person, update the stability summary, and review it periodically.",
+     "records": ["Stability summary"], "basis": ["EU-CH6-6.34", "EU-CH6-6.36"]},
+    {"id": "st.end", "kind": "end", "label": "Time point complete", "lane": "qa", "phase": "test",
+     "text": "The time point is complete and the summary is current", "basis": ["EU-CH6-6.36"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "st.start", "to": "st.protocol", "kind": "sequence"},
+    {"id": "e02", "from": "st.protocol", "to": "st.test", "kind": "sequence"},
+    {"id": "e03", "from": "st.test", "to": "st.evaluate", "kind": "sequence"},
+    {"id": "e04", "from": "st.evaluate", "to": "st.summary", "kind": "outcome", "outcome": "yes"},
+    {"id": "e05", "from": "st.evaluate", "to": "st.investigate", "kind": "outcome", "outcome": "no"},
+    {"id": "e06", "from": "st.investigate", "to": "st.summary", "kind": "sequence"},
+    {"id": "e07", "from": "st.summary", "to": "st.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

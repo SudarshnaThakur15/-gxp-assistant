@@ -1,0 +1,84 @@
+# Requirements for contamination control strategy (FE-07). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+- id: ANX1-2.3
+  source: EU-GMP-ANX1
+  locator: "2.3"
+  quote: >-
+    A Contamination Control Strategy (CCS) should be implemented across the facility in order to define all
+    critical control points and assess the effectiveness of all the controls (design, procedural, technical
+    and organisational) and monitoring measures employed to manage risks to medicinal product quality and safety.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - eq:
+      - answers.sterile
+      - true
+- id: ANX1-2.3-review
+  source: EU-GMP-ANX1
+  locator: "2.3"
+  quote: >-
+    The CCS should be actively reviewed and, where appropriate, updated and should drive continual improvement
+    of the manufacturing and control methods. Its effectiveness should form part of the periodic management
+    review.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - eq:
+      - answers.sterile
+      - true
+- id: ANX1-2.6
+  source: EU-GMP-ANX1
+  locator: "2.6"
+  quote: >-
+    Changes to the systems in place should be assessed for any impact on the CCS before and after implementation.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - eq:
+      - answers.sterile
+      - true
+- id: ANX1-2.7
+  source: EU-GMP-ANX1
+  locator: "2.7"
+  quote: >-
+    Sole reliance for sterility or other quality aspects should not be placed on any terminal process or finished
+    product test.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - eq:
+      - answers.sterile
+      - true
+- id: CFR-211.113b-ccs
+  source: US-CFR-211
+  locator: 211.113(b)
+  quote: >-
+    Appropriate written procedures, designed to prevent microbiological contamination of drug products purporting
+    to be sterile, shall be established and followed.
+  class: R
+  applies_when:
+    all:
+    - includes:
+      - answers.markets
+      - US
+    - eq:
+      - answers.sterile
+      - true

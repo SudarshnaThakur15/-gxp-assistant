@@ -1,0 +1,89 @@
+# Process validation and ongoing process verification (taxonomy PR-02), knowledge pack v0.1.0.
+id: PR-02
+title: Process validation and ongoing process verification
+archetype: L
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How each manufacturing process is shown to deliver its quality attributes consistently: the protocol with
+  its critical parameters and acceptance criteria, the validation batches, the report, and ongoing process
+  verification through the product's life.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, process-validation]
+rules: [process-validation]
+requirements: [process-validation]
+procedure: procedure.json
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} validates its manufacturing processes and keeps verifying them,
+          so that each process consistently delivers product of the required quality.
+        basis: [ANX15-5.7, CFR-211.110a, CFR-211.100a-pv]
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to the manufacturing and packaging processes for products made at {{sites}} or
+          for {{client}}. Equipment and utilities are qualified first ({{sop:FE-01}}).
+        basis: [P]
+  - id: terms
+    title: Definitions, acronyms and related documents
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CPP, meaning: Critical process parameter}
+      - {term: CQA, meaning: Critical quality attribute}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+  - id: general
+    title: General requirements
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+  - id: approach
+    parent: general
+    title: Approach
+    blocks:
+      - p: >-
+          Processes are validated by {{approach}}. The protocol defines the critical process parameters, the
+          critical quality attributes and their acceptance criteria from development data or documented process
+          knowledge, and records why each parameter is critical or not.
+        basis: [ANX15-5.21, ANX15-5.7, ANX15-5.20, C]
+      - p: >-
+          Whether validation batches may be released to the market is decided in the protocol, before they are
+          made.
+        basis: [ANX15-5.14]
+      - p: >-
+          After validation, product quality and process trends are monitored under an approved ongoing process
+          verification protocol, with statistical tools where appropriate, and reviewed {{opv_review}}
+          ({{sop:QS-04}}).
+        basis: [ANX15-5.29, ANX15-5.31, ANX15-5.32, CFR-211.110a]
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: The people who plan, run or evaluate process validation are trained in this procedure.
+        basis: [P]
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+  - id: history
+    title: History of changes
+    generate: history

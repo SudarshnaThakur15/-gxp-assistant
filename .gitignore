@@ -27,3 +27,12 @@ __pycache__/
 # os / editor
 .DS_Store
 .vscode/
+
+# PQP's real documents: never committed (the repository is public)
+corpus/pqp/internal/*
+!corpus/pqp/internal/README.md
+# PDF and Word files never belong anywhere else in the PQP corpus either
+corpus/pqp/**/*.pdf
+corpus/pqp/**/*.docx
+corpus/pqp/**/*.doc
+corpus/pqp/**/*.xlsx

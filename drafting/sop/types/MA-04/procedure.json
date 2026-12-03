@@ -1,0 +1,204 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "MA-04.rejected",
+ "version": "0.1.0",
+ "sop_type": "MA-04",
+ "title": "Rejected material and destruction",
+ "note": "The status flow archetype (S): label and segregate, decide the disposition, approve, carry it out and record it.",
+ "lanes": [
+  {
+   "id": "wh",
+   "role": "R-DIST",
+   "duties": "Labels and segregates rejected material, and returns or destroys it once approved.",
+   "basis": [
+    "CH5-5.66",
+    "CFR-211.89"
+   ]
+  },
+  {
+   "id": "qa",
+   "role": "R-QA",
+   "duties": "Decides and approves the disposition.",
+   "basis": [
+    "CH5-5.66"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "hold",
+   "title": "Segregation"
+  },
+  {
+   "id": "dispose",
+   "title": "Disposition"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rj.start",
+   "kind": "start",
+   "label": "Material rejected",
+   "lane": "wh",
+   "phase": "hold",
+   "text": "A material or product is rejected, or packaging material becomes obsolete",
+   "basis": [
+    "CH5-5.66",
+    "CH5-5.48"
+   ]
+  },
+  {
+   "id": "rj.segregate",
+   "kind": "task",
+   "label": "Label and segregate",
+   "lane": "wh",
+   "phase": "hold",
+   "text": "Label the material as rejected, move it to the restricted area, and update its status.",
+   "records": [
+    "Rejection record"
+   ],
+   "basis": [
+    "CH5-5.66",
+    "CFR-211.89",
+    "CFR-211.122b"
+   ]
+  },
+  {
+   "id": "rj.decide",
+   "kind": "decision",
+   "label": "Disposition?",
+   "lane": "qa",
+   "phase": "dispose",
+   "text": "Decide and approve the disposition: return to the supplier, reprocessing, or destruction.",
+   "outcomes": [
+    {
+     "id": "destroy",
+     "label": "Destroy"
+    },
+    {
+     "id": "return",
+     "label": "Return"
+    },
+    {
+     "id": "reprocess",
+     "label": "Reprocess"
+    }
+   ],
+   "records": [
+    "Approved disposition"
+   ],
+   "basis": [
+    "CH5-5.66"
+   ]
+  },
+  {
+   "id": "rj.destroy",
+   "kind": "task",
+   "label": "Destroy and record",
+   "lane": "wh",
+   "phase": "dispose",
+   "text": "Have the material destroyed by {{destruction_by}}, and file the certificate of destruction.",
+   "records": [
+    "Certificate of destruction"
+   ],
+   "basis": [
+    "CH5-5.66",
+    "CH5-5.48",
+    "C"
+   ]
+  },
+  {
+   "id": "rj.return",
+   "kind": "task",
+   "label": "Return to supplier",
+   "lane": "wh",
+   "phase": "dispose",
+   "text": "Return the material to the supplier with its documentation, and record the return.",
+   "records": [
+    "Return record"
+   ],
+   "basis": [
+    "CH5-5.66"
+   ]
+  },
+  {
+   "id": "rj.reprocess",
+   "kind": "subprocess",
+   "label": "Reprocess",
+   "lane": "qa",
+   "phase": "dispose",
+   "calls": [
+    "PR-05"
+   ],
+   "text": "Reprocess the material only as approved ({{sop:PR-05}}).",
+   "basis": [
+    "CH5-5.66"
+   ]
+  },
+  {
+   "id": "rj.end",
+   "kind": "end",
+   "label": "Disposition complete",
+   "lane": "wh",
+   "phase": "dispose",
+   "text": "The rejected material is disposed of and recorded",
+   "basis": [
+    "CH5-5.66"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "rj.start",
+   "to": "rj.segregate",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "rj.segregate",
+   "to": "rj.decide",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "rj.decide",
+   "to": "rj.destroy",
+   "kind": "outcome",
+   "outcome": "destroy"
+  },
+  {
+   "id": "e04",
+   "from": "rj.decide",
+   "to": "rj.return",
+   "kind": "outcome",
+   "outcome": "return"
+  },
+  {
+   "id": "e05",
+   "from": "rj.decide",
+   "to": "rj.reprocess",
+   "kind": "outcome",
+   "outcome": "reprocess"
+  },
+  {
+   "id": "e06",
+   "from": "rj.destroy",
+   "to": "rj.end",
+   "kind": "sequence"
+  },
+  {
+   "id": "e07",
+   "from": "rj.return",
+   "to": "rj.end",
+   "kind": "sequence"
+  },
+  {
+   "id": "e08",
+   "from": "rj.reprocess",
+   "to": "rj.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

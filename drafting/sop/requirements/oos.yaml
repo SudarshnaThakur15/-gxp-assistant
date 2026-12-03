@@ -1,0 +1,62 @@
+# Requirements for out-of-specification and out-of-trend investigation (EV-05). One quote each, word
+# for word from the source (pack_check verifies every quote against the corpus copy). `class`:
+# R regime-specific.
+
+requirements:
+  - id: EU-CH6-6.9
+    source: EU-GMP-CH6
+    locator: "6.9"
+    quote: >-
+      Some kinds of data (e.g. tests results, yields, environmental controls) should be recorded in a
+      manner permitting trend evaluation. Any out of trend or out of specification data should be addressed
+      and subject to investigation.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.7-iv
+    source: EU-GMP-CH6
+    locator: "6.7 (iv)"
+    quote: A procedure for the investigation of Out of Specification and Out Of Trend results;
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: CFR-211.192-oos
+    source: US-CFR-211
+    locator: "211.192"
+    quote: >-
+      the failure of a batch or any of its components to meet any of its specifications shall be thoroughly
+      investigated, whether or not the batch has already been distributed. The investigation shall extend to
+      other batches of the same drug product and other drug products that may have been associated with the
+      specific failure or discrepancy. A written record of the investigation shall be made and shall include
+      the conclusions and followup.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.160a-deviation
+    source: US-CFR-211
+    locator: "211.160(a)"
+    quote: >-
+      Any deviation from the written specifications, standards, sampling plans, test procedures, or other
+      laboratory control mechanisms shall be recorded and justified.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: FDA-OOS-solutions
+    source: FDA-OOS
+    locator: "Phase I"
+    quote: Examination of the retained solutions should be performed as part of the laboratory investigation.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: FDA-OOS-invalidate
+    source: FDA-OOS
+    locator: "Phase I"
+    quote: >-
+      In summary, when clear evidence of laboratory error exists, laboratory testing results should be
+      invalidated. When evidence of laboratory error remains unclear, a full-scale OOS investigation should
+      be conducted by the manufacturing firm to determine what caused the unexpected results.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: FDA-OOS-phase2
+    source: FDA-OOS
+    locator: "Phase II"
+    quote: >-
+      A full-scale investigation should include a review of production and sampling procedures and will
+      often include additional laboratory testing.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

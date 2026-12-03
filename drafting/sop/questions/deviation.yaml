@@ -1,0 +1,224 @@
+# Questions for the deviation management SOP (EV-01, with investigation built in): its record system
+# (L4), the procedures it hands over to (L3) and its own questions (L6).
+#
+# No regulation prescribes the classes, deadlines or routing below. The defaults are labelled
+# industry practice (P), are NOT validated by a subject matter expert, and policy defaults are only
+# offered: the client must accept or replace each one before a draft can be generated.
+
+questions:
+  - id: deviation_system
+    layer: L4
+    group: Systems
+    text: Where are deviation records kept?
+    help: Named in the procedure steps that create records.
+    type: text
+    profile: systems.deviation
+    required: true
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      QS-03: Quality risk management
+      EV-03: Corrective and preventive action (CAPA)
+      EV-04: Change control
+      RL-01: Batch record review and disposition
+    profile: sop_index
+    required: false
+
+  - id: other_procedures
+    layer: L6
+    group: Scope
+    text: Which events does the client handle in their own procedures rather than as deviations?
+    help: Each becomes a scope boundary in the procedure, so no event is handled twice.
+    type: multi
+    options:
+      oos: Out-of-specification and out-of-trend laboratory results
+      complaints: Complaints
+      changes: Planned changes
+      temperature: Temperature excursions in storage and transport
+      di_incidents: Data integrity incidents
+    required: false
+    default: {value: [oos, complaints, changes], class: P, note: A common split; the client decides., mode: apply}
+
+  - id: planned_deviations
+    layer: L6
+    group: Scope
+    text: Does the client allow planned deviations?
+    help: >-
+      EU GMP 5.15 says deviations should be avoided as far as possible. Practice differs: some
+      companies approve planned deviations in advance, others route every planned departure through
+      change control.
+    type: choice
+    options:
+      not_allowed: Not allowed; a planned departure goes through change control
+      prior_approval: Allowed only with QA approval before the departure takes place
+    policy: true
+    required: true
+    default: {value: prior_approval, class: P, note: Common practice; confirm with an SME and the client.}
+
+  - id: immediate_actions
+    layer: L6
+    group: Recording
+    text: What immediate actions does the person who finds a deviation take?
+    type: text
+    required: true
+    default:
+      class: P
+      mode: apply
+      value: >-
+        stop the activity if it puts product quality or safety at risk, make the situation safe, and
+        segregate and label the material involved
+  - id: record_deadline
+    layer: L6
+    group: Recording
+    text: How soon after discovery must a deviation be recorded?
+    type: choice
+    options: {d1: one working day, d2: two working days, d3: three working days}
+    policy: true
+    required: true
+    default: {value: d1, class: P, note: Industry practice, not SME-validated.}
+
+  - id: deviation_classes
+    layer: L6
+    group: Classification
+    text: Which classes does the client use, and how is each handled?
+    help: >-
+      Handling "In the deviation record" means the cause and impact are assessed and recorded in the
+      deviation itself; "Full investigation" means a documented root cause analysis.
+    type: table
+    columns:
+      - {key: class, label: Class, type: text}
+      - {key: criteria, label: Criteria, type: text}
+      - {key: handling, label: Handling, type: choice, options: {record: In the deviation record, investigation: Full investigation}}
+      - {key: approved_by, label: Approved by, type: text}
+      - {key: close_within, label: Closed within, type: text}
+    min_rows: 2
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Industry practice, not SME-validated. Replace with the client's own classes and deadlines.
+      value:
+        - class: Minor
+          criteria: A departure with no impact on product quality, patient safety or data integrity.
+          handling: record
+          approved_by: QA
+          close_within: 30 calendar days
+        - class: Major
+          criteria: >-
+            A departure that may affect product quality or data integrity, or a GMP requirement or
+            registered detail, without a risk to patients.
+          handling: investigation
+          approved_by: QA manager
+          close_within: 30 calendar days
+        - class: Critical
+          criteria: A departure that may harm patients, or a serious departure from GMP or the authorisation.
+          handling: investigation
+          approved_by: Head of Quality
+          close_within: 30 calendar days, with management told within one working day
+
+  - id: rca_methods
+    layer: L6
+    group: Investigation
+    text: Which root cause analysis methods may investigators use?
+    type: multi
+    options:
+      five_whys: 5 Whys
+      ishikawa: Cause and effect (Ishikawa) diagrams
+      fault_tree: Fault tree analysis
+      is_is_not: Is / is not analysis
+      change_analysis: Change analysis (what was different this time)
+    required: true
+    default: {value: [five_whys, ishikawa, is_is_not], class: P, mode: apply}
+
+  - id: impact_checks
+    layer: L6
+    group: Investigation
+    text: What does every impact assessment consider?
+    type: multi
+    options:
+      other_batches: other batches of the same product
+      other_products: other products made with the same equipment, materials or process
+      validation: the validated state of the process, equipment or method
+      stability: whether affected batches should be placed on stability
+      registered: the registered details in the marketing or clinical trial authorisation
+      patients: patient safety
+      data: data integrity
+    required: true
+    default:
+      class: P
+      note: Practice built on 21 CFR 211.192 (other batches and products) and EU GMP Annex 16 3.1.
+      mode: apply
+      value: [other_batches, other_products, validation, stability, registered, patients, data]
+
+  - id: release_rule
+    layer: L6
+    group: Batch release
+    text: May a batch affected by an open deviation be released or certified?
+    type: choice
+    options:
+      closed: No affected batch is released or certified until the deviation is closed.
+      assessed: >-
+        An affected batch may be released or certified before the deviation is closed, once the impact
+        assessment concludes there is no impact on its quality and QA has approved that conclusion.
+    policy: true
+    required: true
+    default:
+      value: assessed
+      class: P
+      note: The client and its QP decide. Annex 16 3 lets a QP certify a batch with an unexpected deviation once its impact is assessed.
+
+  - id: extension_approval
+    layer: L6
+    group: Closure
+    text: Who approves an extension to a deviation's due date?
+    type: choice
+    options: {qa: quality assurance, hoq: the Head of Quality}
+    policy: true
+    required: true
+    default: {value: qa, class: P, note: Common practice.}
+
+  - id: contract_giver_notice
+    layer: L6
+    group: Communication
+    text: Which deviations are reported to the contract giver, and how fast?
+    type: text
+    required: true
+    visible_when: {includes: [answers.org_types, contract_manufacturer]}
+    default: {value: as its quality agreement requires, class: C, mode: apply}
+
+  - id: trend_frequency
+    layer: L6
+    group: Trending
+    text: How often are deviations trended?
+    type: choice
+    options: {monthly: every month, quarterly: every quarter}
+    policy: true
+    required: true
+    default: {value: quarterly, class: P, note: Common practice.}
+
+  - id: trend_forum
+    layer: L6
+    group: Trending
+    text: Where are the deviation trends reported?
+    type: multi
+    options:
+      management_review: management review
+      pqr: the product quality review
+      quality_meeting: the site quality meeting
+    option_when:
+      pqr: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+    required: true
+    default_rule: rules.trend_default
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are deviation records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

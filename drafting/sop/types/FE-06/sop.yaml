@@ -1,0 +1,120 @@
+# Environmental monitoring (taxonomy FE-06), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/env-monitoring.yaml, or an evidence class).
+
+id: FE-06
+title: Environmental monitoring
+archetype: P
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How cleanrooms and clean air equipment are monitored for viable and total particles under a documented, risk-based
+  programme, with alert and action levels, trending, investigation of excursions, and use of the results in
+  batch release.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- env-monitoring
+rules:
+- env-monitoring
+requirements:
+- env-monitoring
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} monitors its cleanrooms, so that it knows they stay in the state
+      of control its contamination control strategy relies on.
+    basis:
+    - ANX1-9.1
+    - ANX1-9.4
+    - CFR-211.42-iv
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to the cleanrooms and clean air equipment at {{sites}}: viable and total particle
+      monitoring of air, surfaces and personnel.
+    when:
+      eq:
+      - answers.sterile
+      - true
+    basis:
+    - P
+  - p: >-
+      {{client}} does not make sterile products today, so environmental monitoring of cleanrooms applies only
+      if it starts to.
+    when:
+      not:
+        eq:
+        - answers.sterile
+        - true
+    basis:
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: programme
+  parent: general
+  title: The programme
+  blocks:
+  - p: >-
+      The monitoring programme is documented, part of the contamination control strategy ({{sop:FE-07}}), and
+      based on risk: it sets the locations, frequencies, methods, and alert and action levels for each grade.
+      Alert levels are set so that adverse trends are detected.
+    basis:
+    - ANX1-9.4
+    - ANX1-9.1
+    - ANX1-9.10
+    - CFR-211.42-iv
+  - p: >-
+      Results are trended {{trend_review}}. A result above an action level, or an adverse trend, is investigated
+      as a deviation ({{sop:EV-01}}). Monitoring results are reviewed before batch certification ({{sop:RL-02}}).
+    basis:
+    - ANX1-9.3
+    - ANX1-9.10
+    - C
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: >-
+      Staff who take or read environmental monitoring samples are trained and qualified in this procedure and
+      in aseptic technique.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

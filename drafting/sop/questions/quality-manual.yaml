@@ -1,0 +1,81 @@
+# Questions for the quality manual and quality policy (QS-01): the client's procedures it maps (L3) and
+# its own questions (L6).
+#
+# The quality policy and objectives are the client's own: defaults are only offered (class P) as a
+# starting point, NOT validated by a subject matter expert.
+
+questions:
+  - id: sop_refs
+    layer: L3
+    group: Quality system processes
+    text: Which of the client's procedures carry out each quality system process?
+    help: Leave a row empty if the procedure does not exist yet; the manual then lists it as a gap.
+    type: sop_refs
+    sop_types:
+      QS-02: Management review
+      QS-03: Quality risk management
+      QS-04: Product quality review
+      QS-08: Data governance and data integrity
+      DC-01: Document control
+      PE-01: Training and qualification
+      PE-02: Organisation, job descriptions and delegation
+      EV-01: Deviation management
+      EV-03: Corrective and preventive action (CAPA)
+      EV-04: Change control
+      EV-06: Complaints
+      EV-07: Quality defects and recall
+      AU-01: Self-inspection
+      AU-02: Supplier qualification and monitoring
+      AU-03: Outsourced activities and quality agreements
+      RL-01: Batch record review and disposition
+      RL-02: QP certification and batch release
+    profile: sop_index
+    required: false
+
+  - id: quality_policy
+    layer: L6
+    group: Quality policy
+    text: What is the client's quality policy?
+    help: Set by senior management. It must commit to meeting the regulations that apply and to continual improvement (ICH Q10 2.2).
+    type: text
+    policy: true
+    required: true
+    default:
+      class: P
+      note: A starting point only; senior management words its own policy.
+      value: >-
+        We supply medicines that are safe, effective and of the quality patients and our customers rely on.
+        We meet every regulation that applies to our work, we give our people the training and resources to
+        do so, and we keep improving our quality system.
+
+  - id: objectives
+    layer: L6
+    group: Quality objectives
+    text: How are the quality objectives set and followed?
+    type: choice
+    options:
+      annual: set each year at management review, each with a performance indicator reviewed every quarter
+      plan: set in the annual quality plan, each with a performance indicator reviewed at every management review
+    policy: true
+    required: true
+    default: {value: annual, class: P, note: Common practice.}
+
+  - id: policy_review
+    layer: L6
+    group: Quality policy
+    text: How often are the quality manual and the quality policy reviewed?
+    type: choice
+    options:
+      annual: every year, at management review
+      two_years: at least every two years, and whenever the quality system changes significantly
+    policy: true
+    required: true
+    default: {value: annual, class: P, note: Common practice.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are superseded versions of the manual kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

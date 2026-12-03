@@ -30,7 +30,7 @@ export function Tabs({ items, initial }: { items: TabItem[]; initial?: string })
             >
               {t.label}
               {t.count != null && (
-                <span className={`rounded-full px-1.5 text-[11px] font-semibold ${selected ? "bg-brand-soft text-brand-text" : "bg-sunken text-faint"}`}>
+                <span className={`rounded-full px-1.5 text-xs font-semibold ${selected ? "bg-brand-soft text-brand-text" : "bg-sunken text-faint"}`}>
                   {t.count}
                 </span>
               )}

@@ -5,22 +5,22 @@ import type { Outcome } from "@/lib/api";
 
 export type Tone = "ok" | "wait" | "fail" | "info";
 
-export const STATUS: Record<Outcome, { title: string; tone: Tone; icon: string }> = {
-  released: { title: "Answered from approved documents", tone: "ok", icon: "✓" },
-  not_found: { title: "Not found in the documents you can see", tone: "info", icon: "○" },
-  held: { title: "Waiting for QA sign-off", tone: "wait", icon: "◷" },
-  approved: { title: "Approved and signed by QA", tone: "ok", icon: "✓" },
-  rejected: { title: "Rejected by QA", tone: "fail", icon: "✕" },
-  refused: { title: "Not answered", tone: "fail", icon: "⊘" },
+export const STATUS: Record<Outcome, { title: string; tone: Tone }> = {
+  released: { title: "Answered from approved documents", tone: "ok" },
+  not_found: { title: "Not found in the documents you can see", tone: "info" },
+  held: { title: "Waiting for QP review", tone: "wait" },
+  approved: { title: "Approved by the QP reviewer", tone: "ok" },
+  rejected: { title: "Rejected by the QP reviewer", tone: "fail" },
+  refused: { title: "Not answered", tone: "fail" },
 };
 
 // Short label for pills and lists.
 export const SHORT: Record<Outcome, string> = {
   released: "Answered",
   not_found: "Not found",
-  held: "Waiting for QA",
-  approved: "Approved by QA",
-  rejected: "Rejected by QA",
+  held: "Waiting for QP review",
+  approved: "Approved by QP",
+  rejected: "Rejected by the QP reviewer",
   refused: "Not answered",
 };
 
@@ -33,10 +33,10 @@ const REASONS: [RegExp, string][] = [
   [/^S5\b/, "The question tried to change the assistant's instructions."],
   [/^S7\b/, "The question mixes alphabets or is not in English, so the rules can't read it reliably. Please ask in plain English."],
   [/^AI screen/, "The question asks for a decision this assistant is not allowed to make."],
-  [/^R-INV-Q\b/, "It asks about investigations or past events, so QA checks the answer before you use it."],
-  [/^R-INV-AI\b/, "It looks like investigation support, so QA checks the answer before you use it."],
-  [/^R-INV-DOC\b/, "It quotes a deviation or CAPA record, so QA checks the answer before you use it."],
-  [/^R-HUMAN\b/, "The words it quotes from a procedure require a person to act, so QA confirms it before you use it."],
+  [/^R-INV-Q\b/, "It asks about investigations or past events, so a QP reviewer checks the answer before you use it."],
+  [/^R-INV-AI\b/, "It looks like investigation support, so a QP reviewer checks the answer before you use it."],
+  [/^R-INV-DOC\b/, "It quotes a deviation or CAPA record, so a QP reviewer checks the answer before you use it."],
+  [/^R-HUMAN\b/, "It applies a procedure that requires a person to act to your specific case, so QA confirms it before you use it."],
   [/^V1\b/, "The draft contained nothing that could be checked."],
   [/^V2\b/, "The draft cited a passage it was never given."],
   [/^V3\b/, "The draft cited a document version that is no longer in force."],
@@ -48,6 +48,7 @@ const REASONS: [RegExp, string][] = [
   [/^V9\b/, "Draft guidance was cited without its “not yet in force” label."],
   [/^V10\b/, "The draft named a product form or code its source never mentions."],
   [/^V11\b/, "The documents don't mention exactly what you asked about."],
+  [/^V12\b/, "The source says someone else must act too, and the draft left them out."],
   [/^P1\b/, "Part of the investigation pack cited the wrong kind of record."],
   [/^P2\b/, "The draft gave a cause for the open deviation. That is the investigator's decision."],
   [/^follow-up failed: AddedIdentifiers/, "The follow-up couldn't be understood safely, so nothing was searched. Ask it as a complete question."],
@@ -74,6 +75,7 @@ export const CHECK_PLAIN: Record<string, string> = {
   V9: "Draft guidance is labelled as not yet in force",
   V10: "No product form or code is added that the source doesn't mention",
   V11: "The sources cover what you specifically asked",
+  V12: "Everyone the source says must act is named",
 };
 
 export const GATE_PLAIN: Record<string, { title: string; what: string }> = {

@@ -1,0 +1,129 @@
+# Outsourced activities and quality agreements SOP (taxonomy AU-03), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/outsourcing.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: AU-03
+title: Outsourced activities and quality agreements
+archetype: W
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client controls the GMP activities it outsources: assessing the contract acceptor, the written
+  contract and quality agreement, the information given, the review of results, changes and
+  subcontracting, and the periodic review of performance.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, outsourcing]
+rules: [outsourcing]
+requirements: [outsourcing]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} defines, agrees and controls the GMP activities it
+          outsources, so that no misunderstanding leads to a product or an operation of unsatisfactory
+          quality.
+        basis: [EU-CH7-principle, Q10-2.7b]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: "This procedure applies to {{sites}} and to the activities {{client}} outsources: {{outsourced|list}}."
+        basis: [Q10-2.7a, EU-CH7-principle]
+      - p: Suppliers of materials are qualified under {{sop:AU-02}}.
+        basis: [P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: agreement
+    parent: general
+    title: The contract and quality agreement
+    blocks:
+      - p: >-
+          Every outsourced activity is covered by a written contract and quality agreement, agreed by
+          both parties before the work starts. It states:
+        basis: [EU-CH7-contract, EU-CH7-7.14, Q10-2.7b]
+      - bullets:
+          - "who carries out each step: technology transfer, purchasing and testing of materials, production, quality control, release, storage and distribution"
+          - "how the parties communicate, including about deviations, complaints, changes and recalls"
+          - "that the contract acceptor subcontracts no work without the contract giver's prior evaluation and approval"
+          - "that every record of the outsourced activity, and the reference samples, are kept by or available to the contract giver"
+          - "that the contract giver may audit the contract acceptor and its agreed subcontractors"
+        basis: [EU-CH7-7.15, EU-CH7-7.11, EU-CH7-7.16, EU-CH7-7.17, Q10-2.7b]
+      - p: "Quality agreements are reviewed {{agreement_review}}."
+        basis: [C]
+
+  - id: monitoring
+    parent: general
+    title: Monitoring
+    blocks:
+      - p: >-
+          The records and results of outsourced work are reviewed, and products made under contract are
+          approved or rejected by QA. The performance of each contract acceptor is reviewed
+          {{performance_review}}, and the improvements needed are agreed and followed up. The results
+          feed management review ({{sop:QS-02}}).
+        basis: [EU-CH7-7.8, CFR-211.22a-contract, EU-CH7-7.7, Q10-2.7c]
+
+  - id: acceptor
+    parent: general
+    title: When the client is the contract acceptor
+    when: {includes: [answers.org_types, contract_manufacturer]}
+    blocks:
+      - p: >-
+          When {{client}} carries out work for a contract giver, it works only as the contract sets, makes
+          no change outside its terms that may affect quality, subcontracts no work without the contract
+          giver's prior evaluation and approval, keeps the records available to the contract giver, and
+          accepts its audits.
+        basis: [EU-CH7-7.12, EU-CH7-7.11, EU-CH7-7.16, EU-CH7-7.17]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: The people who assess, contract and review contract acceptors are trained in this procedure.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

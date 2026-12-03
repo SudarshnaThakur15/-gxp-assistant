@@ -1,0 +1,149 @@
+# Batch record review and disposition (taxonomy RL-01), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/batch-review.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+#
+# A status flow (archetype S): quarantine, then approved or rejected. In the EU and GB an approved
+# batch goes on to QP certification (RL-02).
+
+id: RL-01
+title: Batch record review and disposition
+archetype: S
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How each batch's production, packaging and control records are reviewed before it is released, how
+  discrepancies are investigated, and how the quality unit approves or rejects the batch, whether the
+  client makes it or a contract manufacturer does.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, batch-review]
+rules: [batch-review]
+requirements: [batch-review]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} reviews the production, packaging and control records of
+          each batch, and the results of its testing, before deciding whether the batch is approved or
+          rejected.
+        basis: [CFR-211.192-review, EU-CH1-1.9-vi, Q7-6.70]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: This procedure applies to every batch of product made at {{sites}}.
+        when: {eq: [rules.own, true]}
+        basis: [P]
+      - p: >-
+          This procedure applies to every batch made for {{client}} by a contract manufacturer. The
+          contract manufacturer sends, as the quality agreement sets out, {{contract_documents}}.
+        when: {eq: [rules.contract, true]}
+        basis: [CFR-211.22a-contract, P]
+      - p: >-
+          In the EU and Great Britain an approved batch is not released until a Qualified Person has
+          certified it ({{sop:RL-02}}).
+        when: {eq: [rules.eu_gb, true]}
+        basis: [EU-CH1-1.9-vii, EU-CH4-4.27-release]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: API, meaning: Active pharmaceutical ingredient (active substance), when: {eq: [rules.api, true]}}
+      - {term: OOS, meaning: Out of specification}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QC, meaning: Quality control}
+      - {term: QP, meaning: Qualified Person, when: {eq: [rules.eu_gb, true]}}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+    blocks:
+      - p: >-
+          Only QA approves or rejects a batch. This responsibility is not delegated.
+        basis: [CFR-211.22a, Q7-2.22-release]
+
+  - id: statuses
+    parent: general
+    title: Statuses of a batch
+    blocks:
+      - table:
+          id: statuses
+          caption: Statuses of a batch and who moves it on
+          header: [Status, Meaning, Moved on by, Next status]
+          rows:
+            - cells: [Quarantine, "Made, with its records and test results awaiting review. It cannot be used or supplied.", "{{role:R-QA}}, by approving or rejecting it", Approved or rejected]
+            - cells: [Approved, Its records and test results are approved., "The QP, by certifying it ({{sop:RL-02}})", Certified]
+              when: {eq: [rules.eu_gb, true]}
+            - cells: [Approved, Its records and test results are approved., "{{role:R-DIST}}, by releasing it to stock for distribution", Released]
+              when: {eq: [rules.eu_gb, false]}
+            - cells: [Rejected, It cannot be used or supplied., "{{role:R-QA}}", "As decided under {{sop:MA-04}}"]
+        basis: [CFR-211.22a, EU-CH4-4.27-release, P]
+
+  - id: review
+    parent: general
+    title: What the review covers
+    blocks:
+      - p: >-
+          The review covers every production and control record of the batch, including packaging and
+          labelling, and checks it against the approved procedures. It covers the results of the batch's
+          testing against its specifications, including the identity and strength of each active
+          ingredient, and every deviation, investigation and out-of-specification report raised for the
+          batch.
+        basis: [CFR-211.192-review, CFR-211.165a, EU-CH1-1.9-vi, Q7-6.70, Q7-6.72]
+      - p: >-
+          Production may review the records of non-critical steps, following procedures QA has approved.
+          The records of critical steps are always reviewed and approved by QA.
+        when: {eq: [rules.api, true]}
+        basis: [Q7-6.71]
+      - p: >-
+          Any unexplained discrepancy, including a yield outside the limits set in the master record, or a
+          failure to meet a specification is investigated, whether or not the batch has already been
+          distributed. The investigation extends to other batches and products associated with it, and
+          its conclusions and follow-up are recorded ({{sop:EV-01}}).
+        basis: [CFR-211.192-investigate, CFR-211.192-extend]
+      - p: QA reviews each batch record {{review_time}}.
+        basis: [C]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: The people who review batch records are trained in this procedure and in good documentation practice ({{sop:DC-02}}).
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

@@ -1,0 +1,62 @@
+# Requirements for reprocessing (PR-05). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+- id: CH5-5.67
+  source: EU-GMP-CH5
+  locator: "5.67"
+  quote: >-
+    The reprocessing of rejected products should be exceptional. It is only permitted if the quality of the
+    final product is not affected, if the specifications are met and if it is done in accordance with a defined
+    and authorised procedure after evaluation of the risks involved. Record should be kept of the reprocessing.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.68
+  source: EU-GMP-CH5
+  locator: "5.68"
+  quote: >-
+    The recovery of all or part of earlier batches which conform to the required quality by incorporation into
+    a batch of the same product at a defined stage of manufacture should be authorised beforehand.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.69
+  source: EU-GMP-CH5
+  locator: "5.69"
+  quote: >-
+    The need for additional testing of any finished product which has been reprocessed, or into which a recovered
+    product has been incorporated, should be considered by the Quality Control Department.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CFR-211.115a
+  source: US-CFR-211
+  locator: 211.115(a)
+  quote: >-
+    Written procedures shall be established and followed prescribing a system for reprocessing batches that
+    do not conform to standards or specifications and the steps to be taken to insure that the reprocessed
+    batches will conform with all established standards, specifications, and characteristics.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US
+- id: CFR-211.115b
+  source: US-CFR-211
+  locator: 211.115(b)
+  quote: Reprocessing shall not be performed without the review and approval of the quality control unit.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US

@@ -1,0 +1,23 @@
+# Decision tables for dispensing (MA-03).
+
+tables:
+- id: D-01.references
+  hit_policy: collect
+  rules:
+  - when:
+      includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    then:
+      cite:
+      - EU-GMP-CH5
+    basis: EU GMP 5.11 and 5.34 to 5.39
+  - when:
+      includes:
+      - answers.markets
+      - US
+    then:
+      cite:
+      - US-CFR-211
+    basis: 21 CFR 211.101

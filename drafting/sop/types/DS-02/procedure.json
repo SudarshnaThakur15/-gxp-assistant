@@ -1,0 +1,159 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "DS-02.transport",
+ "version": "0.1.0",
+ "sop_type": "DS-02",
+ "title": "Transport and temperature control",
+ "note": "The task archetype (T): plan by route risk, pack in qualified packaging, brief the carrier, ship with monitoring, check on arrival.",
+ "lanes": [
+  {
+   "id": "desp",
+   "role": "R-DIST",
+   "duties": "Plans, packs and despatches shipments, and checks the monitoring record.",
+   "basis": [
+    "GDP-9.2",
+    "GDP-9.4-qualified"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "ship",
+   "title": "Shipment"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "tr.start",
+   "kind": "start",
+   "label": "Order to ship",
+   "lane": "desp",
+   "phase": "ship",
+   "text": "An order is ready to ship",
+   "basis": [
+    "GDP-9.1"
+   ]
+  },
+  {
+   "id": "tr.plan",
+   "kind": "task",
+   "label": "Plan the shipment",
+   "lane": "desp",
+   "phase": "ship",
+   "text": "Choose the route, the packaging or vehicle and the monitoring from the route risk assessment and the product's storage conditions.",
+   "basis": [
+    "GDP-9.2-routes",
+    "GDP-9.1",
+    "ANX15-6.2-6.3"
+   ]
+  },
+  {
+   "id": "tr.pack",
+   "kind": "task",
+   "label": "Pack and brief the carrier",
+   "lane": "desp",
+   "phase": "ship",
+   "text": "Pack in the qualified configuration with a monitor, label the containers, and give the carrier the transport conditions.",
+   "records": [
+    "Despatch record"
+   ],
+   "basis": [
+    "GDP-9.4-qualified",
+    "GDP-9.2-third",
+    "ANX15-6.4"
+   ]
+  },
+  {
+   "id": "tr.check",
+   "kind": "decision",
+   "label": "Conditions kept?",
+   "lane": "desp",
+   "phase": "ship",
+   "text": "Check the monitoring record and the delivery confirmation, and decide whether the storage conditions were kept.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "Excursion"
+    }
+   ],
+   "records": [
+    "Monitoring record"
+   ],
+   "basis": [
+    "GDP-9.2",
+    "ANX15-6.4",
+    "CFR-211.150b"
+   ]
+  },
+  {
+   "id": "tr.excursion",
+   "kind": "subprocess",
+   "label": "Handle the excursion",
+   "lane": "desp",
+   "phase": "ship",
+   "calls": [
+    "EV-11"
+   ],
+   "text": "Handle the excursion ({{sop:EV-11}}).",
+   "basis": [
+    "GDP-9.2"
+   ]
+  },
+  {
+   "id": "tr.end",
+   "kind": "end",
+   "label": "Delivered",
+   "lane": "desp",
+   "phase": "ship",
+   "text": "The shipment is delivered within its conditions, or its excursion handled",
+   "basis": [
+    "GDP-9.2"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "tr.start",
+   "to": "tr.plan",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "tr.plan",
+   "to": "tr.pack",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "tr.pack",
+   "to": "tr.check",
+   "kind": "sequence"
+  },
+  {
+   "id": "e04",
+   "from": "tr.check",
+   "to": "tr.end",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e05",
+   "from": "tr.check",
+   "to": "tr.excursion",
+   "kind": "outcome",
+   "outcome": "no"
+  },
+  {
+   "id": "e06",
+   "from": "tr.excursion",
+   "to": "tr.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

@@ -1,0 +1,134 @@
+id: GX-02
+title: Data integrity
+subtitle: Keeping records complete, trustworthy and traceable
+audience: All staff who create, review or approve GxP records, paper or electronic
+minutes: 60
+status: sme_review
+objectives:
+  - Explain why trustworthy data matters for patients and for the business
+  - Apply the ALCOA+ principles to the records you make
+  - Recognise common data integrity failures in paper and electronic systems
+  - Know what to do and who to tell when you see one
+slides:
+  - kind: bullets
+    title: Why data integrity matters
+    bullets:
+      - Decisions about a batch, a test or a shipment rest on records
+      - If the record cannot be trusted, the decision cannot be trusted
+      - Regulators treat unreliable data as a serious failure, not a paperwork error
+      - Integrity applies to every record, on paper or on a screen
+    notes: Ask what decisions in the group's area depend on a record being right.
+  - kind: rule
+    title: The organisation is responsible for its data
+    req: MHRA-DI-3.1
+    means:
+      - Data integrity is part of how the company runs, not a task for one department
+      - Every person who handles a record has a part in it
+    notes: This is from the MHRA guidance. Senior management own the arrangements and staff apply them.
+  - kind: rule
+    title: ALCOA, the five attributes of good data
+    req: MHRA-DI-6.4
+    means:
+      - "**A**ttributable: who did it and when"
+      - "**L**egible: it can be read, now and later"
+      - "**C**ontemporaneous: recorded at the time"
+      - "**O**riginal: the first record, or a true copy"
+      - "**A**ccurate: it reflects what really happened"
+    notes: Take the five letters one at a time and ask for an example of a record that fails each.
+  - kind: rule
+    title: The "plus" in ALCOA+
+    req: MHRA-DI-3.10
+    means:
+      - "**Complete**: nothing is missing, including repeat and failed results"
+      - "**Consistent**: the same sequence and timestamps throughout"
+      - "**Enduring**: it lasts as long as it must be kept"
+      - "**Available**: it can be found when someone needs it"
+    notes: The MHRA text names these four as outcomes of good data governance.
+  - kind: columns
+    title: What good and poor records look like
+    columns:
+      - heading: Good record
+        tone: good
+        items:
+          - Signed and dated by the person who did the work
+          - Made at the time, in indelible ink or in the system
+          - Corrections keep the original visible, with a reason
+          - Every result is kept, including failed or repeated ones
+      - heading: Poor record
+        tone: bad
+        items:
+          - Pre-dated, back-dated or signed for someone else
+          - Written on scrap paper to copy later
+          - Over-written, or removed with correction fluid
+          - Results run again until one passes, with the others not kept
+    notes: Ask which of these the group has seen. The aim is recognition, not blame.
+  - kind: rule
+    title: Audit trails tell the story behind the data
+    req: MHRA-DI-6.13
+    means:
+      - An audit trail shows who did what, when and why
+      - Do not switch off, bypass or work around an audit trail
+      - Reviewers look at the audit trail as part of reviewing the record
+    notes: Explain that the audit trail is one of the main ways a reviewer can see what happened to a result.
+  - kind: rule
+    title: Controls are needed on paper as well
+    req: MHRA-DI-3.7
+    means:
+      - Moving from paper to a computer, or back, does not remove the need for controls
+      - A printout of an electronic result does not replace the electronic record
+    notes: Ask what controls the group has on paper forms such as numbered pages and issued books.
+  - kind: rule
+    title: A weakness is put right across the whole system
+    req: MHRA-DI-3.8
+    means:
+      - Report a suspected data integrity issue to your supervisor or Quality straight away
+      - Do not try to put it right yourself by changing or deleting a record
+      - The fix looks at every activity and system that could have the same weakness
+    notes: Cover the company's route for raising a concern and say it can be used without fear of blame for honest reporting.
+  - kind: scenario
+    title: Scenario, the passing result
+    situation: A test result is just outside its limit. A colleague suggests running the sample again, and keeping only the second result if it passes.
+    questions:
+      - What is wrong with this?
+      - What should happen to the first result?
+      - Who decides whether the first result was valid?
+    answer: Every result is part of the record. A result is not set aside because it is unwelcome. The out-of-specification procedure decides, through an investigation, whether the first result was valid.
+    notes: Link to the out-of-specification procedure. Stress that testing into compliance is a serious failure.
+  - kind: scenario
+    title: Scenario, the shared login
+    situation: A colleague is on leave and a task needs their login. Another team member says it is fine to use it just this once.
+    questions:
+      - What is wrong with this?
+      - What should the team do?
+      - Which of the ALCOA attributes fails?
+    answer: A record signed in someone else's name cannot be attributed to the person who did the work. Ask the system owner for access for the right person, and do not share logins.
+    notes: Attributable fails first. Contemporaneous and accurate may fail too.
+quiz:
+  - q: What does the A in ALCOA stand for first?
+    right: Attributable
+    wrong: [Approved, Automatic, Available]
+    why: Attributable means it is clear who did the work and when.
+    req: MHRA-DI-6.4
+  - q: You made a handwritten entry and spotted a mistake. What do you do?
+    right: Cross it through so the original can be read, sign and date it, and give a reason where appropriate
+    wrong: [Use correction fluid, Write over the entry, Tear out the page and start again]
+    why: An alteration is signed and dated and must permit the original information to be read.
+    req: EU-CH4-4.9
+  - q: What does an audit trail record?
+    right: Who did what, when and why
+    wrong: [Only who logged in, Only the final result, Only deleted items]
+    why: An audit trail allows the history of the record to be reconstructed, including the who, what, when and why.
+    req: MHRA-DI-6.13
+  - q: A system is replaced by paper forms for a week. What happens to data integrity controls?
+    right: They are still needed
+    wrong: [They are not needed on paper, They are needed only for the electronic system, They are needed only after the week]
+    why: Moving between paper and electronic systems does not remove the need for appropriate controls.
+    req: MHRA-DI-3.7
+  - q: Which of these is a data integrity failure?
+    right: Running a test again and keeping only the result that passes
+    wrong: [Signing a record with your own name, Keeping all results from a test, Recording a result at the time of testing]
+    why: All results, including failed and repeated ones, belong in the record.
+  - q: You suspect a colleague has back-dated a record. What do you do?
+    right: Tell your supervisor or Quality straight away
+    wrong: [Correct the date yourself, Say nothing unless asked, Confront the colleague first]
+    why: A suspected data integrity issue is reported so that it can be investigated properly.

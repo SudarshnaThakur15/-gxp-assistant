@@ -1,0 +1,60 @@
+# Client register for document drafting.
+#
+# Synthetic: fictional companies, people and addresses written for this demo, consistent with the
+# demo library (corpus/pqp/halcyra, corpus/pqp/ferrowmoor). In use, PQP approves every entry; the
+# assistant copies these values word for word, never writes them, and a person confirms each one
+# in every document before it can be generated.
+
+notice: Fictional clients, people and addresses, written for this demo.
+
+pqp:
+  legal_name: PQP Operations Ltd
+  contact_name: Leo Brandt
+  contact_email: leo.brandt@pqp.example
+  signatory_name: Leo Brandt
+  signatory_title: Commercial and Clinical Operations lead
+
+clients:
+  halcyra:
+    legal_name: Bluefield Therapeutics, Inc.
+    short_name: Bluefield
+    description: >-
+      Client is a clinical-stage biotechnology company in Boston, Massachusetts, developing BLF-201,
+      an adeno-associated virus gene therapy for an inherited retinal dystrophy, in trial BLF-201-102
+      at UK sites.
+    contact_name: Dana Whitfield
+    contact_title: Director of Quality Assurance
+    contact_email: dana.whitfield@bluefield.example
+    invoice_email: payables@bluefield.example
+    ap_contact: Marcus Lee, Accounts Payable Manager
+    signatory_name: Dana Whitfield
+    signatory_title: Director of Quality Assurance
+    agreement:
+      type: msa
+      reference: Master Consultancy Agreement dated 3 March 2026
+    sites:
+      - name: Ashford Biomanufacturing, Inc.
+        address: Ashford Park, Building 2, Durham, North Carolina, USA
+      - name: Riverside Cold Chain Ltd
+        address: Riverside Park, Unit 7, Northampton, United Kingdom
+
+  ferrowmoor:
+    legal_name: Kingsley Pharma Services Ltd
+    short_name: Kingsley
+    description: >-
+      Client is a UK contract manufacturer that fills sterile injectable products on an aseptic
+      filling line, including a product supplied to the US market.
+    contact_name: Priya Sandhu
+    contact_title: Head of Quality
+    contact_email: priya.sandhu@kingsley.example
+    invoice_email: invoices@kingsley.example
+    ap_contact: Kingsley Finance team
+    signatory_name: Priya Sandhu
+    signatory_title: Head of Quality
+    agreement:
+      type: standalone
+    sites:
+      - name: Waldberg Glass GmbH
+        address: Waldberg Park 4, Wertheim, Germany
+      - name: Seaview Sterilisation Services Ltd
+        address: Seaview Works, Hull, United Kingdom

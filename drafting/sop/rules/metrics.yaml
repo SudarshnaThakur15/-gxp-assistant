@@ -1,0 +1,36 @@
+# Decision tables for quality metrics and trending (QS-05). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-QM.maker
+    hit_policy: first
+    rules:
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer, qc_lab]]}
+        then: {set: {maker: true}}
+        basis: The client makes or tests products, so process and product data are among its metrics (ICH Q10 3.2.1)
+      - when: {}
+        then: {set: {maker: false}}
+
+  # The metrics offered: what every client has, plus process and product measures for a site that makes
+  # or tests products.
+  - id: D-QM.metrics
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {metrics_default: [deviations, capa, complaints, changes, audits, training]}}
+        basis: Feedback from every quality process (ICH Q10 3.2.1(e); EU GMP 8.19)
+      - when: {eq: [rules.maker, true]}
+        then: {add: {metrics_default: [rejections, oos, right_first_time]}}
+        basis: Process performance and product quality (ICH Q10 3.2.1(c))
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q10]}
+        basis: ICH Q10 2.3(e) and 3.2.1
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH8]}
+        basis: EU GMP 8.19
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.maker, true]}]}
+        then: {cite: [EU-GMP-CH1]}
+        basis: EU GMP 1.4(viii) and (ix)

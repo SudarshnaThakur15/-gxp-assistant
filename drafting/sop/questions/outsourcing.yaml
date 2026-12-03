@@ -1,0 +1,64 @@
+# Questions for the outsourced activities SOP (AU-03): the procedures it hands over to (L3) and its own
+# questions (L6).
+#
+# No regulation prescribes the review frequencies below. The defaults are labelled industry practice
+# (P), are NOT validated by a subject matter expert, and policy defaults are only offered.
+
+questions:
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      AU-02: Supplier qualification and monitoring
+      EV-04: Change control
+      QS-02: Management review
+    profile: sop_index
+    required: false
+
+  - id: outsourced
+    layer: L6
+    group: Scope
+    text: Which GMP activities does the client outsource?
+    type: multi
+    options:
+      manufacturing: manufacturing
+      testing: testing
+      packaging: packaging and labelling
+      storage_distribution: storage and distribution
+      clinical_supply: clinical supply and its distribution to trial sites
+      services: services such as calibration, maintenance, pest control and computerised systems
+    required: true
+    default_rule: rules.outsourced_default
+
+  - id: performance_review
+    layer: L6
+    group: Monitoring
+    text: How often is each contract acceptor's performance reviewed?
+    type: choice
+    options: {annual: every year, risk_based: at a frequency set by the risk of the activity, and at least every two years}
+    policy: true
+    required: true
+    default: {value: annual, class: P, note: Common practice.}
+
+  - id: agreement_review
+    layer: L6
+    group: Agreements
+    text: When are quality agreements reviewed?
+    type: choice
+    options:
+      two_years: every two years, and whenever the arrangements change
+      three_years: every three years, and whenever the arrangements change
+    policy: true
+    required: true
+    default: {value: two_years, class: P, note: Common practice.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are contracts, quality agreements and their reviews kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

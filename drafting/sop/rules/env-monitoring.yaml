@@ -1,0 +1,31 @@
+# Decision tables for environmental monitoring (FE-06).
+
+tables:
+- id: D-01.references
+  hit_policy: collect
+  rules:
+  - when:
+      all:
+      - includes_any:
+        - answers.markets
+        - - EU
+          - GB
+      - eq:
+        - answers.sterile
+        - true
+    then:
+      cite:
+      - EU-GMP-ANX1
+    basis: Annex 1 section 9
+  - when:
+      all:
+      - includes:
+        - answers.markets
+        - US
+      - eq:
+        - answers.sterile
+        - true
+    then:
+      cite:
+      - US-CFR-211
+    basis: 21 CFR 211.42(c)(10)

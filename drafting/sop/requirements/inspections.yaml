@@ -1,0 +1,66 @@
+# Requirements for hosting regulatory inspections and client audits (QS-07, with AU-04). One quote each,
+# word for word from the source (pack_check verifies every quote against the corpus copy). `class`:
+# U universal, R regime-specific. Most of how an inspection is hosted is industry practice (P).
+
+requirements:
+  - id: Q10-3.2.4-inspections
+    source: ICH-Q10
+    locator: "3.2.4 (a)(1)"
+    quote: >-
+      The results of regulatory inspections and findings, audits and other assessments, and commitments
+      made to regulatory authorities;
+    class: U
+  - id: Q7-2.18
+    source: ICH-Q7
+    locator: "2.18"
+    quote: >-
+      Procedures should exist for notifying responsible management in a timely manner of regulatory
+      inspections, serious GMP deficiencies, product defects and related actions
+    class: U
+    applies_when: {eq: [rules.api, true]}
+  - id: CFR-211.180c
+    source: US-CFR-211
+    locator: "211.180(c)"
+    quote: >-
+      All records required under this part, or copies of such records, shall be readily available for
+      authorized inspection during the retention period at the establishment where the activities described
+      in such records occurred. These records or copies thereof shall be subject to photocopying or other
+      means of reproduction as part of such inspection.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.180f
+    source: US-CFR-211
+    locator: "211.180(f)"
+    quote: >-
+      Procedures shall be established to assure that the responsible officials of the firm, if they are not
+      personally involved in or immediately aware of such actions, are notified in writing of any
+      investigations conducted under §§ 211.198, 211.204, or 211.208 of these regulations, any recalls,
+      reports of inspectional observations issued by the Food and Drug Administration, or any regulatory
+      actions relating to good manufacturing practices brought by the Food and Drug Administration.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: EU-CH7-7.13
+    source: EU-GMP-CH7
+    locator: "7.13"
+    quote: >-
+      The Contract Acceptor should understand that outsourced activities, including contract analysis, may
+      be subject to inspection by the competent authorities.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.acceptor, true]}]}
+  - id: EU-CH7-7.17-audit
+    source: EU-GMP-CH7
+    locator: "7.17"
+    quote: >-
+      The Contract should permit the Contract Giver to audit outsourced activities, performed by the
+      Contract Acceptor or his mutually agreed subcontractors
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.acceptor, true]}]}
+  - id: REG1569-13-4
+    source: EU-REG-2017-1569
+    locator: "Article 13(4)"
+    quote: >-
+      The party to whom the operations are outsourced shall comply with the principles and guidelines of
+      good manufacturing practice applicable to the operations concerned and shall submit to inspections
+      carried out by the competent authority pursuant to Article 63(4) of Regulation (EU) No 536/2014.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.acceptor, true]}]}

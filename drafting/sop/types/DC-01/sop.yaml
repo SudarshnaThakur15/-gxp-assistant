@@ -1,0 +1,193 @@
+# Document control SOP (taxonomy DC-01), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/document-control.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: DC-01
+title: Document control
+archetype: W
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client writes, reviews, approves, issues, reviews periodically and withdraws its controlled
+  documents, with training before each takes effect and an inventory of every document.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, document-control]
+rules: [document-control]
+requirements: [document-control]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} prepares, reviews, approves, issues, keeps up to date
+          and withdraws the documents of its quality management system, so that everyone works to the
+          current approved version.
+        basis: [EU-CH4-4.1-types, EU-CH4-4.2-care, EU-CH4-4.5-review, CFR-211.22d]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}} and to every type of controlled document in
+          {{ref:table.doc_types}}, whether paper, electronic or hybrid.
+        basis: [EU-CH4-4.1-types, EU-CH4-4.1-media]
+      - p: >-
+          Recording data in documents is covered by good documentation practice ({{sop:DC-02}}), and
+          keeping records by the record retention procedure ({{sop:DC-03}}).
+        basis: [P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: types
+    parent: general
+    title: Document types
+    blocks:
+      - p: >-
+          Every type of controlled document is defined below, with who approves it and how often it is
+          reviewed. Documents are used only as their type allows.
+        basis: [EU-CH4-4.1-types]
+      - table: {id: doc_types, from: doc_types, caption: Controlled document types}
+        basis: [C]
+
+  - id: numbering
+    parent: general
+    title: Identification and versions
+    blocks:
+      - p: "{{numbering}}"
+        basis: [EU-CH4-4.3-unique, C]
+      - p: >-
+          Every document shows its number, version, effective date and approval. Its content is
+          unambiguous.
+        basis: [EU-CH4-4.3-unique]
+
+  - id: content
+    parent: general
+    title: Content and style
+    blocks:
+      - p: >-
+          Documents are prepared from the current template for their type, laid out in order and easy to
+          check. Procedures and instructions are written in an imperative style: they say what to do.
+        basis: [EU-CH4-4.4-style, EU-CH4-4.2-care]
+      - p: >-
+          Documents are not handwritten. Where data are to be entered, enough space is provided for
+          them. Templates, forms and master documents are themselves controlled ({{sop:DC-04}}).
+        basis: [EU-CH4-4.6-handwritten, EU-CH4-4.1-electronic]
+
+  - id: approval
+    parent: general
+    title: Review and approval
+    blocks:
+      - p: >-
+          Before approval, each new or revised document is reviewed by {{reviewers}}. It is then
+          approved, signed and dated by the persons named for its type in {{ref:table.doc_types}}.
+        basis: [EU-CH4-4.3-approve, EU-CH4-4.2-care, CFR-211.100a]
+      - p: >-
+          QA approves or rejects every procedure and specification that affects the identity, strength,
+          quality or purity of a product.
+        when: {eq: [rules.us, true]}
+        basis: [CFR-211.22c]
+      - p: >-
+          Documents approved in {{dms_system}} are signed electronically. Each electronic signature has
+          the same effect as a handwritten one, is permanently linked to its document, and records the
+          date and time it was applied.
+        when: {eq: [rules.computerised, true]}
+        basis: [ANX11-14, ANX11-14-b, P]
+
+  - id: effective
+    parent: general
+    title: Training and effective date
+    blocks:
+      - p: >-
+          The effective date of each document is set {{effective_date}}. Everyone who follows the
+          document is trained on it before that date, {{training_method}} ({{sop:PE-01}}).
+        basis: [EU-CH4-4.3-unique, EU-CH1-1.8-v, CFR-211.25a]
+
+  - id: distribution
+    parent: general
+    title: Distribution and copies
+    blocks:
+      - p: "Within {{dms_system}}, {{copies}}."
+        basis: [EU-CH4-4.2-care, C]
+      - p: >-
+          Copies are made only from the approved master, in a way that cannot introduce errors. When a
+          new version takes effect, the previous version is withdrawn from every place it was used.
+        basis: [EU-CH4-4.2-reproduction]
+
+  - id: periodic
+    parent: general
+    title: Periodic review
+    blocks:
+      - p: >-
+          Each document is reviewed by the date set for its type in {{ref:table.doc_types}}, and
+          whenever a change, a deviation or new regulation makes it inaccurate. A document that is
+          still accurate is confirmed and given its next review date; one that is not is revised or
+          withdrawn.
+        basis: [EU-CH4-4.5-review]
+
+  - id: withdrawal
+    parent: general
+    title: Superseded and obsolete documents
+    blocks:
+      - p: >-
+          A superseded or obsolete document is removed from use and its master copy is marked as such
+          and kept as the record retention procedure requires ({{sop:DC-03}}), so that the version in
+          force on any date can be shown.
+        basis: [P]
+      - p: >-
+          Document control keeps an inventory of every controlled document, with its current version,
+          effective date and next review date.
+        basis: [EU-CH4-4.32-inventory]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: >-
+          Authors, reviewers and document control staff are trained in this procedure before they
+          prepare, review or issue documents.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

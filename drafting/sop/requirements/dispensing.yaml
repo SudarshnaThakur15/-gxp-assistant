@@ -1,0 +1,83 @@
+# Requirements for dispensing (MA-03). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+- id: CH5-5.37
+  source: EU-GMP-CH5
+  locator: "5.37"
+  quote: >-
+    Starting materials should only be dispensed by designated persons, following a written procedure, to ensure
+    that the correct materials are accurately weighed or measured into clean and properly labelled containers.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.38
+  source: EU-GMP-CH5
+  locator: "5.38"
+  quote: >-
+    Each dispensed material and its weight or volume should be independently checked and the check recorded.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.39
+  source: EU-GMP-CH5
+  locator: "5.39"
+  quote: Materials dispensed for each batch should be kept together and conspicuously labelled as such.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.11
+  source: EU-GMP-CH5
+  locator: "5.11"
+  quote: >-
+    When working with dry materials and products, special precautions should be taken to prevent the generation
+    and dissemination of dust.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.34-d
+  source: EU-GMP-CH5
+  locator: "5.34"
+  quote: >-
+    Only starting materials which have been released by the Quality Control department and which are within
+    their retest period should be used.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CFR-211.101c
+  source: US-CFR-211
+  locator: 211.101(c)
+  quote: >-
+    Weighing, measuring, or subdividing operations for components shall be adequately supervised. Each container
+    of component dispensed to manufacturing shall be examined by a second person
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US
+- id: CFR-211.101b
+  source: US-CFR-211
+  locator: 211.101(b)
+  quote: >-
+    Components for drug product manufacturing shall be weighed, measured, or subdivided as appropriate. If
+    a component is removed from the original container to another, the new container shall be identified
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US

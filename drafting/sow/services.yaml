@@ -1,0 +1,121 @@
+# Building blocks for statements of work: the spine every PQP engagement shares, and the service
+# modules the assistant composes a breakdown from.
+#
+# Synthetic: written for this demo from general GxP consultancy practice, not from PQP's documents.
+# Hours are rules of thumb (hours per unit, by role code from the rate card) for the assistant to
+# suggest; a person confirms every suggested hour before a draft is generated. Replace them with
+# PQP's own figures, and later with what past jobs actually took.
+
+spine:
+  - {key: kick-off, bucket: Mobilisation, name: Kick-off meeting, where: remote, effort: {C4: 1.5, PM2: 1.5},
+     deliverable: "Agreed scope, plan, contacts and ways of working",
+     dependency: The Client's sponsor and process owners for 90 minutes,
+     basis: "Rule of thumb: a 90-minute kick-off with the lead and the project manager"}
+  - {key: document-request, bucket: Mobilisation, name: Document request and review, where: remote, unit: document,
+     effort: {C3: 0.75}, deliverable: Document request list and review notes,
+     dependency: "The requested documents, in English, before the work starts",
+     basis: "Rule of thumb: 45 minutes per document reviewed"}
+  - {key: independent-review, bucket: Close-out, name: Independent review of the deliverables, where: remote,
+     effort: {C4: 3}, deliverable: Every deliverable checked by a second senior consultant before it is issued,
+     basis: "Rule of thumb: about 10% of the authoring time, at least 3 hours"}
+  - {key: client-review, bucket: Close-out, name: Client review rounds, where: remote, unit: round, qty: 2,
+     effort: {C3: 3}, deliverable: "Comments addressed and final versions issued",
+     dependency: The Client's comments within 10 working days of each draft,
+     basis: "Rule of thumb: two rounds of comments, 3 hours each"}
+  - {key: close-out, bucket: Close-out, name: Close-out, where: remote, effort: {C3: 3, PM2: 1},
+     deliverable: "Close-out summary: what was delivered, what is open and who owns it",
+     basis: "Rule of thumb: half a day to hand over and close"}
+
+services:
+  audit:
+    title: GMP, GDP or supplier audit
+    template: audit-sow
+    drivers: [audit days, onsite or virtual]
+    lines:
+      - {name: Audit agenda, effort: {A3: 4}, deliverable: Agenda agreed with the Client and shared with the site,
+         basis: "Rule of thumb: half a day"}
+      - {name: Pre-audit document review, effort: {A3: 8}, deliverable: Document request list and review notes,
+         basis: "Rule of thumb: a day before a two-day audit"}
+      - {name: Audit, unit: audit day, effort: {A3: 8}, deliverable: "Opening and closing meetings, findings raised as found",
+         basis: "One auditor for each audit day"}
+      - {name: Travel to and from the site, effort: {A3: 8}, deliverable: The auditor on site for the first day, where: onsite,
+         basis: "Rule of thumb: a day of travel for an onsite audit"}
+      - {name: Draft and final report, unit: audit day, effort: {A3: 5}, deliverable: Draft and final audit report,
+         basis: "Rule of thumb: 5 hours of reporting per audit day"}
+      - {name: Review of the site's response, unit: round, qty: 2, effort: {A3: 3}, deliverable: Comments on each round of the site's response,
+         basis: "Rule of thumb: two rounds, 3 hours each"}
+  mock-inspection:
+    title: Mock inspection
+    template: project-sow
+    drivers: [inspection days, number of inspectors]
+    lines:
+      - {name: Inspection preparation, effort: {C4: 8}, deliverable: Inspection plan and document request,
+         basis: "Rule of thumb: a day of preparation"}
+      - {name: Mock inspection, unit: inspection day, qty: 2, where: onsite, effort: {C4: 8, C3: 8},
+         deliverable: "Inspection days run as a regulator would, with a daily debrief",
+         basis: "Two inspectors for each inspection day"}
+      - {name: Mock inspection report, effort: {C4: 6, C3: 6}, deliverable: "Findings report, graded as an inspector would",
+         basis: "Rule of thumb: 1.5 days of reporting for a two-day inspection"}
+  gap-remediation:
+    title: Gap assessment and remediation
+    template: project-sow
+    drivers: [number of SOPs, sites, process owners to interview]
+    lines:
+      - {name: Interviews with process owners, unit: interview, qty: 8, where: onsite, effort: {C3: 1.5},
+         deliverable: Interview notes, dependency: Each process owner for one hour,
+         basis: "Rule of thumb: 1.5 hours per interview, including notes"}
+      - {name: Gap assessment report, effort: {C3: 16, C4: 4}, deliverable: "Gaps ranked by risk, each with a proposed fix",
+         basis: "Rule of thumb: two days, plus half a day of senior input"}
+      - {name: SOP updates, unit: SOP, qty: 10, effort: {C2: 8, W1: 4}, deliverable: Updated SOPs ready for the Client's approval,
+         dependency: "The Client's SOP template and one reviewer for each SOP",
+         basis: "Rule of thumb: 12 hours per SOP (8 consultant, 4 technical writer)"}
+      - {name: CAPA plan, effort: {C3: 12}, deliverable: "CAPA plan with an owner and a date for each action",
+         basis: "Rule of thumb: a day and a half"}
+  inspection-response:
+    title: Response to inspection findings (FDA 483, MHRA or EU observations)
+    template: project-sow
+    drivers: [number of findings, response deadline]
+    lines:
+      - {name: Analysis of each finding, unit: finding, qty: 6, effort: {C3: 4, C4: 1},
+         deliverable: "For each finding: the gap, the likely root cause and the proposed commitment",
+         dependency: The inspection report and the records each finding cites,
+         basis: "Rule of thumb: 5 hours per finding"}
+      - {name: Response letter, effort: {C4: 8, R3: 4}, deliverable: Response letter ready for the Client's signature,
+         dependency: "The Client's decisions on each commitment, in time for the regulator's deadline (15 business days for an FDA 483)",
+         basis: "Rule of thumb: a day and a half"}
+      - {name: CAPA plan, effort: {C3: 8}, deliverable: "CAPA plan with an owner and a date for each commitment",
+         basis: "Rule of thumb: a day"}
+  csv-validation:
+    title: Computerised system validation
+    template: project-sow
+    drivers: [number of systems, GAMP category, number of requirements]
+    lines:
+      - {name: Validation plan, effort: {V3: 8}, deliverable: Validation plan, basis: "Rule of thumb: a day per system"}
+      - {name: User requirements and risk assessment, effort: {V3: 12}, deliverable: User requirements and a risk assessment,
+         dependency: The system owner and key users for two workshops, basis: "Rule of thumb: a day and a half"}
+      - {name: Test protocols, unit: protocol, qty: 3, effort: {V3: 8}, deliverable: "IQ, OQ and PQ protocols",
+         basis: "Rule of thumb: a day per protocol"}
+      - {name: Test execution support, unit: day, qty: 3, where: onsite, effort: {V3: 8},
+         deliverable: Executed protocols with deviations recorded, dependency: The system and testers available,
+         basis: "Rule of thumb: a day per protocol"}
+      - {name: Traceability matrix and validation report, effort: {V3: 10}, deliverable: Traceability matrix and validation summary report,
+         basis: "Rule of thumb: a day and a quarter"}
+  qp-services:
+    title: QP services
+    template: project-sow
+    drivers: [batches per month, months]
+    lines:
+      - {name: Batch documentation review, unit: batch, qty: 4, effort: {Q4: 3}, deliverable: Reviewed batch documentation,
+         dependency: Batch records and the deviations and changes that touch each batch, basis: "Rule of thumb: 3 hours per batch"}
+      - {name: Batch certification, unit: batch, qty: 4, effort: {Q4: 1}, deliverable: Certified batches in the register,
+         basis: "Rule of thumb: an hour per batch"}
+      - {name: QP site visit, unit: visit, qty: 1, where: onsite, effort: {Q4: 8}, deliverable: Visit report,
+         basis: "Rule of thumb: a day per visit"}
+  training:
+    title: GMP training
+    template: project-sow
+    drivers: [sessions, attendees]
+    lines:
+      - {name: Training materials, effort: {T1: 8}, deliverable: Slides and an assessment, basis: "Rule of thumb: a day per new course"}
+      - {name: Training sessions, unit: session, qty: 2, where: onsite, effort: {T1: 6}, deliverable: "Session, attendance record and assessment results",
+         dependency: A room and the people to be trained, basis: "Rule of thumb: 6 hours per half-day session including travel"}

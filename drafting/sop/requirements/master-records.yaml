@@ -1,0 +1,63 @@
+# Requirements for master batch record and specification control (DC-06). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+- id: CH4-4.13
+  source: EU-GMP-CH4
+  locator: "4.13"
+  quote: >-
+    There should be appropriately authorised and dated specifications for starting and packaging materials,
+    and finished products.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH4-4.19
+  source: EU-GMP-CH4
+  locator: "4.19"
+  quote: Approved Packaging Instructions for each product, pack size and type should exist.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH4-4.20-master
+  source: EU-GMP-CH4
+  locator: "4.20"
+  quote: >-
+    It should be based on the relevant parts of the currently approved Manufacturing Formula and Processing
+    Instructions
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CFR-211.186a
+  source: US-CFR-211
+  locator: 211.186(a)
+  quote: >-
+    To assure uniformity from batch to batch, master production and control records for each drug product,
+    including each batch size thereof, shall be prepared, dated, and signed (full signature, handwritten) by
+    one person and independently checked, dated, and signed by a second person.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US
+- id: CFR-211.160a-spec
+  source: US-CFR-211
+  locator: 211.160(a)
+  quote: >-
+    The establishment of any specifications, standards, sampling plans, test procedures, or other laboratory
+    control mechanisms required by this subpart, including any change in such specifications, standards, sampling
+    plans, test procedures, or other laboratory control mechanisms, shall be drafted by the appropriate organizational
+    unit and reviewed and approved by the quality control unit.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US

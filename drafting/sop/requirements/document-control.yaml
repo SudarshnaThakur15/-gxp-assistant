@@ -1,0 +1,135 @@
+# Requirements for document control (DC-01). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+  # --- EU GMP Chapter 4 (EU and GB)
+  - id: EU-CH4-4.1-types
+    source: EU-GMP-CH4
+    locator: "4.1"
+    quote: All types of document should be defined and adhered to.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.1-media
+    source: EU-GMP-CH4
+    locator: "4.1"
+    quote: The requirements apply equally to all forms of document media types.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.1-electronic
+    source: EU-GMP-CH4
+    locator: "4.1"
+    quote: >-
+      Appropriate controls for electronic documents such as templates, forms, and master documents
+      should be implemented.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.2-care
+    source: EU-GMP-CH4
+    locator: "4.2"
+    quote: Documents should be designed, prepared, reviewed, and distributed with care.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.2-reproduction
+    source: EU-GMP-CH4
+    locator: "4.2"
+    quote: >-
+      The reproduction of working documents from master documents should not allow any error to be
+      introduced through the reproduction process.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.3-approve
+    source: EU-GMP-CH4
+    locator: "4.3"
+    quote: Documents containing instructions should be approved, signed and dated by appropriate and authorised persons.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.3-unique
+    source: EU-GMP-CH4
+    locator: "4.3"
+    quote: Documents should have unambiguous contents and be uniquely identifiable. The effective date should be defined.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.4-style
+    source: EU-GMP-CH4
+    locator: "4.4"
+    quote: >-
+      Standard Operating Procedures, Work Instructions and Methods should be written in an imperative
+      mandatory style.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.5-review
+    source: EU-GMP-CH4
+    locator: "4.5"
+    quote: Documents within the Quality Management System should be regularly reviewed and kept up-to-date.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.6-handwritten
+    source: EU-GMP-CH4
+    locator: "4.6"
+    quote: >-
+      Documents should not be hand-written; although, where documents require the entry of data,
+      sufficient space should be provided for such entries.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.32-inventory
+    source: EU-GMP-CH4
+    locator: "4.32"
+    quote: An inventory of documents within the Quality Management System should be maintained.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH1-1.8-v
+    source: EU-GMP-CH1
+    locator: "1.8 (v)"
+    quote: Procedures are carried out correctly and operators are trained to do so;
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+
+  # --- EU GMP Annex 11 (EU and GB, computerised systems)
+  - id: ANX11-14
+    source: EU-GMP-ANX11
+    locator: "14"
+    quote: Electronic records may be signed electronically.
+    class: R
+    applies_when: {eq: [rules.computerised_eu, true]}
+  - id: ANX11-14-b
+    source: EU-GMP-ANX11
+    locator: "14 (b)"
+    quote: be permanently linked to their respective record
+    class: R
+    applies_when: {eq: [rules.computerised_eu, true]}
+
+  # --- 21 CFR Part 211 (US)
+  - id: CFR-211.22c
+    source: US-CFR-211
+    locator: "211.22(c)"
+    quote: >-
+      The quality control unit shall have the responsibility for approving or rejecting all procedures
+      or specifications impacting on the identity, strength, quality, and purity of the drug product.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.22d
+    source: US-CFR-211
+    locator: "211.22(d)"
+    quote: >-
+      The responsibilities and procedures applicable to the quality control unit shall be in writing;
+      such written procedures shall be followed.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.100a
+    source: US-CFR-211
+    locator: "211.100(a)"
+    quote: >-
+      These written procedures, including any changes, shall be drafted, reviewed, and approved by the
+      appropriate organizational units and reviewed and approved by the quality control unit.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.25a
+    source: US-CFR-211
+    locator: "211.25(a)"
+    quote: >-
+      Training shall be in the particular operations that the employee performs and in current good
+      manufacturing practice (including the current good manufacturing practice regulations in this
+      chapter and written procedures required by these regulations) as they relate to the employee's
+      functions.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

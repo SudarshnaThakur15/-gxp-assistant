@@ -1,0 +1,36 @@
+# Questions for suspected falsified products (EV-10): the procedures it hands over to (L3) and its own
+# questions (L6).
+#
+# Defaults are labelled with their class of evidence and are NOT validated by a subject matter expert.
+
+questions:
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      EV-06: Complaints
+      EV-07: Quality defects and recall
+      EV-08: Regulatory reporting of quality events
+      AU-02: Supplier qualification and monitoring
+      MA-04: Rejected material and destruction
+    profile: sop_index
+    required: false
+
+  - id: quarantine_area
+    layer: L6
+    group: Segregation
+    text: Where are suspected falsified products kept?
+    type: text
+    required: true
+    default: {value: "a locked, labelled area set aside for them, away from all other products", class: P, mode: apply}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are records of suspected falsified products kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

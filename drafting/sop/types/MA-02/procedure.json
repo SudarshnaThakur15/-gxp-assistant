@@ -1,0 +1,158 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "MA-02.storage",
+ "version": "0.1.0",
+ "sop_type": "MA-02",
+ "title": "Storage, stock rotation and status labelling",
+ "note": "The task archetype (T): put away under the right conditions with a status label, monitor storage, pick in rotation order.",
+ "lanes": [
+  {
+   "id": "wh",
+   "role": "R-DIST",
+   "duties": "Stores, labels, monitors and picks materials and products.",
+   "basis": [
+    "CH5-5.7",
+    "CFR-211.142"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "store",
+   "title": "Storage"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "st.start",
+   "kind": "start",
+   "label": "Goods to store",
+   "lane": "wh",
+   "phase": "store",
+   "text": "Materials or products are to be put into storage",
+   "basis": [
+    "CH4-4.24"
+   ]
+  },
+  {
+   "id": "st.put",
+   "kind": "task",
+   "label": "Put away and label",
+   "lane": "wh",
+   "phase": "store",
+   "text": "Put the goods away in a location with the right storage conditions, keep each batch together, and check that each container carries its status label.",
+   "records": [
+    "Location record"
+   ],
+   "basis": [
+    "CH5-5.7",
+    "CH5-5.32",
+    "CH5-5.13",
+    "CFR-211.80b"
+   ]
+  },
+  {
+   "id": "st.monitor",
+   "kind": "decision",
+   "label": "Conditions in limits?",
+   "lane": "wh",
+   "phase": "store",
+   "text": "Check the storage conditions records and decide whether they stayed within limits.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "Excursion"
+    }
+   ],
+   "records": [
+    "Storage condition records"
+   ],
+   "basis": [
+    "CFR-211.142",
+    "CH5-5.7"
+   ]
+  },
+  {
+   "id": "st.excursion",
+   "kind": "subprocess",
+   "label": "Report the excursion",
+   "lane": "wh",
+   "phase": "store",
+   "calls": [
+    "EV-01"
+   ],
+   "text": "Report the excursion as a deviation ({{sop:EV-01}}) and keep the goods affected on hold.",
+   "basis": [
+    "CFR-211.142"
+   ]
+  },
+  {
+   "id": "st.pick",
+   "kind": "task",
+   "label": "Pick in rotation",
+   "lane": "wh",
+   "phase": "store",
+   "text": "Pick only released stock, in rotation order as {{ref:section.rules}} sets.",
+   "basis": [
+    "CH5-5.7",
+    "C"
+   ]
+  },
+  {
+   "id": "st.end",
+   "kind": "end",
+   "label": "Stock issued",
+   "lane": "wh",
+   "phase": "store",
+   "text": "The stock is issued in rotation",
+   "basis": [
+    "CH5-5.7"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "st.start",
+   "to": "st.put",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "st.put",
+   "to": "st.monitor",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "st.monitor",
+   "to": "st.pick",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e04",
+   "from": "st.monitor",
+   "to": "st.excursion",
+   "kind": "outcome",
+   "outcome": "no"
+  },
+  {
+   "id": "e05",
+   "from": "st.excursion",
+   "to": "st.pick",
+   "kind": "sequence"
+  },
+  {
+   "id": "e06",
+   "from": "st.pick",
+   "to": "st.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

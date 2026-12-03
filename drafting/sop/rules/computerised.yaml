@@ -1,0 +1,21 @@
+# Decision tables for computerised systems (FE-08). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-CS.regime
+    hit_policy: first
+    rules:
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {set: {eu_gb: true}}
+        basis: EU GMP Annex 11; MHRA applies the EU GMP Guide in Great Britain
+      - when: {}
+        then: {set: {eu_gb: false}}
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {eq: [rules.eu_gb, true]}
+        then: {cite: [EU-GMP-ANX11]}
+        basis: EU GMP Annex 11
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211, US-CFR-11, FDA-DI-QA]}
+        basis: 21 CFR 211.68(b) and Part 11; FDA data integrity guidance Q8 (audit-trail review)

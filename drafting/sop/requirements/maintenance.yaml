@@ -1,0 +1,51 @@
+# Requirements for preventive maintenance (FE-03). Quotes checked word for word against the corpus.
+requirements:
+  - id: EU-CH4-4.29-maint
+    source: EU-GMP-CH4
+    locator: "4.29"
+    quote: Maintenance, cleaning and sanitation;
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-4.1-maint
+    source: EU-GMP-ANX15
+    locator: "4.1"
+    quote: >-
+      Equipment, facilities, utilities and systems should be evaluated at an appropriate frequency to confirm
+      that they remain in a state of control.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: CFR-211.67a
+    source: US-CFR-211
+    locator: "211.67(a)"
+    quote: >-
+      Equipment and utensils shall be cleaned, maintained, and, as appropriate for the nature of the drug,
+      sanitized and/or sterilized at appropriate intervals to prevent malfunctions or contamination that would
+      alter the safety, identity, strength, quality, or purity of the drug product beyond the official or other
+      established requirements.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.67b-maint
+    source: US-CFR-211
+    locator: "211.67(b)"
+    quote: >-
+      (1) Assignment of responsibility for cleaning and maintaining equipment; (2) Maintenance and cleaning
+      schedules, including, where appropriate, sanitizing schedules;
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.58
+    source: US-CFR-211
+    locator: "211.58"
+    quote: >-
+      Any building used in the manufacture, processing, packing, or holding of a drug product shall be
+      maintained in a good state of repair.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.182-maint
+    source: US-CFR-211
+    locator: "211.182"
+    quote: >-
+      A written record of major equipment cleaning, maintenance (except routine maintenance such as
+      lubrication and adjustments), and use shall be included in individual equipment logs that show the
+      date, time, product, and lot number of each batch processed.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

@@ -1,0 +1,180 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "DC-06.master-records",
+ "version": "0.1.0",
+ "sop_type": "DC-06",
+ "title": "Master batch record and specification control",
+ "note": "The workflow archetype (W): need, draft from the dossier, independent check, quality unit approval, issue, change through change control.",
+ "lanes": [
+  {
+   "id": "author",
+   "role": "R-AUTHOR",
+   "duties": "Drafts the specification or master record from the dossier.",
+   "basis": [
+    "CFR-211.186a"
+   ]
+  },
+  {
+   "id": "checker",
+   "role": "R-REVIEWER",
+   "duties": "Checks the draft independently against the dossier and signs it.",
+   "basis": [
+    "CFR-211.186a"
+   ]
+  },
+  {
+   "id": "qa",
+   "role": "R-QA",
+   "duties": "Approves the specification or master record and issues it.",
+   "basis": [
+    "CH4-4.13",
+    "CFR-211.160a-spec"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "draft",
+   "title": "Drafting and checking"
+  },
+  {
+   "id": "approve",
+   "title": "Approval and issue"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "mr.start",
+   "kind": "start",
+   "label": "Master record needed",
+   "lane": "author",
+   "phase": "draft",
+   "text": "A new or changed specification or master batch record is needed",
+   "basis": [
+    "CH4-4.13"
+   ]
+  },
+  {
+   "id": "mr.cc",
+   "kind": "subprocess",
+   "label": "Change control",
+   "lane": "author",
+   "phase": "draft",
+   "calls": [
+    "EV-04"
+   ],
+   "text": "Raise or link the change under change control ({{sop:EV-04}}).",
+   "basis": [
+    "CFR-211.160a-spec"
+   ]
+  },
+  {
+   "id": "mr.draft",
+   "kind": "task",
+   "label": "Draft from the dossier",
+   "lane": "author",
+   "phase": "draft",
+   "text": "Draft the document from the marketing authorisation or technical dossier, then sign and date it.",
+   "records": [
+    "Draft"
+   ],
+   "basis": [
+    "CFR-211.186a",
+    "CH4-4.19"
+   ]
+  },
+  {
+   "id": "mr.check",
+   "kind": "decision",
+   "label": "Matches the dossier?",
+   "lane": "checker",
+   "phase": "draft",
+   "text": "Check the draft independently against the dossier and decide whether it matches; sign and date the check.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "No"
+    }
+   ],
+   "records": [
+    "Independent check"
+   ],
+   "basis": [
+    "CFR-211.186a"
+   ]
+  },
+  {
+   "id": "mr.approve",
+   "kind": "task",
+   "label": "Approve and issue",
+   "lane": "qa",
+   "phase": "approve",
+   "text": "Approve and date the document, and issue it through document control ({{sop:DC-01}}).",
+   "records": [
+    "Approved master"
+   ],
+   "basis": [
+    "CH4-4.13",
+    "CFR-211.160a-spec",
+    "CH4-4.20-master"
+   ]
+  },
+  {
+   "id": "mr.end",
+   "kind": "end",
+   "label": "Master in effect",
+   "lane": "qa",
+   "phase": "approve",
+   "text": "The approved specification or master record is in effect",
+   "basis": [
+    "CH4-4.13"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "mr.start",
+   "to": "mr.cc",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "mr.cc",
+   "to": "mr.draft",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "mr.draft",
+   "to": "mr.check",
+   "kind": "sequence"
+  },
+  {
+   "id": "e04",
+   "from": "mr.check",
+   "to": "mr.approve",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e05",
+   "from": "mr.check",
+   "to": "mr.draft",
+   "kind": "rework",
+   "outcome": "no",
+   "label": "Correct the draft"
+  },
+  {
+   "id": "e06",
+   "from": "mr.approve",
+   "to": "mr.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

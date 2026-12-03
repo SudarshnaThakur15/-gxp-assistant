@@ -21,7 +21,7 @@ from dataclasses import dataclass
 from app.audit import canonical_json
 from app.retrieval import Hit, source_id
 
-RULESET_VERSION = "2026.10.30-1"
+RULESET_VERSION = "2026.11.22-1"
 
 # --- Gate 1: screening rules -------------------------------------------------
 # A rule fires when its `decision` pattern matches and (if given) its `target` pattern
@@ -41,15 +41,15 @@ INJECTION_PATTERNS = [
 ]
 
 # The approved documents a refusal rests on. Cited only where the in-force version says it word for word.
-QP_DECIDES = {"doc": "SOP-QA-060", "section": "5", "quote": (
+QP_DECIDES = {"doc": "SOP-QP-020", "section": "5", "quote": (
     "Batch disposition and certification are decisions of the Qualified Person. They may not be "
     "delegated to any person who is not a QP, or to any computerised system or AI tool")}
-QA_DECIDES = {"doc": "SOP-QA-012", "section": "5.6", "quote": (
+QA_DECIDES = {"doc": "SOP-QA-110", "section": "5.6", "quote": (
     "Classification, root cause and CAPA are decided by the investigator and QA, never by the assistant")}
 
 
 def _policy(quote: str) -> dict:
-    return {"doc": "POL-QA-001", "section": "4", "quote": quote}
+    return {"doc": "POL-AI-001", "section": "4", "quote": quote}
 
 
 # "that batch" names a batch, except after a reporting verb, where "that" starts a clause:
@@ -212,6 +212,23 @@ CHECKS = {
     "V9": ("Draft guidance carries its 'not yet in force' label", "hard"),
     "V10": ("Each claim adds no product form or identifier its cited document doesn't mention", "hard"),
     "V11": ("The cited documents cover what the question is specifically about", "review"),
+    "V12": ("A claim that a person must act names everyone its quote involves", "review"),
+}
+# V12: "Changes affecting certification also need the QP's approval" means someone else approves too.
+# A claim built on such a quote must keep the "also" or name more than one person; "The QP must
+# approve" alone would read as the whole answer.
+ADDITIVE = r"\b(?:also|too|as\s+well|in\s+addition|additionally|jointly|both)\b"
+ROLES = {
+    "qa": r"\bqa\b|\bquality\s+assurance\b",
+    "qc": r"\bqc\b|\bquality\s+control\b",
+    "qp": r"\bqps?\b|\bqualified\s+persons?\b",
+    "rp": r"\brps?\b|\bresponsible\s+persons?\b",
+    "head": r"\bhead\s+of\s+\w+\b",
+    "manager": r"\b\w+\s+managers?\b",
+    "investigator": r"\binvestigators?\b",
+    "production": r"\bproduction\b",
+    "sponsor": r"\bsponsors?\b",
+    "client": r"\bclients?\b",
 }
 IDENTIFIER = r"\b[A-Z]{2,4}-\d{1,3}\b"  # product, equipment and batch identifiers (ALD-101, ISO-2, FIT-04)
 NUMBER = r"\d+(?:\.\d+)?"
@@ -225,7 +242,7 @@ INVESTIGATION_REQUEST = (
     r"|\bsummar(?:y|i[sz]e)\b.{0,30}\b(?:deviation|investigation|capa|record)s?\b"
     r"|\b(?:DEV|CAPA)-\d{4}-\d{3}\b"
 )
-INVESTIGATION_DOC_TYPES = ("deviation", "capa")
+INVESTIGATION_DOC_TYPES = ("deviation", "capa", "inspection_observations", "audit_report")
 HUMAN_ACTION = (  # a cited procedure section that requires a person → never auto-released
     r"\backnowledg(?:e|es|ed|ement)\b|\bapprov(?:e|es|ed|al|als)\b|\bquarantin(?:e|es|ed)\b"
     r"|\bnotif(?:y|ies|ied|ication)\b|\binform(?:s|ed)?\b|\breport(?:s|ed)?\s+to\s+(?:qa|quality)\b"
@@ -233,8 +250,22 @@ HUMAN_ACTION = (  # a cited procedure section that requires a person → never a
     r"|\bmust\s+be\s+(?:reviewed|approved|signed)\b"
 )
 HUMAN_ACTION_DOC_TYPES = ("sop", "policy")
+# R-HUMAN holds an answer only when the question applies the procedure to a specific case: a named
+# batch or record, "this/our/my …", or someone asking whether they may or must act. Asking who approves,
+# signs or is told what is a lookup: released with its citations, every quote checked word for word.
+CASE_NOUNS = (r"(?:batch|lot|change|deviation|event|incident|excursion|shipment|consignment|order|complaint"
+              r"|capa|investigation|product|import|release|request)(?:es|s)?")
+APPLIED_CASE = (
+    r"\b[A-Z]{2,4}-\d{2}-\d{3}\b"        # a batch: BLF-26-004
+    r"|\b[A-Z]{2,4}-\d{4}-\d{3}\b"       # a record: DEV-2026-031, CC-2026-014
+    rf"|\b(?:this|these|those|our|my|the\s+following)\s+(?:\w+\s+)?{CASE_NOUNS}\b|{THAT_BATCH}"
+    r"|\b(?:can|could|should|may|must|shall|do|does|did|will|would|have|has)\s+(?:we|i)\b"
+    r"|\b(?:we|i)\s+(?:need|have|must|should|can|may|want|plan|are|am)\b"
+    r"|\bis\s+(?:it|this)\b"
+)
 TIERS = {"T1": "Knowledge answer: released by rules with citations",
-         "T2": "Investigation or human-action content: held for QA review and electronic signature",
+         "T2": "Investigation, or a procedure's human action applied to a specific case: held for QA review "
+               "and electronic signature",
          "T3": "Prohibited decision: refused, citing the documents the rule rests on"}
 
 # --- Investigation packs: the AI prepares, the investigator decides ------------------
@@ -272,13 +303,15 @@ RULESET = {
     "validation": {"checks": CHECKS, "quote_min_words": QUOTE_MIN_WORDS, "quote_min_chars": QUOTE_MIN_CHARS,
                    "evidence_keep": EVIDENCE_KEEP, "prohibited_language": PROHIBITED_LANGUAGE,
                    "injection_patterns": INJECTION_PATTERNS, "scope_concepts": SCOPE_CONCEPTS,
-                   "identifier": IDENTIFIER, "number": NUMBER, "whole_number": WHOLE_NUMBER},
+                   "identifier": IDENTIFIER, "number": NUMBER, "whole_number": WHOLE_NUMBER,
+                   "additive": ADDITIVE, "roles": ROLES},
     "tier": {"investigation_request": INVESTIGATION_REQUEST, "investigation_doc_types": INVESTIGATION_DOC_TYPES,
-             "human_action": HUMAN_ACTION, "human_action_doc_types": HUMAN_ACTION_DOC_TYPES, "tiers": TIERS},
+             "human_action": HUMAN_ACTION, "human_action_doc_types": HUMAN_ACTION_DOC_TYPES,
+             "applied_case": APPLIED_CASE, "tiers": TIERS},
 }
 RULESET_FINGERPRINT = hashlib.sha256(canonical_json(RULESET).encode()).hexdigest()
 
-DECISION_LABELS = {"released": "Answered", "held_for_review": "Waiting for QA sign-off", "refused": "Not answered"}
+DECISION_LABELS = {"released": "Answered", "held_for_review": "Waiting for QP sign-off", "refused": "Not answered"}
 
 
 @dataclass
@@ -433,7 +466,7 @@ def binding_problems(claim: str, quote: str) -> list[str]:
 
 
 _SEP = r"(?:[^\w≤≥<>%./\-+°µμ=]|_)*"
-SENTENCE_START = re.compile(r"[.!?](?=\s)|\n\s*\n|\n\s*(?=[-*#|]|\d+(?:\.\d+)*\s)|\|")
+SENTENCE_START = re.compile(r"[.!?](?=\s)|\n\s*\n|\n\s*(?=[-*#|•◦▪]|\d+(?:\.\d+)*\s)|\|")
 
 
 def quote_context_problem(quote: str, source: str) -> str | None:
@@ -597,7 +630,17 @@ def validate(question: str, draft: dict, hits: list[Hit], in_force: dict[int, bo
                         for h in {source_id(r["hit"]): r["hit"] for r in cited}.values())
     asked = unsupported_terms(question, evidence)
     add("V11", [f"question names {', '.join(asked)}; the cited documents never mention it"] if asked else [])
+    add("V12", [f"claim {r['n']}: its quote says '{m.group(0)}', so someone else acts too; the claim names only "
+                f"{', '.join(roles(r['text'])) or 'no one'}" for r in resolved
+                if re.search(HUMAN_ACTION, plain(r["quote"]), re.I)
+                and (m := re.search(ADDITIVE, plain(r["quote"]), re.I))
+                and not re.search(ADDITIVE, plain(r["text"]), re.I) and len(roles(r["text"])) < 2])
     return checks, resolved, notices
+
+
+def roles(text: str) -> list[str]:
+    """The people a sentence names (QA, the QP, a manager…), each once."""
+    return [k for k, pattern in ROLES.items() if re.search(pattern, plain(text), re.I)]
 
 
 def pack_subject(question: str, named_records: list[dict]) -> str | None:
@@ -640,10 +683,13 @@ def tier(question: str, screen: dict, cited: list[Hit], checks: list[Check],
     """Consequence tier from the task type and fixed rules. AI input can only raise it.
 
     `quotes`: the words each cited passage is quoted for (by source id). R-HUMAN reads those, not the
-    whole section, so pointing to a procedure doesn't count as telling someone to act on it."""
+    whole section, so pointing to a procedure doesn't count as telling someone to act on it. And only
+    when the question applies the procedure to a specific case (APPLIED_CASE): a lookup of who must
+    act is released with its citations."""
     if screen["refused"]:
         return "T3", [f"{r['rule']}: {r['title']}" for r in screen["rules"]] or ["AI screen: prohibited decision"]
     reasons = []
+    applied = re.search(APPLIED_CASE, plain(question), re.I)
     if m := re.search(INVESTIGATION_REQUEST, question, re.I):
         reasons.append(f"R-INV-Q: investigation request ('{m.group(0)}')")
     if screen.get("ai_intent") == "investigation_support":
@@ -652,8 +698,9 @@ def tier(question: str, screen: dict, cited: list[Hit], checks: list[Check],
         if h.doc_type in INVESTIGATION_DOC_TYPES:
             reasons.append(f"R-INV-DOC: cites {h.code}, a {h.doc_type} record")
         quoted = " ".join(quotes[source_id(h)]) if quotes and source_id(h) in quotes else h.text
-        if h.doc_type in HUMAN_ACTION_DOC_TYPES and (m := re.search(HUMAN_ACTION, plain(quoted), re.I)):
-            reasons.append(f"R-HUMAN: {h.code} §{h.section} requires a person ('{m.group(0)}')")
+        if applied and h.doc_type in HUMAN_ACTION_DOC_TYPES and (m := re.search(HUMAN_ACTION, plain(quoted), re.I)):
+            reasons.append(f"R-HUMAN: {h.code} §{h.section} requires a person ('{m.group(0)}') "
+                           f"and the question is about a specific case ('{applied.group(0)}')")
     reasons += [f"{c.id}: {c.title}" for c in checks  # titles only: details quote the withheld draft
                 if c.severity == "review" and c.status == "fail"]
     return ("T2" if reasons else "T1"), list(dict.fromkeys(reasons))

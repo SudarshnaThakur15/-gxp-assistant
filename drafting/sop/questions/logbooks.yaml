@@ -1,0 +1,40 @@
+# Questions for logbooks (DC-05). Defaults are labelled with their class of evidence and
+# are NOT validated by a subject matter expert; policy defaults are only offered.
+
+questions:
+- id: sop_refs
+  layer: L3
+  group: Related procedures
+  text: Which of the client's procedures does this SOP hand work over to?
+  help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+  type: sop_refs
+  sop_types:
+    DC-02: Good documentation practice
+    DC-04: Control of blank forms and templates
+    DC-03: Record retention, archiving and destruction
+  profile: sop_index
+  required: false
+- id: log_review
+  layer: L6
+  group: Review
+  text: How often are logbooks reviewed?
+  type: choice
+  options:
+    monthly: every month by the area supervisor
+    batch: with each batch record that refers to them, and every month by the area supervisor
+  policy: true
+  required: true
+  default:
+    value: monthly
+    class: P
+    note: Common practice.
+- id: retention
+  layer: L6
+  group: Records
+  text: How long are the records of this procedure kept?
+  type: text
+  required: true
+  default:
+    value: As set in the client's record retention procedure.
+    class: C
+    mode: apply

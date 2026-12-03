@@ -1,0 +1,15 @@
+code: EU-GMP-ATMP
+title: "EudraLex Volume 4, Part IV: Guidelines on Good Manufacturing Practice specific to Advanced Therapy Medicinal Products"
+version: "2017"
+status: effective
+doc_type: guideline
+effective_date: 2018-05-22
+review_date: null
+owner: European Commission
+tenant: public
+client: null
+confidentiality: public
+regulatory_status: in_force
+jurisdiction: [EU, GB]  # applied in GB before the UK left the EU; confirm current MHRA position before relying on it
+source_url: https://health.ec.europa.eu/system/files/2017-11/2017_11_22_guidelines_gmp_for_atmps_0.pdf
+retrieved: 2026-11-20

@@ -1,0 +1,12 @@
+# Decision tables for sampling, testing and data review (LB-01).
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH6]}
+        basis: EU GMP 6.11 to 6.20
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211, FDA-DI-QA]}
+        basis: 21 CFR 211.160 and 211.194; FDA data integrity guidance (audit-trail review)

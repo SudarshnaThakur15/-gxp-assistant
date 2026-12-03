@@ -1,0 +1,102 @@
+# Use of consultants (taxonomy PE-04), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/consultants.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: PE-04
+title: Use of consultants
+archetype: G
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How consultants who advise on GMP matters are chosen for their education, training and experience in
+  the subject, engaged, introduced to the client's procedures and recorded.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, consultants]
+rules: [consultants]
+requirements: [consultants]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} makes sure that every consultant who advises it on GMP matters
+          is qualified for the subject, and how consultants are recorded.
+        basis: [EU-CH2-2.23, CFR-211.34, Q7-3.30]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to consultants who advise {{client}} on the manufacture, testing, packing,
+          storage or control of its products at {{sites}}. A consultant who carries out GMP work for {{client}},
+          rather than advising on it, is also an outsourced activity ({{sop:AU-03}}).
+        basis: [CFR-211.34, P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CV, meaning: Curriculum vitae}
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: qualification
+    parent: general
+    title: Qualification and records
+    blocks:
+      - p: >-
+          A consultant has the education, training and experience, or a combination of them, to advise on the
+          subject for which they are engaged. The record of each consultant states their name, address and
+          qualifications and the type of service they provide, and is kept in {{consultant_register}}.
+        basis: [EU-CH2-2.23, EU-CH2-2.23-records, CFR-211.34, Q7-3.30]
+      - p: >-
+          The advice a consultant gives does not replace a decision of {{client}}'s quality unit: QA decides
+          whether and how it is acted on.
+        basis: [P]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Managers who engage consultants are trained in this procedure.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

@@ -1,0 +1,100 @@
+# Sampling, testing and data review (taxonomy LB-01), knowledge pack v0.1.0. Every block names its basis
+# (requirement IDs from requirements/lab-testing.yaml, or an evidence class).
+
+id: LB-01
+title: Sampling, testing and data review
+archetype: T
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How samples are taken and labelled, tested by approved methods with controlled reagents and reference
+  standards, recorded completely at the time, reviewed by a second person including the audit trail, and
+  reported for the batch decision.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, lab-testing]
+rules: [lab-testing]
+requirements: [lab-testing]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} samples, tests and reviews materials and products, so that each
+          result is from a representative sample, obtained by an approved method and fully recorded.
+        basis: [EU-CH6-6.12, EU-CH6-6.15-approved, CFR-211.160b, CFR-211.194a]
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to the sampling and testing of starting materials, packaging materials,
+          intermediates and finished products at {{sites}}, and to the review of the results. Results are
+          recorded in {{lab_system}}.
+        basis: [CFR-211.160b, P]
+  - id: terms
+    title: Definitions, acronyms and related documents
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: OOS, meaning: Out of specification}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QC, meaning: Quality control}
+      - {term: SOP, meaning: Standard operating procedure}
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+  - id: general
+    title: General requirements
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+  - id: rules
+    parent: general
+    title: Rules
+    blocks:
+      - p: >-
+          Samples are taken by an approved written procedure that sets the method, the equipment, the amount,
+          the containers and the precautions, from a sampling plan justified on risk, so that each sample
+          represents its batch. Each sample container is labelled with its contents, the batch number, the date
+          of sampling and the containers it was drawn from.
+        basis: [EU-CH6-6.11, EU-CH6-6.12, EU-CH6-6.12-plan, EU-CH6-6.13, CFR-211.160b]
+      - p: >-
+          Reagents, solutions, culture media and reference standards are prepared and controlled by written
+          procedures and labelled with their preparation, opening and expiry dates. Reference standards are
+          qualified for their use and their certification documented, and their testing and standardisation are
+          recorded.
+        basis: [EU-CH6-6.19, EU-CH6-6.20, CFR-211.194c]
+      - p: >-
+          Each test record holds the material and batch, the specification and method used, every result with
+          its observations and calculations, the dates, the equipment used, the person who tested and the person
+          who checked, and is completed at the time of the test ({{sop:DC-02}}).
+        basis: [EU-CH6-6.17, CFR-211.194a, CFR-211.160a]
+      - p: >-
+          Results of quality-critical parameters are trended and checked for consistency, and any out-of-
+          specification or out-of-trend result is investigated ({{sop:EV-05}}).
+        basis: [EU-CH6-6.16]
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Samplers, analysts and reviewers are trained in this procedure and in the methods they use.
+        basis: [P]
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+  - id: history
+    title: History of changes
+    generate: history

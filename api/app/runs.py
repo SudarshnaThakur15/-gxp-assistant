@@ -1,9 +1,9 @@
 """Read models for the UI, built only from the audit log.
 
 A "run" is one question through the 7 gates: an `ask` audit entry, plus a `review`
-entry if a QA Manager decided it. What a viewer may see depends on who they are:
+entry if a QP reviewer decided it. What a viewer may see depends on who they are:
   - requesters see their own runs; a signer sees the runs of requesters whose clients
-    they cover (a CDMO analyst never sees another client's questions)
+    they cover (a consultant never sees another client's questions)
   - a withheld draft, and check details that quote it, are shown only to signers and auditors
   - the raw audit payload (questions, drafts) is shown only to auditors; everyone can
     see the chain itself (sequence, actor, event, hashes) and verify it
@@ -39,7 +39,7 @@ def public_reasons(payload: dict) -> list[str]:
 
 LABELS = {
     "released": "Answered", "not_found": "Not found in the documents",
-    "held": "Waiting for QA sign-off", "approved": "Approved by QA",
+    "held": "Waiting for QP sign-off", "approved": "Approved by QA",
     "rejected": "Rejected by QA", "refused": "Not answered",
 }
 FILTERS = {  # list filter → outcomes it includes

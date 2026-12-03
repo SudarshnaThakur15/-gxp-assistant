@@ -1,0 +1,42 @@
+# Decision tables for QP certification and batch release (RL-02). Hit policy and outputs as in
+# qrm.yaml. Tables run in order: the first sets the flags the others read.
+
+tables:
+  # How the client's batches are certified. The EU and GB require a QP; the US does not have one.
+  - id: D-RL.mode
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {eu_gb: false, qp_site: false, external: false, import: false, two_sites: false}}
+        basis: Defaults; the rows below replace them where they apply (a later row wins)
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {set: {eu_gb: true, external: true}}
+        basis: Annex 16 1.1 and 4.1; EU GMP 1.4(xv). MHRA applies the EU GMP Guide in Great Britain
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.qp_certification, true]}]}
+        then: {set: {qp_site: true, external: false}}
+        basis: The client's own QP certifies at its site (Annex 16 section 1)
+      - when: {all: [{eq: [rules.qp_site, true]}, {includes: [answers.org_types, importer]}]}
+        then: {set: {import: true}}
+        basis: Annex 16 1.5 (batches imported from outside the EU or GB)
+      - when: {all: [{eq: [rules.qp_site, true]}, {eq: [answers.transfer_site, other]}]}
+        then: {set: {two_sites: true}}
+        basis: Annex 16 general principles (iii) and 4.3 (transfer to saleable stock at another site)
+      - when: {eq: [rules.external, true]}
+        then: {set: {two_sites: true}}
+        basis: The QP of another company certifies; the client receives the certification (Annex 16 4.3; EU GMP Chapter 7)
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {eq: [rules.eu_gb, true]}
+        then: {cite: [EU-GMP-ANX16, EU-GMP-CH1, EU-GMP-CH5]}
+        basis: Annex 16; EU GMP 1.4(xv) and 5.63
+      - when: {eq: [rules.qp_site, true]}
+        then: {cite: [EU-GMP-CH2, EU-GMP-CH4]}
+        basis: EU GMP 2.6 (the QP's duties) and 4.27 (release procedures and records)
+      - when: {eq: [rules.external, true]}
+        then: {cite: [EU-GMP-CH7]}
+        basis: EU GMP Chapter 7 (how the certifying QP of a contract acceptor exercises responsibility)
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211]}
+        basis: 21 CFR 211.22(a) (the quality control unit approves or rejects drug products)

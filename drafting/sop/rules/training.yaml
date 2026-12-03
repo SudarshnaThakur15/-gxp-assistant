@@ -1,0 +1,50 @@
+# Decision tables for the training SOP (PE-01). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH2, EU-GMP-CH1]}
+        basis: EU GMP 2.10 to 2.14 and 1.8 (v); MHRA applies the EU GMP Guide in Great Britain
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211], set: {us: true}}
+        basis: 21 CFR 211.25(a)
+
+  - id: D-PE.site
+    hit_policy: first
+    rules:
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer, qc_lab, importer]]}
+        then: {set: {site: true}}
+        basis: The client has production, storage or laboratory areas of its own
+      - when: {}
+        then: {set: {site: false}}
+
+  - id: D-PE.site-eu
+    hit_policy: first
+    rules:
+      - when: {all: [{eq: [rules.site, true]}, {includes_any: [answers.markets, [EU, GB]]}]}
+        then: {set: {site_eu: true}}
+        basis: EU GMP 2.10, 2.11 and 2.13 address the manufacturer's own areas
+      - when: {}
+        then: {set: {site_eu: false}}
+
+  - id: D-08.sterile
+    hit_policy: first
+    rules:
+      - when: {all: [{eq: [answers.sterile, true]}, {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}]}
+        then: {set: {sterile_manufacture: true}}
+        basis: Specific training where contamination is a hazard (EU GMP 2.12)
+      - when: {}
+        then: {set: {sterile_manufacture: false}}
+
+  - id: D-07.computerised
+    hit_policy: first
+    rules:
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.computerised_systems, true]}]}
+        then: {cite: [EU-GMP-ANX11], set: {computerised: true, computerised_eu: true}}
+        basis: Annex 11 section 2 (personnel)
+      - when: {eq: [answers.computerised_systems, true]}
+        then: {set: {computerised: true, computerised_eu: false}}
+      - when: {}
+        then: {set: {computerised: false, computerised_eu: false}}

@@ -1,0 +1,162 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "PR-06.supply-constraints",
+ "version": "0.1.0",
+ "sop_type": "PR-06",
+ "title": "Telling the MAH about supply constraints",
+ "note": "The case archetype (C): constraint identified, assess the supply impact, inform the MAH (or, as MAH, the authorities), update until resolved.",
+ "lanes": [
+  {
+   "id": "area",
+   "role": "R-AREA",
+   "duties": "Identifies the constraint and assesses its effect on supply.",
+   "basis": [
+    "CH5-5.71"
+   ]
+  },
+  {
+   "id": "qa",
+   "role": "R-QA",
+   "duties": "Informs the marketing authorisation holder or the authorities, and follows the constraint to its end.",
+   "basis": [
+    "CH5-5.71"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "assess",
+   "title": "Assessment"
+  },
+  {
+   "id": "inform",
+   "title": "Notification"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "sc.start",
+   "kind": "start",
+   "label": "Constraint identified",
+   "lane": "area",
+   "phase": "assess",
+   "text": "A manufacturing constraint is identified",
+   "basis": [
+    "CH5-5.71"
+   ]
+  },
+  {
+   "id": "sc.assess",
+   "kind": "decision",
+   "label": "Supply restricted?",
+   "lane": "area",
+   "phase": "assess",
+   "text": "Assess the products, quantities and dates affected, and decide whether the constraint is likely to restrict supply abnormally.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "No"
+    }
+   ],
+   "records": [
+    "Supply impact assessment"
+   ],
+   "basis": [
+    "CH5-5.71"
+   ]
+  },
+  {
+   "id": "sc.record",
+   "kind": "end",
+   "label": "No restriction",
+   "lane": "area",
+   "phase": "assess",
+   "text": "No restriction of supply is expected and the assessment is recorded",
+   "basis": [
+    "CH5-5.71"
+   ]
+  },
+  {
+   "id": "sc.inform",
+   "kind": "subprocess",
+   "label": "Inform the MAH",
+   "lane": "qa",
+   "phase": "inform",
+   "calls": [
+    "EV-08"
+   ],
+   "text": "Inform the marketing authorisation holder {{notice_time}} in writing; where {{client}} is the holder, report to the authorities ({{sop:EV-08}}).",
+   "records": [
+    "Notification of the constraint"
+   ],
+   "basis": [
+    "CH5-5.71",
+    "C"
+   ]
+  },
+  {
+   "id": "sc.update",
+   "kind": "task",
+   "label": "Update until resolved",
+   "lane": "qa",
+   "phase": "inform",
+   "text": "Update the holder on progress until supply is normal, and record the end of the constraint.",
+   "records": [
+    "Updates"
+   ],
+   "basis": [
+    "CH5-5.71"
+   ]
+  },
+  {
+   "id": "sc.end",
+   "kind": "end",
+   "label": "Supply normal",
+   "lane": "qa",
+   "phase": "inform",
+   "text": "Supply is back to normal",
+   "basis": [
+    "CH5-5.71"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "sc.start",
+   "to": "sc.assess",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "sc.assess",
+   "to": "sc.inform",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e03",
+   "from": "sc.assess",
+   "to": "sc.record",
+   "kind": "outcome",
+   "outcome": "no"
+  },
+  {
+   "id": "e04",
+   "from": "sc.inform",
+   "to": "sc.update",
+   "kind": "sequence"
+  },
+  {
+   "id": "e05",
+   "from": "sc.update",
+   "to": "sc.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

@@ -1,0 +1,54 @@
+# Questions for data integrity incidents (EV-12): the procedures it hands over to (L3) and its own
+# questions (L6).
+#
+# Defaults are labelled with their class of evidence and are NOT validated by a subject matter expert.
+# The classification and the reporting channel are policy choices: their defaults are only offered.
+
+questions:
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      QS-08: Data governance and data integrity
+      QS-06: Escalation of significant quality events to management
+      EV-01: Deviation management
+      EV-03: Corrective and preventive action (CAPA)
+      EV-08: Regulatory reporting of quality events
+      RL-01: Batch record review and disposition
+    profile: sop_index
+    required: false
+
+  - id: report_channel
+    layer: L6
+    group: Reporting
+    text: How can staff report a data integrity concern?
+    type: choice
+    options:
+      direct: to their manager, to QA or to the Data Integrity Lead, without fear of blame for reporting
+      confidential: to their manager, to QA, or through a confidential reporting line, without fear of blame for reporting
+    policy: true
+    required: true
+    default: {value: confidential, class: P, note: Common practice; a confidential route helps staff report suspected falsification.}
+
+  - id: classification
+    layer: L6
+    group: Classification
+    text: How are data integrity incidents classified?
+    type: choice
+    options:
+      three: "critical (deliberate falsification suspected, or an impact on released product or a submission), major (data unreliable but no impact on released product), minor (an error corrected with no impact)"
+      two: "significant (a possible impact on product quality, patient safety or a regulatory decision, or falsification suspected) or not significant"
+    policy: true
+    required: true
+    default: {value: three, class: P, note: Common practice; it matches deviation classification.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are data integrity incident records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure, and at least as long as the records the incident concerns.", class: C, mode: apply}

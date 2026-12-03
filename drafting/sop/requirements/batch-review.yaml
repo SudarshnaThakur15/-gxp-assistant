@@ -1,0 +1,125 @@
+# Requirements for batch record review and disposition (RL-01). One quote each, word for word from
+# the source (pack_check verifies every quote against the corpus copy). `class`: U universal,
+# R regime-specific.
+
+requirements:
+  # --- US: the quality control unit reviews the records and approves or rejects the batch
+  - id: CFR-211.192-review
+    source: US-CFR-211
+    locator: "211.192"
+    quote: >-
+      All drug product production and control records, including those for packaging and labeling, shall
+      be reviewed and approved by the quality control unit to determine compliance with all established,
+      approved written procedures before a batch is released or distributed.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.192-investigate
+    source: US-CFR-211
+    locator: "211.192"
+    quote: >-
+      Any unexplained discrepancy (including a percentage of theoretical yield exceeding the maximum or
+      minimum percentages established in master production and control records) or the failure of a
+      batch or any of its components to meet any of its specifications shall be thoroughly investigated,
+      whether or not the batch has already been distributed.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.192-extend
+    source: US-CFR-211
+    locator: "211.192"
+    quote: >-
+      The investigation shall extend to other batches of the same drug product and other drug products
+      that may have been associated with the specific failure or discrepancy. A written record of the
+      investigation shall be made and shall include the conclusions and followup.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.22a
+    source: US-CFR-211
+    locator: "211.22(a)"
+    quote: >-
+      There shall be a quality control unit that shall have the responsibility and authority to approve
+      or reject all components, drug product containers, closures, in-process materials, packaging
+      material, labeling, and drug products
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.22a-contract
+    source: US-CFR-211
+    locator: "211.22(a)"
+    quote: >-
+      The quality control unit shall be responsible for approving or rejecting drug products
+      manufactured, processed, packed, or held under contract by another company.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, US]}, {eq: [rules.contract, true]}]}
+  - id: CFR-211.165a
+    source: US-CFR-211
+    locator: "211.165(a)"
+    quote: >-
+      For each batch of drug product, there shall be appropriate laboratory determination of satisfactory
+      conformance to final specifications for the drug product, including the identity and strength of
+      each active ingredient, prior to release.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+
+  # --- EU and GB: the product assessment before certification
+  - id: EU-CH1-1.9-vi
+    source: EU-GMP-CH1
+    locator: "1.9 (vi)"
+    quote: >-
+      Records are made of the results of inspection and that testing of materials, intermediate, bulk,
+      and finished products is formally assessed against specification. Product assessment includes a
+      review and evaluation of relevant production documentation and an assessment of deviations from
+      specified procedures;
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH1-1.9-vii
+    source: EU-GMP-CH1
+    locator: "1.9 (vii)"
+    quote: >-
+      No batch of product is released for sale or supply prior to certification by a Qualified Person
+      that it is in accordance with the requirements of the relevant authorisations in accordance with
+      annex 16;
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH4-4.27-release
+    source: EU-GMP-CH4
+    locator: "4.27"
+    quote: >-
+      Written release and rejection procedures should be available for materials and products, and in
+      particular for the certification for sale of the finished product by the Qualified Person(s).
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+
+  # --- active substances (ICH Q7; EU GMP Part II; FDA guidance)
+  - id: Q7-2.22-release
+    source: ICH-Q7
+    locator: "2.22 (1)"
+    quote: >-
+      Releasing or rejecting all APIs. Releasing or rejecting intermediates for use outside the control
+      of the manufacturing company;
+    class: U
+    applies_when: {eq: [rules.api, true]}
+  - id: Q7-6.70
+    source: ICH-Q7
+    locator: "6.70"
+    quote: >-
+      Written procedures should be established and followed for the review and approval of batch
+      production and laboratory control records, including packaging and labelling, to determine
+      compliance of the intermediate or API with established specifications before a batch is released
+      or distributed.
+    class: U
+    applies_when: {eq: [rules.api, true]}
+  - id: Q7-6.71
+    source: ICH-Q7
+    locator: "6.71"
+    quote: >-
+      Batch production and laboratory control records of critical process steps should be reviewed and
+      approved by the quality unit(s) before an API batch is released or distributed. Production and
+      laboratory control records of non-critical process steps can be reviewed by qualified production
+      personnel or other units following procedures approved by the quality unit(s).
+    class: U
+    applies_when: {eq: [rules.api, true]}
+  - id: Q7-6.72
+    source: ICH-Q7
+    locator: "6.72"
+    quote: All deviation, investigation, and OOS reports should be reviewed as part of the batch record review before the batch is released.
+    class: U
+    applies_when: {eq: [rules.api, true]}

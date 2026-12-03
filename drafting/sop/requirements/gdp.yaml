@@ -1,0 +1,58 @@
+# Requirements for good documentation practice (DC-02). One quote each, word for word from the
+# source (pack_check verifies every quote against the corpus copy). `class`: U universal, R
+# regime-specific.
+
+requirements:
+  # --- EU GMP Chapter 4 (EU and GB)
+  - id: EU-CH4-4.7
+    source: EU-GMP-CH4
+    locator: "4.7"
+    quote: Handwritten entries should be made in clear, legible, indelible way.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.8
+    source: EU-GMP-CH4
+    locator: "4.8"
+    quote: >-
+      Records should be made or completed at the time each action is taken and in such a way that all
+      significant activities concerning the manufacture of medicinal products are traceable.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.9
+    source: EU-GMP-CH4
+    locator: "4.9"
+    quote: >-
+      Any alteration made to the entry on a document should be signed and dated; the alteration should
+      permit the reading of the original information. Where appropriate, the reason for the alteration
+      should be recorded.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+
+  # --- MHRA data integrity guidance (GB)
+  - id: MHRA-DI-6.4
+    source: MHRA-GXP-DI
+    locator: "6.4"
+    quote: >-
+      The data should be collected and maintained in a secure manner, so that they are attributable,
+      legible, contemporaneously recorded, original (or a true copy) and accurate.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: MHRA-DI-3.10
+    source: MHRA-GXP-DI
+    locator: "3.10"
+    quote: >-
+      data governance measures should ensure that data is complete, consistent, enduring and available
+      throughout the data lifecycle.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+
+  # --- 21 CFR Part 211 (US)
+  - id: CFR-211.100b-time
+    source: US-CFR-211
+    locator: "211.100(b)"
+    quote: >-
+      Written production and process control procedures shall be followed in the execution of the
+      various production and process control functions and shall be documented at the time of
+      performance.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

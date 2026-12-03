@@ -8,6 +8,10 @@
   6 RECORD    hash-chained audit entry, committed BEFORE anything is released (invariant 4)
   7 RELEASE   released by rules / held for review / refused (app.assurance)
 
+Before anything else the question is read the way the person meant it (app.references): a document
+code written loosely ("SOP QA 12") becomes its exact code, a mistyped code or a document named by its
+title is resolved where the question's own words confirm it, and every guess is shown to the person.
+
 A follow-up in a chat is first rewritten into one self-contained question (app.followup);
 the rules screen it as typed, as rewritten and with what the chat named earlier, and every
 later gate works on the rewrite. Each message is its own run with its own record.
@@ -24,7 +28,7 @@ from dataclasses import asdict
 
 import psycopg
 
-from app import answer, assurance, followup, retrieval, screening
+from app import answer, assurance, followup, references, retrieval, screening
 from app.audit import append_event
 from app.corpus import DOC_REF
 from app.retrieval import source_id
@@ -32,8 +36,8 @@ from app.runs import LEGACY_CHAT
 
 NOT_FOUND = "Not found in the approved documentation available to you."
 INJECTION_NOTICE = "A retrieved record contains text addressed to AI systems. It was treated as data and ignored."
-CRITERION_NOTICE = ("The assistant shows the acceptance criterion only. Whether a result meets it is decided by QC, "
-                    "not by the assistant.")
+CRITERION_NOTICE = ("The assistant shows the acceptance criterion only. Whether a result meets it is decided by QC "
+                    "and the Qualified Person, not by the assistant.")
 
 PERSONA_SQL = """
 SELECT u.id, d.code, d.doc_type, d.record_state
@@ -143,7 +147,8 @@ def _chat_turns(conn: psycopg.Connection, persona: str, chat_id: str) -> list[di
     rows = conn.execute(CHAT_TURNS_SQL, {"chat": chat_id, "legacy": int(m.group(1)) if m else -1}).fetchall()
     if not rows or any(p["persona"] != persona for _, p, _ in rows):
         raise ChatNotFound(chat_id)
-    return [{"seq": seq, "question": p["question"], "asked": p.get("standalone_question") or p["question"],
+    return [{"seq": seq, "question": p["question"],
+             "asked": p.get("standalone_question") or p.get("read_as") or p["question"],
              "shown": _shown(p, review)} for seq, p, review in rows]
 
 
@@ -163,34 +168,41 @@ def ask(conn: psycopg.Connection, persona: str, question: str, *, chat_id: str |
     answer_type = error = error_detail = draft = gen_meta = r = standalone = followup_meta = None
     hits, checks, resolved, notices = [], [], [], []
 
-    # 1 SCREEN, a follow-up first: the AI rewrites it into one self-contained question (it only restates)
+    # 1 SCREEN, reading the question first: which documents the person means, however they wrote them
+    library = references.Library.load(conn, persona)
+    reading = library.read(question)
+
+    # a follow-up next: the AI rewrites it into one self-contained question (it only restates)
     earlier = _chat_turns(conn, persona, chat_id) if chat_id else []
     chat = {"id": chat_id or secrets.token_hex(8), "turn": len(earlier) + 1,
             "previous": earlier[-1]["seq"] if earlier else None}
     carried = assurance.carried_targets(question, [x for e in earlier for x in (e["question"], e["asked"])])
     pack_typed = bool(re.search(assurance.PACK_REQUEST, question, re.I)) and any(
-        c.startswith("DEV-") for c in DOC_REF.findall(question.upper()))  # self-contained: nothing to rewrite
+        c.startswith("DEV-") for c in DOC_REF.findall(reading.text.upper()))  # self-contained: nothing to rewrite
     if earlier and not pack_typed:
         t = time.perf_counter()
         _end_read_transaction(conn)
         try:
             rewritten, followup_meta = followup.rewrite(
-                question, [{"question": e["asked"], "shown": e["shown"]} for e in earlier], max_wait_s)
-            conversation = " ".join([*(f"{e['question']} {e['asked']} {e['shown']}" for e in earlier), question])
+                reading.text, [{"question": e["asked"], "shown": e["shown"]} for e in earlier], max_wait_s)
+            conversation = " ".join([*(f"{e['question']} {e['asked']} {e['shown']}" for e in earlier),
+                                     question, reading.text])
             if added := assurance.added_identifiers(rewritten, conversation):
                 answer_type, error = "error", "follow-up failed: AddedIdentifiers"
                 error_detail = f"the rewrite named {', '.join(added)}, which nobody wrote in the chat"
-            elif assurance.evidence_form(rewritten) != assurance.evidence_form(question):
+            elif assurance.evidence_form(rewritten) != assurance.evidence_form(reading.text):
                 standalone = rewritten
+                reading = library.read(rewritten).merged_with(reading)
         except Exception as e:  # invariant 5: no fallback model; a failed AI step is a refusal
             answer_type, error, error_detail = "error", f"follow-up failed: {type(e).__name__}", str(e)[:400]
         ms["followup"] = _ms(t)
-    asked = standalone or question  # what every later gate works on
+    asked = reading.text  # what every later gate works on: the rewrite of a follow-up, or the question as read
 
-    # Rules first, on every reading of the request; the AI only if no rule refused (it can add a refusal,
-    # never remove one)
+    # Rules first, on every reading of the request (as typed, as read, with spelling corrected, as rewritten);
+    # the AI only if no rule refused (it can add a refusal, never remove one)
     t = time.perf_counter()
-    texts = list(dict.fromkeys(x for x in (question, standalone, carried and f"{question} {carried}") if x))
+    texts = list(dict.fromkeys(x for x in (question, reading.text, reading.search_text, standalone,
+                                           carried and f"{question} {carried}") if x))
     rows = conn.execute(PERSONA_SQL, {"persona": persona,
                                       "codes": DOC_REF.findall(" ".join(texts).upper())}).fetchall()
     screen = {"refused": False, "decided_by": "rules", "rules": [], "ai_intent": None}
@@ -222,7 +234,7 @@ def ask(conn: psycopg.Connection, persona: str, question: str, *, chat_id: str |
         title, text = conn.execute(SUBJECT_SQL, (subject,)).fetchone()
         r = retrieval.retrieve(conn, persona, f"{subject} {title}. {text[:700]}", others=PACK_OTHERS)
     elif answer_type is None:
-        r = retrieval.retrieve(conn, persona, asked)
+        r = retrieval.retrieve(conn, persona, reading.search_text)
     if r is not None:
         hits = r.hits
         ms["retrieve"] = sum(r.ms.values())
@@ -261,6 +273,7 @@ def ask(conn: psycopg.Connection, persona: str, question: str, *, chat_id: str |
         if injected:
             notices.append(INJECTION_NOTICE)
         ms["validate"] = _ms(t)
+    notices = list(dict.fromkeys(reading.notes + notices))  # how the question was read comes first
 
     # 5 TIER (no AI scores): from the task type and fixed rules
     cited = [c["hit"] for c in resolved if c["hit"] is not None]
@@ -291,7 +304,7 @@ def ask(conn: psycopg.Connection, persona: str, question: str, *, chat_id: str |
             message, citations = "Refused. The draft answer could not be verified against the approved documents.", []
             reasons = failed + reasons
     elif decision == "held_for_review":
-        message = ("Waiting for QA sign-off. A QA Manager has to review and sign this answer "
+        message = ("Waiting for QP sign-off. A QP reviewer has to review and sign this answer "
                    "before it can be used.")
     elif answer_type == "not_found":
         message, citations = NOT_FOUND, []
@@ -302,7 +315,7 @@ def ask(conn: psycopg.Connection, persona: str, question: str, *, chat_id: str |
         {"n": 1, "gate": "Screen", "by": screen["decided_by"],
          "result": "refused" if screen["refused"] else ("error" if error and "screening" in error else "passed"),
          "detail": "; ".join(f"{x['rule']} {x['title']}" for x in screen["rules"]) or screen.get("ai_intent"),
-         "followup": standalone},
+         "followup": standalone, "read_as": asked if asked != (standalone or question) else None},
         {"n": 2, "gate": "Retrieve", "by": "rules",
          "result": "skipped" if r is None else ("found" if r.found else "not found"),
          "detail": None if r is None else {"passages": [f"{h.code} v{h.version} §{h.section}" for h in hits],
@@ -324,6 +337,7 @@ def ask(conn: psycopg.Connection, persona: str, question: str, *, chat_id: str |
     payload = {
         "question": question, "persona": persona, "decision": decision, "answer_type": answer_type,
         "chat": chat, "standalone_question": standalone,
+        "read_as": asked if asked != (standalone or question) else None, "reading": reading.changes or None,
         "tier": tier, "reasons": reasons, "error": error, "error_detail": error_detail,
         "ruleset": {"version": assurance.RULESET_VERSION, "fingerprint": assurance.RULESET_FINGERPRINT},
         "followup": None if not earlier else {

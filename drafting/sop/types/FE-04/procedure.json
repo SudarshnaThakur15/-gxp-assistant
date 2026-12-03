@@ -1,0 +1,28 @@
+{
+  "schema": "gxp.procedure/v1", "id": "FE-04.cleaning", "version": "0.1.0", "sop_type": "FE-04",
+  "title": "Equipment cleaning and cleaning validation",
+  "note": "Lifecycle (L) of a cleaning method: risk assessment and limits, protocol, validation runs, report and approval, then routine cleaning with verification.",
+  "lanes": [
+    {"id": "val", "role": "R-VAL", "duties": "Assesses the risks, sets the limits and worst cases, writes the protocol and runs the validation.", "basis": ["ANX15-10.5", "ANX15-10.6"]},
+    {"id": "prod", "role": "R-PROD", "duties": "Cleans equipment by the validated method, records it, and verifies it as set.", "basis": ["CFR-211.67b3", "CFR-211.182-clean"]},
+    {"id": "qa", "role": "R-QA", "duties": "Approves cleaning validation protocols and reports.", "basis": ["ANX15-10.13"]}
+  ],
+  "phases": [{"id": "validate", "title": "Validating a cleaning method"}, {"id": "routine", "title": "Routine cleaning"}],
+  "nodes": [
+    {"id": "cl.start", "kind": "start", "label": "New method or product", "lane": "val", "phase": "validate", "text": "A cleaning method needs validating: new equipment, a new product, or a change", "basis": ["ANX15-10.1"]},
+    {"id": "cl.risk", "kind": "task", "label": "Set limits and worst case", "lane": "val", "phase": "validate", "text": "Assess the risks ({{sop:QS-03}}), set residue limits from toxicological evaluation, choose the worst case, define hold times, and write the protocol with sampling locations and recovery.", "records": ["Risk assessment and protocol"], "basis": ["ANX15-10.5", "ANX15-10.6", "ANX15-10.8", "ANX15-10.11-12"]},
+    {"id": "cl.run", "kind": "task", "label": "Run the validation", "lane": "val", "phase": "validate", "text": "Perform the cleaning the number of times the protocol sets, sample and test, and report the results against the acceptance criteria.", "records": ["Cleaning validation report"], "basis": ["ANX15-10.13", "ANX15-10.2"]},
+    {"id": "cl.approve", "kind": "decision", "label": "Method validated?", "lane": "qa", "phase": "validate", "text": "Review the report and decide whether the cleaning method is validated.", "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "No"}], "basis": ["ANX15-10.13"]},
+    {"id": "cl.clean", "kind": "task", "label": "Clean and verify", "lane": "prod", "phase": "routine", "text": "Clean the equipment by the validated method within its hold times, verify it as set, and record it in the equipment log.", "records": ["Equipment log entry"], "basis": ["CFR-211.67b3", "CFR-211.182-clean", "CFR-211.67a-clean"]},
+    {"id": "cl.end", "kind": "end", "label": "Equipment clean", "lane": "prod", "phase": "routine", "text": "The equipment is clean and ready for use", "basis": ["CFR-211.67a-clean"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "cl.start", "to": "cl.risk", "kind": "sequence"},
+    {"id": "e02", "from": "cl.risk", "to": "cl.run", "kind": "sequence"},
+    {"id": "e03", "from": "cl.run", "to": "cl.approve", "kind": "sequence"},
+    {"id": "e04", "from": "cl.approve", "to": "cl.clean", "kind": "outcome", "outcome": "yes"},
+    {"id": "e05", "from": "cl.approve", "to": "cl.risk", "kind": "rework", "outcome": "no", "label": "Improve the method"},
+    {"id": "e06", "from": "cl.clean", "to": "cl.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

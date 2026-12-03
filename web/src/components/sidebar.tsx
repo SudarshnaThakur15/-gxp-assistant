@@ -1,78 +1,88 @@
+import { cookies } from "next/headers";
+import Image from "next/image";
+
+import { DesktopSidebar } from "@/components/desktop-sidebar";
 import { MobileMenu } from "@/components/mobile-menu";
 import { NavLinks } from "@/components/nav-links";
 import { PersonaSwitcher } from "@/components/persona-switcher";
-import { getReviewCount, getTeamCount, settle } from "@/lib/api";
+import { getDraftCount, getReviewCount, getTeamCount, settle } from "@/lib/api";
 import { getCurrentPersona } from "@/lib/persona";
-import { AI_MODEL } from "@/lib/site";
+import { SIDEBAR_PREFERENCE } from "@/lib/sidebar-preference";
+import pqpMark from "@/assets/pqp-mark.png";
+import pqpWordmark from "@/assets/pqp-wordmark.png";
 
 const ROLE = {
-  qa_analyst: { label: "QA Analyst", note: "Asks questions and sees only their own. A held answer reaches them after QA signs it." },
-  qa_manager: { label: "QA Manager", note: "Reviews and e-signs held answers for the programmes they cover." },
-  auditor: { label: "Auditor · read-only", note: "Sees every question, answer and audit entry. Cannot ask or sign." },
-  team_member: { label: "Team member", note: "Answers questions the documents could not, for the teams they cover. Cannot ask or sign." },
+  qa_analyst: "Consultant",
+  qa_manager: "QP reviewer",
+  auditor: "Auditor · read-only",
+  team_member: "Team member",
 };
 
 function Brand() {
   return (
-    <div>
-      <p className="font-display text-lg font-extrabold leading-tight tracking-tight text-white">GxP Knowledge Assistant</p>
-      <p className="mt-1 text-[11px] font-medium uppercase tracking-[0.14em] text-white/60">Assurance demo</p>
+    <div className="flex items-center">
+      {/* the mark's blue dots need a white ground on a bright navigation */}
+      <span className="inline-flex shrink-0 rounded-lg bg-card p-1">
+        <Image src={pqpMark} alt="PQP Group" priority className="h-7 w-auto" />
+      </span>
+      <div className="workspace-brand-name flex w-max items-center gap-2.5">
+        {/* the wordmark drawn in the navigation's text colour, whatever the theme */}
+        <span aria-hidden="true" className="h-8 bg-nav-text" style={{
+          aspectRatio: `${pqpWordmark.width} / ${pqpWordmark.height}`,
+          maskImage: `url(${pqpWordmark.src})`, maskSize: "contain", maskRepeat: "no-repeat",
+          WebkitMaskImage: `url(${pqpWordmark.src})`, WebkitMaskSize: "contain", WebkitMaskRepeat: "no-repeat",
+        }} />
+        <span aria-hidden="true" className="h-7 w-px bg-nav-line" />
+        <p className="text-xs font-semibold leading-4 text-nav-text">Knowledge<br />Assistant</p>
+      </div>
     </div>
   );
 }
 
-const FOOTER = `Fictional documents and people. Real AI model (${AI_MODEL} on Groq). Not a validated system.`;
-
 export async function Sidebar() {
-  const { data, error } = await settle(getCurrentPersona());
+  const [{ data, error }, cookieStore] = await Promise.all([settle(getCurrentPersona()), cookies()]);
+  const collapsed = cookieStore.get(SIDEBAR_PREFERENCE)?.value === "collapsed";
   if (!data) {
+    const message = <p className="rounded-lg bg-fail-bg p-3 text-sm text-fail-text">API unreachable: {error}</p>;
     return (
-      <aside className="bg-ink p-4 text-sm text-white lg:w-[264px] lg:shrink-0">
-        <Brand />
-        <p className="mt-4 rounded-lg bg-fail-bg p-3 text-fail-text">API unreachable: {error}</p>
+      <aside className="workspace-navigation bg-nav text-nav-text print:hidden lg:sticky lg:top-0 lg:self-start">
+        <div className="space-y-3 p-4 lg:hidden"><Brand />{message}</div>
+        <DesktopSidebar brand={<Brand />} initialCollapsed={collapsed}>{message}</DesktopSidebar>
       </aside>
     );
   }
   const { current, all } = data;
   const role = ROLE[current.role];
-  const [count, teamCount] = await Promise.all([
+  const [count, teamCount, draftCount] = await Promise.all([
     current.can_sign ? settle(getReviewCount(current.id)) : null,
     current.teams.length ? settle(getTeamCount(current.id)) : null,
+    current.can_sign ? settle(getDraftCount(current.id)) : null,
   ]);
   const waiting = count?.data?.waiting ?? 0;
 
-  const viewingAs = (
-    <div className="flex flex-col gap-2.5 rounded-xl border border-ink-line p-3.5">
-      <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/55">Viewing as</p>
-      <div>
-        <p className="font-medium text-white">{current.name}</p>
-        <p className="text-sm text-white/70">{role.label}</p>
-      </div>
-      <p className="text-[13px] leading-snug text-white/65">{role.note}</p>
-      <p className="text-xs text-white/50">
-        {current.teams.length ? `Answers for ${current.teams.map((x) => x.name).join(", ")}` : current.clients.join(" · ")}
-      </p>
-      <PersonaSwitcher key={current.id} personas={all} currentId={current.id} />
-    </div>
+  const account = <PersonaSwitcher key={current.id} current={current} personas={all} />;
+  const nav = (
+    <NavLinks role={current.role} waiting={waiting} teamWaiting={teamCount?.data?.waiting ?? 0}
+      draftsWaiting={draftCount?.data?.waiting ?? 0} />
   );
-  const nav = <NavLinks role={current.role} waiting={waiting} teamWaiting={teamCount?.data?.waiting ?? 0} />;
 
   return (
-    <aside className="bg-ink text-white print:hidden lg:sticky lg:top-0 lg:h-screen lg:w-[264px] lg:shrink-0 lg:overflow-y-auto">
-      <MobileMenu brand={<Brand />} who={`${current.name} · ${role.label}`}>
-        {viewingAs}
+    <aside className="workspace-navigation bg-nav text-nav-text print:hidden lg:sticky lg:top-0 lg:self-start">
+      <MobileMenu key={current.id} brand={<Brand />} who={`${current.name} · ${role}`}>
         {nav}
+        <div className="border-t border-nav-line pt-3">{account}</div>
+        <p className="text-xs text-nav-muted">Demo · fictional clients and data</p>
       </MobileMenu>
-      <div className="hidden h-full flex-col gap-7 px-4 py-6 lg:flex">
-        <Brand />
-        {viewingAs}
-        {nav}
-        <p className="mt-auto text-xs leading-relaxed text-white/45">{FOOTER}</p>
-      </div>
+      <DesktopSidebar brand={<Brand />} initialCollapsed={collapsed} footer={account}>
+        <div className="flex min-h-full flex-col gap-5">
+          {nav}
+          <p className="mt-auto border-t border-nav-line pt-3 text-xs text-nav-muted">Demo · fictional clients and data</p>
+        </div>
+      </DesktopSidebar>
     </aside>
   );
 }
 
 export function SidebarFallback() {
-  return <aside className="h-14 bg-ink lg:h-screen lg:w-[264px] lg:shrink-0" />;
+  return <aside className="workspace-navigation h-16 bg-nav print:hidden lg:h-dvh lg:w-[248px] lg:shrink-0" />;
 }

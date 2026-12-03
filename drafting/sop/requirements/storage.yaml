@@ -1,0 +1,73 @@
+# Requirements for storage, stock rotation and status labelling (MA-02). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+- id: CH5-5.7
+  source: EU-GMP-CH5
+  locator: "5.7"
+  quote: >-
+    All materials and products should be stored under the appropriate conditions established by the manufacturer
+    and in an orderly fashion to permit batch segregation and stock rotation.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.13
+  source: EU-GMP-CH5
+  locator: "5.13"
+  quote: >-
+    Labels applied to containers, equipment or premises should be clear, unambiguous and in the company's agreed
+    format.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.32
+  source: EU-GMP-CH5
+  locator: "5.32"
+  quote: Starting materials in the storage area should be appropriately labelled (see section 13).
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH4-4.24
+  source: EU-GMP-CH4
+  locator: "4.24"
+  quote: >-
+    There should be written procedures for the internal labeling, quarantine and storage of starting materials,
+    packaging materials and other materials, as appropriate.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CFR-211.142
+  source: US-CFR-211
+  locator: "211.142"
+  quote: >-
+    (a) Quarantine of drug products before release by the quality control unit. (b) Storage of drug products
+    under appropriate conditions of temperature, humidity, and light so that the identity, strength, quality,
+    and purity of the drug products are not affected.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US
+- id: CFR-211.80b
+  source: US-CFR-211
+  locator: 211.80(b) and (c)
+  quote: >-
+    Components and drug product containers and closures shall at all times be handled and stored in a manner
+    to prevent contamination.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US

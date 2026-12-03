@@ -1,0 +1,238 @@
+# Requirements for emergency unblinding and recall of investigational products (CT-02). One quote
+# each, word for word from the source (pack_check verifies every quote against the corpus copy).
+# `class`: U universal, R regime-specific.
+#
+# In the EU, Regulation (EU) 2017/1569 and the Commission's IMP guidelines apply; in Great Britain,
+# Annex 13 (2010) still applies. EU GMP Chapter 8 applies in both. ICH E6(R3) applies to sponsors
+# everywhere; 21 CFR 312 to US sponsors.
+
+requirements:
+  # --- EU GMP Chapter 8 (EU and GB)
+  - id: EU-CH8-8.24-sites
+    source: EU-GMP-CH8
+    locator: "8.24"
+    quote: >-
+      In the case of investigational medicinal products, all trial sites should be identified and the
+      countries of destination should be indicated.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH8-8.24-unblind
+    source: EU-GMP-CH8
+    locator: "8.24"
+    quote: >-
+      The sponsor should implement a procedure for the rapid unblinding of blinded products, where this
+      is necessary for a prompt recall. The sponsor should ensure that the procedure discloses the
+      identity of the blinded product only in so far as is necessary.
+    class: R
+    applies_when: {all: [{eq: [rules.eu_gb, true]}, {eq: [answers.blinded, true]}]}
+  - id: EU-CH8-8.24-mah
+    source: EU-GMP-CH8
+    locator: "8.24"
+    quote: >-
+      the manufacturer of the investigational medicinal product should, in cooperation with the sponsor,
+      inform the marketing authorisation holder of any quality defect that could be related to the
+      authorised medicinal product.
+    class: R
+    applies_when: {all: [{eq: [rules.eu_gb, true]}, {eq: [answers.authorised_products, true]}]}
+
+  # --- EU: Regulation (EU) 2017/1569 and the Commission's IMP guidelines
+  - id: REG1569-14-recall
+    source: EU-REG-2017-1569
+    locator: "Article 14(1)"
+    quote: >-
+      The manufacturer shall, in cooperation with the sponsor, implement a system for recording and
+      reviewing complaints together with an effective system for recalling investigational medicinal
+      products which have already entered the distribution network promptly and at any time.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: REG1569-14-inform
+    source: EU-REG-2017-1569
+    locator: "Article 14(1)"
+    quote: >-
+      The manufacturer shall record and investigate any complaint concerning a defect and shall inform
+      the sponsor and the competent authority of the Member States concerned of any defect that could
+      result in a recall or abnormal restriction on supply.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: REG1569-14-sites
+    source: EU-REG-2017-1569
+    locator: "Article 14(1)"
+    quote: All trial sites shall be identified and, in so far as possible, the countries of destination shall be indicated.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: REG1569-14-unblind
+    source: EU-REG-2017-1569
+    locator: "Article 14(2)"
+    quote: >-
+      Where blinding of investigational medicinal products is required by the protocol of a clinical
+      trial, the manufacturer in conjunction with the sponsor shall implement a procedure for the rapid
+      unblinding of blinded products, where this is necessary for a prompt recall as referred to in
+      paragraph 1. The manufacturer shall ensure that the procedure discloses the identity of the blinded
+      product only in so far as it is necessary.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [answers.blinded, true]}]}
+  - id: IMP-11.1
+    source: EU-GMP-IMP
+    locator: "11.1"
+    quote: >-
+      Procedures for retrieving investigational medicinal products and documenting this retrieval should
+      in line with Article 14 of the Delegated Regulation be agreed by the sponsor in cooperation with
+      the manufacturer, where different. The manufacturer, investigator and the sponsor's representative
+      need to understand their obligations under the retrieval procedure.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: IMP-11.1-inventory
+    source: EU-GMP-IMP
+    locator: "11.1"
+    quote: To facilitate recall, a detailed inventory of the shipments made by the manufacturer should be maintained.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: IMP-11.2
+    source: EU-GMP-IMP
+    locator: "11.2"
+    quote: >-
+      Returned investigational medicinal products should be clearly identified and stored in an
+      appropriately controlled, dedicated area. Inventory records of returned products should be kept.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: IMP-6.4
+    source: EU-GMP-IMP
+    locator: "6.4"
+    quote: >-
+      Where products are blinded, systems should be in place to ensure that the blind is achieved and
+      maintained while allowing for identification of "blinded" products, when necessary, including
+      batch numbers of the products before the blinding operation. Rapid identification of product
+      should also be possible in an emergency.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [answers.blinded, true]}]}
+  - id: IMP-5.4-codes
+    source: EU-GMP-IMP
+    locator: "5.4"
+    quote: >-
+      Procedures should describe the specification, generation, testing, security, distribution, handling
+      and retention of any randomisation code used for packaging investigational medicinal products as
+      well as code-break mechanism.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [answers.blinded, true]}]}
+
+  # --- Great Britain: Annex 13 (2010)
+  - id: ANX13-21
+    source: EU-GMP-ANX13
+    locator: "21"
+    quote: >-
+      Where products are blinded, systems should be in place to ensure that the blind is achieved and
+      maintained while allowing for identification of "blinded" products when necessary, including the
+      batch numbers of the products before the blinding operation. Rapid identification of product should
+      also be possible in an emergency.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, GB]}, {eq: [answers.blinded, true]}]}
+  - id: ANX13-22
+    source: EU-GMP-ANX13
+    locator: "22"
+    quote: >-
+      Procedures should describe the generation, security, distribution, handling and retention of any
+      randomisation code used for packaging investigational products, and code-break mechanisms.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, GB]}, {eq: [answers.blinded, true]}]}
+  - id: ANX13-49
+    source: EU-GMP-ANX13
+    locator: "49"
+    quote: >-
+      Procedures for retrieving investigational medicinal products and documenting this retrieval should be
+      agreed by the sponsor, in collaboration with the manufacturer or importer where different. The
+      investigator and monitor need to understand their obligations under the retrieval procedure.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: ANX13-50
+    source: EU-GMP-ANX13
+    locator: "50"
+    quote: >-
+      The Sponsor should ensure that the supplier of any comparator or other medication to be used in a
+      clinical trial has a system for communicating to the Sponsor the need to recall any product supplied.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, GB]}, {eq: [rules.sponsor, true]}]}
+  - id: ANX13-52
+    source: EU-GMP-ANX13
+    locator: "52"
+    quote: >-
+      Returned investigational medicinal products should be clearly identified and stored in an
+      appropriately controlled, dedicated area. Inventory records of the returned medicinal products should
+      be kept.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+
+  # --- ICH E6(R3): the sponsor's blinding and retrieval processes (every market)
+  - id: E6-2.11-emergency
+    source: ICH-E6R3
+    locator: "2.11"
+    quote: >-
+      In the case of an emergency, to protect participant safety, the investigator should be prepared and
+      capable from the start of the trial to perform unblinding without undue delay and hindrance.
+    class: U
+    applies_when: {all: [{eq: [rules.sponsor, true]}, {eq: [answers.blinded, true]}]}
+  - id: E6-2.11-report
+    source: ICH-E6R3
+    locator: "2.11"
+    quote: >-
+      The investigator should promptly document and explain to the sponsor any premature unblinding (e.g.,
+      accidental unblinding, emergency unblinding to protect trial participant, unblinding due to an SAE)
+      of the investigational product(s).
+    class: U
+    applies_when: {all: [{eq: [rules.sponsor, true]}, {eq: [answers.blinded, true]}]}
+  - id: E6-3.15.2-d-i
+    source: ICH-E6R3
+    locator: "3.15.2 (d)(i)"
+    quote: >-
+      A process to blind individuals, including the sponsor staff, trial participant, investigator and/or
+      investigator site staff, as appropriate, to the investigational product identity and assignment, and
+      a process to prevent and detect inappropriate unblinding;
+    class: U
+    applies_when: {all: [{eq: [rules.sponsor, true]}, {eq: [answers.blinded, true]}]}
+  - id: E6-3.15.2-d-ii
+    source: ICH-E6R3
+    locator: "3.15.2 (d)(ii)"
+    quote: >-
+      A procedure and mechanism that permits the investigator to rapidly identify the product(s) in case of
+      a medical emergency where unblinding is considered necessary, while protecting the identity of the
+      treatment assignment of the other trial participants;
+    class: U
+    applies_when: {all: [{eq: [rules.sponsor, true]}, {eq: [answers.blinded, true]}]}
+  - id: E6-3.15.2-d-iii
+    source: ICH-E6R3
+    locator: "3.15.2 (d)(iii)"
+    quote: >-
+      A mechanism that protects the blinding of the trial where a participant's treatment assignment is
+      unblinded for the purpose of safety reporting to regulatory authorities and/or IRB/IEC, where
+      appropriate.
+    class: U
+    applies_when: {all: [{eq: [rules.sponsor, true]}, {eq: [answers.blinded, true]}]}
+  - id: E6-3.15.3-retrieval
+    source: ICH-E6R3
+    locator: "3.15.3 (iii)"
+    quote: >-
+      Maintain a process for retrieving investigational products and documenting this retrieval (e.g., for
+      deficient product recall, return and destruction or alternative disposition after trial completion,
+      or expired product reclaim);
+    class: U
+    applies_when: {eq: [rules.sponsor, true]}
+
+  # --- US sponsors: 21 CFR 312
+  - id: CFR-312.56d
+    source: US-CFR-312
+    locator: "312.56(d)"
+    quote: >-
+      A sponsor who determines that its investigational drug presents an unreasonable and significant risk
+      to subjects shall discontinue those investigations that present the risk, notify FDA, all
+      institutional review boards, and all investigators who have at any time participated in the
+      investigation of the discontinuance, assure the disposition of all stocks of the drug outstanding as
+      required by § 312.59, and furnish FDA with a full report of the sponsor's actions.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, US]}, {eq: [rules.sponsor, true]}]}
+  - id: CFR-312.56d-time
+    source: US-CFR-312
+    locator: "312.56(d)"
+    quote: >-
+      The sponsor shall discontinue the investigation as soon as possible, and in no event later than 5
+      working days after making the determination that the investigation should be discontinued.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, US]}, {eq: [rules.sponsor, true]}]}

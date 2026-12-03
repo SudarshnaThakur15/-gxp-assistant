@@ -1,0 +1,27 @@
+# Decision tables for the data governance and data integrity SOP (QS-08). Hit policy and outputs as in
+# qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {includes: [answers.markets, GB]}
+        then: {cite: [MHRA-GXP-DI]}
+        basis: MHRA GXP data integrity guidance (2018), sections 3 and 6
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH4]}
+        basis: EU GMP 4.1 (integrity of records, hybrid systems)
+      - when: {all: [{includes: [answers.markets, US]}, {eq: [answers.computerised_systems, true]}]}
+        then: {cite: [US-CFR-211], set: {us: true}}
+        basis: 21 CFR 211.68(b) (computer systems)
+
+  - id: D-07.computerised
+    hit_policy: first
+    rules:
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.computerised_systems, true]}]}
+        then: {cite: [EU-GMP-ANX11], set: {computerised: true, computerised_eu: true}}
+        basis: Annex 11 sections 9 and 12
+      - when: {eq: [answers.computerised_systems, true]}
+        then: {set: {computerised: true, computerised_eu: false}}
+      - when: {}
+        then: {set: {computerised: false, computerised_eu: false}}

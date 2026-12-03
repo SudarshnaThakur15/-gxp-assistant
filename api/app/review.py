@@ -72,7 +72,8 @@ FAILED_ATTEMPTS_SQL = """
 SELECT count(*) FROM audit_log
  WHERE actor = %(actor)s AND event_type = 'signature_refused' AND payload ->> 'code' = 'wrong_password'
    AND recorded_at > now() - make_interval(mins => %(minutes)s)
-   AND seq > coalesce((SELECT max(seq) FROM audit_log WHERE actor = %(actor)s AND event_type = 'review'), 0)
+   AND seq > coalesce((SELECT max(seq) FROM audit_log WHERE actor = %(actor)s
+                                                    AND event_type IN ('review', 'draft_review')), 0)
 """
 
 
@@ -210,7 +211,9 @@ def decide(conn: psycopg.Connection, signer_id: str, ask_seq: int, decision: str
         raise
 
 
-def _decide(conn, actor, signer_id, ask_seq, decision, password, reason) -> dict:
+def authenticate(conn: psycopg.Connection, actor: str, signer_id: str, password: str) -> tuple[str, str]:
+    """The signer may sign, is not locked out, and re-entered their password. Returns (name, title).
+    Shared by every signature (held answers, document drafts), so they share one lockout."""
     signer = conn.execute(SIGNER_SQL, (signer_id,)).fetchone()
     if signer is None or not signer[3]:
         raise SignatureRefused("not_a_signer", "This user may not sign.")
@@ -225,7 +228,11 @@ def _decide(conn, actor, signer_id, ask_seq, decision, password, reason) -> dict
         left = MAX_FAILED_ATTEMPTS - failed - 1
         raise SignatureRefused("wrong_password", f"Wrong password. {left} attempt(s) left before signing is locked."
                                if left else f"Wrong password. Signing is now locked for {LOCKOUT_MINUTES} minutes.")
+    return name, title
 
+
+def _decide(conn, actor, signer_id, ask_seq, decision, password, reason) -> dict:
+    name, title = authenticate(conn, actor, signer_id, password)
     conn.execute("SELECT pg_advisory_xact_lock(hashtext('audit_log'))")  # same lock as audit_append
     rows = _held(conn, ask_seq)
     if not rows:
@@ -275,9 +282,9 @@ def answer_status(conn: psycopg.Connection, viewer_id: str, ask_seq: int) -> dic
             return None
     out = {"ask_seq": seq, "question": payload["question"]}
     if review is None:
-        return out | {"status": "held_for_review", "decision_label": "Waiting for QA sign-off",
-                      "message": "Waiting for QA sign-off. A QA Manager has to review and sign this answer "
-                                 "by a QA Manager before it can be used."}
+        return out | {"status": "held_for_review", "decision_label": "Waiting for QP sign-off",
+                      "message": "Waiting for QP sign-off. A QP reviewer has to review and sign this answer "
+                                 "before it can be used."}
     receipt = {"audit_seq": review_seq, "audit_hash": review_hash, "content_hash": review["content_hash"]}
     if review["outcome"] == "rejected":
         return out | {"status": "rejected", "decision_label": "Rejected in QA review",

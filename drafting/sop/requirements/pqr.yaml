@@ -1,0 +1,161 @@
+# Requirements for the product quality review (QS-04). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+  # --- EU and GB: EU GMP 1.10 and 1.11
+  - id: EU-CH1-1.10
+    source: EU-GMP-CH1
+    locator: "1.10"
+    quote: >-
+      Regular periodic or rolling quality reviews of all authorised medicinal products, including export
+      only products, should be conducted with the objective of verifying the consistency of the existing
+      process, the appropriateness of current specifications for both starting materials and finished
+      product, to highlight any trends and to identify product and process improvements.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH1-1.10-annual
+    source: EU-GMP-CH1
+    locator: "1.10"
+    quote: Such reviews should normally be conducted and documented annually, taking into account previous reviews
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH1-1.10-i
+    source: EU-GMP-CH1
+    locator: "1.10 (i)"
+    quote: >-
+      A review of starting materials including packaging materials used in the product, especially those
+      from new sources and in particular the review of supply chain traceability of active substances.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH1-1.10-ii-iii
+    source: EU-GMP-CH1
+    locator: "1.10 (ii) and (iii)"
+    quote: >-
+      (ii) A review of critical in-process controls and finished product results. (iii) A review of all
+      batches that failed to meet established specification(s) and their investigation.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH1-1.10-iv
+    source: EU-GMP-CH1
+    locator: "1.10 (iv)"
+    quote: >-
+      A review of all significant deviations or non-conformances, their related investigations, and the
+      effectiveness of resultant corrective and preventive actions taken.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH1-1.10-v-vi
+    source: EU-GMP-CH1
+    locator: "1.10 (v) and (vi)"
+    quote: >-
+      (v) A review of all changes carried out to the processes or analytical methods. (vi) A review of
+      Marketing Authorisation variations submitted, granted or refused, including those for third country
+      (export only) dossiers.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH1-1.10-vii-viii
+    source: EU-GMP-CH1
+    locator: "1.10 (vii) and (viii)"
+    quote: >-
+      (vii) A review of the results of the stability monitoring programme and any adverse trends. (viii) A
+      review of all quality-related returns, complaints and recalls and the investigations performed at the
+      time.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH1-1.10-ix-x
+    source: EU-GMP-CH1
+    locator: "1.10 (ix) and (x)"
+    quote: >-
+      (ix) A review of adequacy of any other previous product process or equipment corrective actions. (x)
+      For new marketing authorisations and variations to marketing authorisations, a review of
+      post-marketing commitments.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH1-1.10-xi-xii
+    source: EU-GMP-CH1
+    locator: "1.10 (xi) and (xii)"
+    quote: >-
+      (xi) The qualification status of relevant equipment and utilities, e.g. HVAC, water, compressed
+      gases, etc. (xii) A review of any contractual arrangements as defined in Chapter 7 to ensure that they
+      are up to date.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH1-1.11-evaluate
+    source: EU-GMP-CH1
+    locator: "1.11"
+    quote: >-
+      The manufacturer and, where different, marketing authorisation holder should evaluate the results of
+      the review and an assessment made as to whether corrective and preventive action or any revalidation
+      should be undertaken, under the Pharmaceutical Quality System.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH1-1.11-manage
+    source: EU-GMP-CH1
+    locator: "1.11"
+    quote: >-
+      There should be management procedures for the ongoing management and review of these actions and the
+      effectiveness of these procedures verified during self-inspection.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH1-1.11-group
+    source: EU-GMP-CH1
+    locator: "1.11"
+    quote: >-
+      Quality reviews may be grouped by product type, e.g. solid dosage forms, liquid dosage forms, sterile
+      products, etc. where scientifically justified.
+    class: R
+    applies_when: {all: [{eq: [rules.eu_gb, true]}, {eq: [answers.grouped, true]}]}
+  - id: EU-CH1-1.11-agreement
+    source: EU-GMP-CH1
+    locator: "1.11"
+    quote: >-
+      Where the marketing authorisation holder is not the manufacturer, there should be a technical
+      agreement in place between the various parties that defines their respective responsibilities in
+      producing the product quality review.
+    class: R
+    applies_when: {all: [{eq: [rules.eu_gb, true]}, {eq: [rules.shared, true]}]}
+
+  # --- US: 21 CFR 211.180(e)
+  - id: CFR-211.180e
+    source: US-CFR-211
+    locator: "211.180(e)"
+    quote: >-
+      Written records required by this part shall be maintained so that data therein can be used for
+      evaluating, at least annually, the quality standards of each drug product to determine the need for
+      changes in drug product specifications or manufacturing or control procedures.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.180e1
+    source: US-CFR-211
+    locator: "211.180(e)(1)"
+    quote: >-
+      A review of a representative number of batches, whether approved or rejected, and, where applicable,
+      records associated with the batch.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.180e2
+    source: US-CFR-211
+    locator: "211.180(e)(2)"
+    quote: >-
+      A review of complaints, recalls, returned or salvaged drug products, and investigations conducted
+      under § 211.192 for each drug product.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+
+  # --- active substances: ICH Q7 2.5
+  - id: Q7-2.50
+    source: ICH-Q7
+    locator: "2.50"
+    quote: >-
+      Regular quality reviews of APIs should be conducted with the objective of verifying the consistency
+      of the process. Such reviews should normally be conducted and documented annually
+    class: U
+    applies_when: {eq: [rules.api, true]}
+  - id: Q7-2.51
+    source: ICH-Q7
+    locator: "2.51"
+    quote: >-
+      The results of this review should be evaluated and an assessment made of whether corrective action
+      or any revalidation should be undertaken. Reasons for such corrective action should be documented.
+      Agreed corrective actions should be completed in a timely and effective manner.
+    class: U
+    applies_when: {eq: [rules.api, true]}

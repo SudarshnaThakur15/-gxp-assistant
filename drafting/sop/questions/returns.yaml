@@ -1,0 +1,26 @@
+# Questions for returned goods (EV-09). Defaults are labelled with their class of evidence and
+# are NOT validated by a subject matter expert; policy defaults are only offered.
+
+questions:
+- id: sop_refs
+  layer: L3
+  group: Related procedures
+  text: Which of the client's procedures does this SOP hand work over to?
+  help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+  type: sop_refs
+  sop_types:
+    EV-06: Complaints
+    MA-04: Rejected material and destruction
+    MA-02: Storage, stock rotation and status labelling
+  profile: sop_index
+  required: false
+- id: retention
+  layer: L6
+  group: Records
+  text: How long are the records of this procedure kept?
+  type: text
+  required: true
+  default:
+    value: As set in the client's record retention procedure.
+    class: C
+    mode: apply

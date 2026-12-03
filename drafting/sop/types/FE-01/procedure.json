@@ -1,0 +1,29 @@
+{
+  "schema": "gxp.procedure/v1", "id": "FE-01.qualification", "version": "0.1.0", "sop_type": "FE-01",
+  "title": "Validation master plan, qualification and requalification",
+  "note": "The lifecycle archetype (L): user requirements, risk assessment, protocol, execution, report, formal release, periodic review and requalification.",
+  "lanes": [
+    {"id": "val", "role": "R-VAL", "duties": "Writes the user requirements, risk assessments and protocols, executes the qualification and reports it.", "basis": ["ANX15-3.2", "ANX15-2.4", "ANX15-2.9"]},
+    {"id": "qa", "role": "R-QA", "duties": "Approves protocols and reports and releases each item for use.", "basis": ["ANX15-2.10"]}
+  ],
+  "phases": [{"id": "plan", "title": "Specification and protocol"}, {"id": "execute", "title": "Qualification and release"}, {"id": "review", "title": "Periodic review"}],
+  "nodes": [
+    {"id": "q.start", "kind": "start", "label": "New or changed item", "lane": "val", "phase": "plan", "text": "An item of equipment, a facility, a utility or a system is to be introduced or changed", "basis": ["ANX15-1.1"]},
+    {"id": "q.urs", "kind": "task", "label": "Specify and assess risk", "lane": "val", "phase": "plan", "text": "Write the user requirements and assess the risks, and record the item and the planned work in {{vmp}}.", "records": ["User requirements and risk assessment"], "basis": ["ANX15-3.2", "ANX15-1.7", "ANX15-1.4"]},
+    {"id": "q.protocol", "kind": "task", "label": "Approve the protocol", "lane": "qa", "phase": "plan", "text": "Review and approve the qualification protocol with its acceptance criteria.", "records": ["Approved protocol"], "basis": ["ANX15-2.4"]},
+    {"id": "q.execute", "kind": "task", "label": "Qualify", "lane": "val", "phase": "execute", "text": "Carry out the installation, operational and performance qualification as the protocol sets, record any deviation ({{sop:EV-01}}), and report the results against the acceptance criteria.", "records": ["Qualification report"], "basis": ["ANX15-3.8-13", "ANX15-2.9", "CFR-211.63"]},
+    {"id": "q.release", "kind": "decision", "label": "Release for use?", "lane": "qa", "phase": "execute", "text": "Review the report and decide whether the item is formally released for use.", "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "No"}], "records": ["Formal release"], "basis": ["ANX15-2.10"]},
+    {"id": "q.review", "kind": "task", "label": "Review periodically", "lane": "val", "phase": "review", "text": "Evaluate the item periodically to confirm it remains in a state of control, and requalify it where the review shows a need.", "records": ["Periodic review"], "basis": ["ANX15-4.1-requal", "ANX15-4.2"]},
+    {"id": "q.end", "kind": "end", "label": "Item qualified", "lane": "val", "phase": "review", "text": "The item is qualified and kept in a state of control", "basis": ["ANX15-4.1-requal"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "q.start", "to": "q.urs", "kind": "sequence"},
+    {"id": "e02", "from": "q.urs", "to": "q.protocol", "kind": "sequence"},
+    {"id": "e03", "from": "q.protocol", "to": "q.execute", "kind": "sequence"},
+    {"id": "e04", "from": "q.execute", "to": "q.release", "kind": "sequence"},
+    {"id": "e05", "from": "q.release", "to": "q.review", "kind": "outcome", "outcome": "yes"},
+    {"id": "e06", "from": "q.release", "to": "q.execute", "kind": "rework", "outcome": "no", "label": "Resolve and repeat"},
+    {"id": "e07", "from": "q.review", "to": "q.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

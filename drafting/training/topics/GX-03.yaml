@@ -1,0 +1,125 @@
+id: GX-03
+title: Good documentation practice
+subtitle: Writing, correcting and signing records the right way
+audience: All staff who complete, check or approve GxP documents
+minutes: 45
+status: sme_review
+objectives:
+  - Complete a paper record correctly, in the right way and at the right time
+  - Correct a mistake without hiding the original entry
+  - Know who may approve a document and what makes a signature valid
+  - Handle forms, logbooks and electronic documents under control
+slides:
+  - kind: bullets
+    title: Why documents matter
+    bullets:
+      - If it is not written down, it did not happen
+      - Instructions tell you how to do the work, and records show that you did it
+      - The same document may be read years later by someone who was not there
+      - So every entry must make sense to a stranger
+    notes: Ask the group how long a batch record has to be kept and who might read it.
+  - kind: rule
+    title: Documents are controlled, whatever their form
+    req: EU-CH4-4.1-media
+    means:
+      - Paper, electronic and hybrid documents all follow the same rules
+      - A document is not exempt because it lives in a spreadsheet or a shared folder
+    notes: This is the opening principle of the EU documentation chapter.
+  - kind: rule
+    title: Clear, legible and indelible
+    req: EU-CH4-4.7
+    means:
+      - Use the pen your procedure specifies, normally indelible ink
+      - Write so that someone else can read it
+      - Never use pencil, correction fluid or erasable pens
+    notes: Show a good and a poor handwritten entry if you have anonymised examples.
+  - kind: rule
+    title: Made at the time of the action
+    req: EU-CH4-4.8
+    means:
+      - Record as you go, not afterwards from memory
+      - Do not fill in a step in advance
+      - If you could not record at the time, say so in the record and explain
+    notes: Ask what goes wrong when records are completed at the end of the day.
+  - kind: rule
+    title: How to correct a mistake
+    req: EU-CH4-4.9
+    means:
+      - Draw a single line through the entry so it can still be read
+      - Write the right entry beside it, then sign and date the change
+      - Give the reason where appropriate
+    notes: Practise this on a sample page.
+  - kind: steps
+    title: Correcting an entry
+    steps:
+      - {n: "1", text: "Draw one line through the wrong entry. Leave it readable.", role: You}
+      - {n: "2", text: "Write the correct entry next to it.", role: You}
+      - {n: "3", text: "Sign and date the correction. Add the reason if the procedure asks for it.", role: You}
+      - {n: "4", text: "Check the entry is complete before you pass the record on.", role: You}
+    notes: Have people do this in pairs on a sample page and swap to check.
+  - kind: rule
+    title: Approved by the right person
+    req: EU-CH4-4.3-approve
+    means:
+      - Only an authorised person approves a document with instructions
+      - Check you are working from an approved, current version
+      - Your signature means you have read, understood and agree with what you sign
+    notes: Ask what a signature means to the signer.
+  - kind: columns
+    title: Do and do not on a paper record
+    columns:
+      - heading: Do
+        tone: good
+        items:
+          - Use indelible ink
+          - Sign and date every entry you make
+          - Draw one line through errors
+          - Write N/A and initial where a field does not apply
+          - Leave no blank fields
+      - heading: Do not
+        tone: bad
+        items:
+          - Use correction fluid or erase
+          - Sign for another person
+          - Back-date or pre-date
+          - Copy results from scrap paper
+          - Leave a signature for later
+    notes: Ask for a real example of each.
+  - kind: scenario
+    title: Scenario, the missing signature
+    situation: At batch record review you find a step with the result filled in but no operator signature. The operator went on leave yesterday.
+    questions:
+      - Can the reviewer sign it on the operator's behalf?
+      - What should happen next?
+      - What would make this less likely to happen again?
+    answer: No. A signature is personal. Raise it as a deviation, find out from the operator, and record any late entry with the date it was made and the reason. Check at the end of each step so that signatures are not missed.
+    notes: Link this to the deviation procedure.
+quiz:
+  - q: What should you do with a wrong entry on a paper record?
+    right: Draw a single line through it, add the right entry, then sign and date it
+    wrong: [Cover it with correction fluid, Rub it out and rewrite it, Scribble it out so it cannot be read]
+    why: The original must still be readable, and the change is signed and dated.
+    req: EU-CH4-4.9
+  - q: When should you record an action?
+    right: At the time you carry it out
+    wrong: [At the end of the shift, When the batch is complete, The next morning]
+    why: Records are made at the time each action is taken.
+    req: EU-CH4-4.8
+  - q: Which pen do you use for a handwritten record?
+    right: Indelible ink, as your procedure specifies
+    wrong: [Pencil, Any pen, An erasable pen]
+    why: Handwritten entries are clear, legible and indelible.
+    req: EU-CH4-4.7
+  - q: A field on a form does not apply. What do you do?
+    right: Write N/A, then initial and date it
+    wrong: [Leave it blank, Draw a line through it without a mark, Fill in any value]
+    why: A blank field cannot be told from one that was missed, so it is marked.
+  - q: Can you sign a record for a colleague who is away?
+    right: No, a signature is personal to the person who did the work
+    wrong: ["Yes, if your supervisor says so", "Yes, if you saw the work done", "Yes, if you add a note afterwards"]
+    why: A signature shows who did the work and when, so it cannot be given by someone else.
+  - q: Who approves a document that contains instructions?
+    right: An appropriate and authorised person
+    wrong: [The person who wrote it, Anyone on the team, The operator using it]
+    why: Instructions are approved, signed and dated by appropriate and authorised persons.
+    req: EU-CH4-4.3-approve

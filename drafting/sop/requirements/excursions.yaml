@@ -1,0 +1,82 @@
+# Requirements for temperature excursions in storage and transport (EV-11). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+- id: GDP-9.2-excursion
+  source: EU-GDP
+  locator: "9.2"
+  quote: >-
+    If a deviation such as temperature excursion or product damage has occurred during transportation, this
+    should be reported to the distributor and recipient of the affected medicinal products. A procedure should
+    also be in place for investigating and handling temperature excursions.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: GDP-3.2.1
+  source: EU-GDP
+  locator: "3.2.1"
+  quote: >-
+    Suitable equipment and procedures should be in place to check the environment where medicinal products
+    are stored.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: GDP-9.4-info
+  source: EU-GDP
+  locator: "9.4"
+  quote: >-
+    If requested, customers should be provided with information to demonstrate that products have complied
+    with the temperature storage conditions.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: ANX15-6.4-exc
+  source: EU-GMP-ANX15
+  locator: "6.4"
+  quote: >-
+    continuous monitoring and recording of any critical environmental conditions to which the product may be
+    subjected should be performed, unless otherwise justified.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes_any:
+      - answers.org_types
+      - - manufacturer
+        - contract_manufacturer
+        - importer
+- id: CFR-211.142b
+  source: US-CFR-211
+  locator: 211.142(b)
+  quote: >-
+    Storage of drug products under appropriate conditions of temperature, humidity, and light so that the identity,
+    strength, quality, and purity of the drug products are not affected.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US

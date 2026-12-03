@@ -1,0 +1,92 @@
+# Requirements for equipment cleaning and cleaning validation (FE-04). Quotes checked word for word.
+requirements:
+  - id: ANX15-10.1
+    source: EU-GMP-ANX15
+    locator: "10.1"
+    quote: >-
+      Cleaning validation should be performed in order to confirm the effectiveness of any cleaning procedure
+      for all product contact equipment.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-10.2
+    source: EU-GMP-ANX15
+    locator: "10.2"
+    quote: >-
+      A visual check for cleanliness is an important part of the acceptance criteria for cleaning validation.
+      It is not generally acceptable for this criterion alone to be used. Repeated cleaning and retesting
+      until acceptable residue results are obtained is not considered an acceptable approach.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-10.5
+    source: EU-GMP-ANX15
+    locator: "10.5"
+    quote: >-
+      If variable factors have been identified, the worst case situations should be used as the basis for
+      cleaning validation studies.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-10.6
+    source: EU-GMP-ANX15
+    locator: "10.6"
+    quote: >-
+      The justification for the selected limits should be documented in a risk assessment which includes all
+      the supporting references. Limits should be established for the removal of any cleaning agents used.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-10.8
+    source: EU-GMP-ANX15
+    locator: "10.8"
+    quote: >-
+      The influence of the time between manufacture and cleaning and the time between cleaning and use should
+      be taken into account to define dirty and clean hold times for the cleaning process.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-10.11-12
+    source: EU-GMP-ANX15
+    locator: "10.11 and 10.12"
+    quote: >-
+      The sampling materials and method should not influence the result. Recovery should be shown to be
+      possible from all product contact materials sampled in the equipment with all the sampling methods used.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-10.13
+    source: EU-GMP-ANX15
+    locator: "10.13"
+    quote: >-
+      The cleaning procedure should be performed an appropriate number of times based on a risk assessment
+      and meet the acceptance criteria in order to prove that the cleaning method is validated.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-10.15
+    source: EU-GMP-ANX15
+    locator: "10.15"
+    quote: >-
+      Where manual cleaning of equipment is performed, it is especially important that the effectiveness of
+      the manual process should be confirmed at a justified frequency.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.manual_cleaning, true]}]}
+  - id: CFR-211.67a-clean
+    source: US-CFR-211
+    locator: "211.67(a)"
+    quote: >-
+      Equipment and utensils shall be cleaned, maintained, and, as appropriate for the nature of the drug,
+      sanitized and/or sterilized at appropriate intervals to prevent malfunctions or contamination
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.67b3
+    source: US-CFR-211
+    locator: "211.67(b)(3)"
+    quote: >-
+      A description in sufficient detail of the methods, equipment, and materials used in cleaning and
+      maintenance operations, and the methods of disassembling and reassembling equipment as necessary to
+      assure proper cleaning and maintenance;
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.182-clean
+    source: US-CFR-211
+    locator: "211.182"
+    quote: >-
+      A written record of major equipment cleaning, maintenance (except routine maintenance such as
+      lubrication and adjustments), and use shall be included in individual equipment logs
+    class: R
+    applies_when: {includes: [answers.markets, US]}

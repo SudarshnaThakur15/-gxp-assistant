@@ -1,0 +1,104 @@
+# Requirements for the regulatory reporting of quality events (EV-08). One quote each, word for word
+# from the source (pack_check verifies every quote against the corpus copy). `class`: U universal, R
+# regime-specific.
+
+requirements:
+  # --- EU GMP (EU and GB)
+  - id: EU-CH8-8.15
+    source: EU-GMP-CH8
+    locator: "8.15"
+    quote: >-
+      Quality defects should be reported in a timely manner by the manufacturer to the marketing
+      authorisation holder/sponsor and all concerned Competent Authorities in cases where the quality
+      defect may result in the recall of the product or in an abnormal restriction in the supply of the
+      product.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.26
+    source: EU-GMP-CH8
+    locator: "8.26"
+    quote: >-
+      All concerned Competent Authorities should be informed in advance in cases where products are
+      intended to be recalled.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH5-5.71
+    source: EU-GMP-CH5
+    locator: "5.71"
+    quote: >-
+      The manufacturer should report to the marketing authorisation holder (MAH) any constraints in
+      manufacturing operations which may result in abnormal restriction in the supply.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {includes: [answers.org_types, contract_manufacturer]}]}
+
+  # --- MHRA data integrity guidance (GB)
+  - id: MHRA-DI-3.9
+    source: MHRA-GXP-DI
+    locator: "3.9"
+    quote: >-
+      Appropriate notification to regulatory authorities should be made where significant data
+      integrity incidents have been identified.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+
+  # --- 21 CFR 314.81 (US NDA and ANDA holders)
+  - id: CFR-314.81b1-time
+    source: US-CFR-314.81
+    locator: "314.81(b)(1)"
+    quote: >-
+      The applicant shall submit information of the following kinds about distributed drug products and
+      articles to the FDA district office that is responsible for the facility involved within 3 working
+      days of receipt by the applicant.
+    class: R
+    applies_when: {eq: [answers.us_nda, true]}
+  - id: CFR-314.81b1-i
+    source: US-CFR-314.81
+    locator: "314.81(b)(1)(i)"
+    quote: >-
+      Information concerning any incident that causes the drug product or its labeling to be mistaken
+      for, or applied to, another article.
+    class: R
+    applies_when: {eq: [answers.us_nda, true]}
+  - id: CFR-314.81b1-ii
+    source: US-CFR-314.81
+    locator: "314.81(b)(1)(ii)"
+    quote: >-
+      Information concerning any bacteriological contamination, or any significant chemical, physical,
+      or other change or deterioration in the distributed drug product, or any failure of one or more
+      distributed batches of the drug product to meet the specification established for it in the
+      application.
+    class: R
+    applies_when: {eq: [answers.us_nda, true]}
+  - id: CFR-314.81b1-followup
+    source: US-CFR-314.81
+    locator: "314.81(b)(1)"
+    quote: The information may be provided by telephone or other rapid communication means, with prompt written followup.
+    class: R
+    applies_when: {eq: [answers.us_nda, true]}
+
+  # --- 21 CFR 600.14 (US biological product licence holders)
+  - id: CFR-600.14b
+    source: US-CFR-600.14
+    locator: "600.14(b)(1)(i)"
+    quote: >-
+      Represents a deviation from current good manufacturing practice, applicable regulations,
+      applicable standards, or established specifications that may affect the safety, purity, or
+      potency of that product;
+    class: R
+    applies_when: {eq: [answers.us_bla, true]}
+  - id: CFR-600.14c
+    source: US-CFR-600.14
+    locator: "600.14(c)"
+    quote: >-
+      You should report a biological product deviation as soon as possible but you must report at a
+      date not to exceed 45-calendar days from the date you, your agent, or another person who performs
+      a manufacturing, holding, or distribution step under your control, acquire information reasonably
+      suggesting that a reportable event has occurred.
+    class: R
+    applies_when: {eq: [answers.us_bla, true]}
+  - id: CFR-600.14d
+    source: US-CFR-600.14
+    locator: "600.14(d)"
+    quote: You must report on Form FDA-3486.
+    class: R
+    applies_when: {eq: [answers.us_bla, true]}

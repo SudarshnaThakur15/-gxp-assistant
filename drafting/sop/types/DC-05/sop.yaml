@@ -1,0 +1,98 @@
+# Logbooks (taxonomy DC-05), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/logbooks.yaml, or an evidence class).
+
+id: DC-05
+title: Logbooks
+archetype: T
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How logbooks for major equipment, critical tests and processing areas are issued, kept in chronological order
+  at the time of each activity, reviewed and archived.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- logbooks
+rules:
+- logbooks
+requirements:
+- logbooks
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} keeps logbooks, so that the use, cleaning, maintenance and calibration
+      of each major item of equipment and area can be reconstructed.
+    basis:
+    - CH4-4.31
+    - CFR-211.182-log
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to logbooks, on paper or electronic, for major production and laboratory equipment
+      and processing areas at {{sites}}.
+    basis:
+    - CH4-4.31
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rules
+  parent: general
+  title: Rules
+  blocks:
+  - p: >-
+      Each logbook is issued by Document Control with numbered pages and a unique number ({{sop:DC-04}}). Entries
+      are made at the time, in chronological order, with the date, the product and batch where relevant, the
+      activity, and the identity of the person, following good documentation practice ({{sop:DC-02}}).
+    basis:
+    - CH4-4.31
+    - MHRA-DI-6.7-books
+    - CFR-211.182-log
+  - p: Logbooks are reviewed {{log_review}}, and a full logbook is closed and archived ({{sop:DC-03}}).
+    basis:
+    - C
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: Everyone who uses equipment or areas with a logbook is trained in this procedure.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

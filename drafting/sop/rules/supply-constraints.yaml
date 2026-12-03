@@ -1,0 +1,15 @@
+# Decision tables for telling the mah about supply constraints (PR-06).
+
+tables:
+- id: D-01.references
+  hit_policy: collect
+  rules:
+  - when:
+      includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    then:
+      cite:
+      - EU-GMP-CH5
+    basis: EU GMP 5.71

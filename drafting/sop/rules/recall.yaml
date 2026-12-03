@@ -1,0 +1,33 @@
+# Decision tables for the quality defects and recall SOP (EV-07). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q10]}
+        basis: ICH Q10 3.2.2 (recalls feed CAPA)
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH8]}
+        basis: EU GMP 8.20 to 8.31; MHRA applies the EU GMP Guide in Great Britain
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-7C], set: {us: true}}
+        basis: 21 CFR Part 7 Subpart C (recall strategy, notification, status reports)
+
+  - id: D-05.qp
+    hit_policy: first
+    rules:
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.qp_certification, true]}]}
+        then: {set: {qp_site: true}}
+        basis: EU GMP 8.1 (the QP who certified the batch is kept aware of recall operations)
+      - when: {}
+        then: {set: {qp_site: false}}
+
+  - id: D-RC.imp
+    hit_policy: first
+    rules:
+      - when: {includes_any: [answers.org_types, [virtual_sponsor, importer]]}
+        then: {set: {imp: true}}
+        basis: EU GMP 8.24 (trial sites and rapid unblinding for investigational products)
+      - when: {}
+        then: {set: {imp: false}}

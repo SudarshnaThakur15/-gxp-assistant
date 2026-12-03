@@ -1,0 +1,12 @@
+# Decision tables for the escalation SOP (QS-06). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q10]}
+        basis: ICH Q10 2.5 and 3.2.4 apply in every regime covered
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH1]}
+        basis: EU GMP 1.5; MHRA applies the EU GMP Guide in Great Britain

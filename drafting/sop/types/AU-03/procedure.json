@@ -1,0 +1,63 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "AU-03.outsourcing",
+  "version": "0.1.0",
+  "sop_type": "AU-03",
+  "title": "Outsourced activities and quality agreements",
+  "note": "The change and approval workflow archetype (W) from the contract giver's side: assess, approve, agree, inform, review records and results, evaluate changes and subcontracting, review performance.",
+  "lanes": [
+    {"id": "owner", "role": "R-OUTOWNER",
+     "duties": "Proposes the outsourcing, gives the contract acceptor the information it needs, and is the day-to-day contact.",
+     "basis": ["EU-CH7-7.6"]},
+    {"id": "qa", "role": "R-QA",
+     "duties": "Assesses and approves contract acceptors, agrees the quality agreement, reviews records and results, approves or rejects products made under contract, and reviews performance.",
+     "basis": ["EU-CH7-7.5", "EU-CH7-7.8", "CFR-211.22a-contract"]}
+  ],
+  "phases": [
+    {"id": "select", "title": "Assessment and approval"},
+    {"id": "agree", "title": "Agreement"},
+    {"id": "control", "title": "Control and review"}
+  ],
+  "nodes": [
+    {"id": "out.start", "kind": "start", "label": "Activity to outsource", "lane": "owner", "phase": "select",
+     "text": "A GMP activity is to be outsourced", "basis": ["EU-CH7-principle"]},
+    {"id": "out.assess", "kind": "task", "label": "Assess the contract acceptor", "lane": "qa", "phase": "select",
+     "text": "Before outsourcing, assess the legality, suitability and competence of the contract acceptor: its authorisations, an audit or a questionnaire as the risk requires, and its compliance history ({{sop:AU-02}}).",
+     "records": ["Assessment of the contract acceptor"], "basis": ["EU-CH7-7.5", "Q10-2.7a"]},
+    {"id": "out.approve", "kind": "decision", "label": "Acceptor approved?", "lane": "qa", "phase": "select",
+     "text": "Is the contract acceptor approved for the activity?",
+     "outcomes": [{"id": "yes", "label": "Approved"}, {"id": "no", "label": "Not approved"}],
+     "basis": ["EU-CH7-7.5"]},
+    {"id": "out.rejected", "kind": "end", "label": "Not outsourced there", "lane": "qa", "phase": "select",
+     "text": "The activity is not outsourced to that contract acceptor", "basis": ["EU-CH7-7.5"]},
+    {"id": "out.agreement", "kind": "task", "label": "Agree the quality agreement", "lane": "qa", "phase": "agree",
+     "text": "Agree the written contract and quality agreement as {{ref:section.agreement}} describes, signed by both parties before the work starts.",
+     "records": ["Signed contract and quality agreement"], "basis": ["EU-CH7-contract", "EU-CH7-7.14", "EU-CH7-7.15", "Q10-2.7b"]},
+    {"id": "out.inform", "kind": "task", "label": "Give the information needed", "lane": "owner", "phase": "agree",
+     "text": "Give the contract acceptor all the information and knowledge it needs to carry out the work correctly, including any hazards of the product.",
+     "basis": ["EU-CH7-7.6"]},
+    {"id": "out.results", "kind": "task", "label": "Review records and results", "lane": "qa", "phase": "control",
+     "text": "Review the records and results of the outsourced work, and approve or reject the products and materials delivered.",
+     "records": ["Review and approval of delivered products"], "basis": ["EU-CH7-7.8", "CFR-211.22a-contract"]},
+    {"id": "out.changes", "kind": "task", "label": "Evaluate changes and subcontracting", "lane": "qa", "phase": "control",
+     "text": "Evaluate each change or subcontracting proposed by the contract acceptor before it is made, through change control ({{sop:EV-04}}).",
+     "basis": ["EU-CH7-7.11", "EU-CH7-7.12"]},
+    {"id": "out.review", "kind": "task", "label": "Review performance", "lane": "qa", "phase": "control",
+     "text": "Review the contract acceptor's performance {{performance_review}}: its quality results, deviations, complaints, changes and audit findings. Agree the improvements needed and follow them up.",
+     "records": ["Performance review"], "basis": ["EU-CH7-7.7", "Q10-2.7c", "EU-CH7-7.17"]},
+    {"id": "out.end", "kind": "end", "label": "Activity under control", "lane": "qa", "phase": "control",
+     "text": "The outsourced activity is under control and reviewed", "basis": ["EU-CH7-7.7"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "out.start", "to": "out.assess", "kind": "sequence"},
+    {"id": "e02", "from": "out.assess", "to": "out.approve", "kind": "sequence"},
+    {"id": "e03", "from": "out.approve", "to": "out.agreement", "kind": "outcome", "outcome": "yes"},
+    {"id": "e04", "from": "out.approve", "to": "out.rejected", "kind": "outcome", "outcome": "no"},
+    {"id": "e05", "from": "out.agreement", "to": "out.inform", "kind": "sequence"},
+    {"id": "e06", "from": "out.inform", "to": "out.results", "kind": "sequence"},
+    {"id": "e07", "from": "out.results", "to": "out.changes", "kind": "sequence"},
+    {"id": "e08", "from": "out.changes", "to": "out.review", "kind": "sequence"},
+    {"id": "e09", "from": "out.review", "to": "out.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

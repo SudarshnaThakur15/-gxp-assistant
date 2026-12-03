@@ -1,0 +1,15 @@
+code: EU-GMP-ANX16
+title: "EudraLex Volume 4, Annex 16: Certification by a Qualified Person and Batch Release"
+version: "2015"
+status: effective
+doc_type: guideline
+effective_date: 2016-04-15
+review_date: null
+owner: European Commission
+tenant: public
+client: null
+confidentiality: public
+regulatory_status: in_force
+jurisdiction: [EU, GB]  # in force before the UK left the EU; Great Britain applies the same text
+source_url: https://health.ec.europa.eu/system/files/2016-11/v4_an16_201510_en_0.pdf
+retrieved: 2026-11-20

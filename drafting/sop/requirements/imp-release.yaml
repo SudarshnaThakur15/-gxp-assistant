@@ -1,0 +1,166 @@
+# Requirements for release and import certification of investigational products (RL-03). One quote
+# each, word for word from the source (pack_check verifies every quote against the corpus copy).
+# `class`: U universal, R regime-specific.
+#
+# Release is two steps in the EU and GB: certification by a QP, then release by the sponsor for use in
+# the authorised trial. The EU follows Regulation (EU) 2017/1569 and the Commission's IMP guidelines;
+# Great Britain follows Annex 13 (2010) and the MHRA's guidance on imports from listed countries.
+
+requirements:
+  # --- EU
+  - id: IMP-8-release
+    source: EU-GMP-IMP
+    locator: "8"
+    quote: >-
+      Release of investigational medicinal products should not occur until after the qualified person has
+      certified in line with Article 62(1) of Regulation (EU) No 536/2014 that the requirements of Article
+      63(1) and (3) of Regulation (EU) No 536/2014 and those set out in Article 12 of the Commission
+      Delegated Regulation (EU) No 2017/1569 are met.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: IMP-8-psf
+    source: EU-GMP-IMP
+    locator: "8"
+    quote: >-
+      The information in the product specification file should form the basis for assessment of the
+      suitability for certification and release of a particular batch by the qualified person and should
+      therefore be accessible to him or her.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.qp_site, true]}]}
+  - id: IMP-8-annex16
+    source: EU-GMP-IMP
+    locator: "8"
+    quote: >-
+      Assessment by the qualified person of each batch for certification prior to release should take
+      account of the principles detailed in EudraLex, Volume 4, Annex 16
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.qp_site, true]}]}
+  - id: IMP-8-shared
+    source: EU-GMP-IMP
+    locator: "8"
+    quote: >-
+      Where investigational medicinal products are produced and packaged at different sites under the
+      supervision of different qualified persons, sharing of responsibilities amongst qualified persons in
+      relation to compliance of a batch must be defined in a document formally agreed by all parties.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: IMP-8-delegated
+    source: EU-GMP-IMP
+    locator: "8"
+    quote: >-
+      Where the manufacturer is delegated by the sponsor to perform the regulatory release in addition to
+      certification by the qualified person, the arrangements should be defined in an agreement between the
+      sponsor and the manufacturer.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: IMP-8-storage
+    source: EU-GMP-IMP
+    locator: "8"
+    quote: >-
+      After certification by the qualified person, investigational medicinal products should be stored and
+      transported under conditions to maintain product quality and supply chain security.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: REG1569-12-register
+    source: EU-REG-2017-1569
+    locator: "Article 12(1) and (2)"
+    quote: >-
+      The qualified person shall certify in a register or equivalent document provided for that purpose
+      that each production batch complies with the requirements laid down in paragraph 1.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.qp_site, true]}]}
+  - id: REG1569-12-keep
+    source: EU-REG-2017-1569
+    locator: "Article 12(2)"
+    quote: >-
+      The register or equivalent document shall be kept up to date as operations are carried out and shall
+      remain at the disposal of the competent authority for at least five years after the completion of or
+      the formal discontinuation of the last clinical trial in which the product batch was used.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.qp_site, true]}]}
+
+  # --- Great Britain: Annex 13 (2010)
+  - id: ANX13-38
+    source: EU-GMP-ANX13
+    locator: "38"
+    quote: >-
+      Release of investigational medicinal products (see paragraph 43) should not occur until after the
+      Qualified Person has certified that the requirements of Article 13.3 of Directive 2001/20/EC have
+      been met (see paragraph 39).
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: ANX13-43
+    source: EU-GMP-ANX13
+    locator: "43"
+    quote: >-
+      Investigational medicinal products should remain under the control of the sponsor until after
+      completion of a two-step procedure: certification by the Qualified Person; and release by the sponsor
+      for use in a clinical trial following fulfillment of the requirements of Article 9 (Commencement of a
+      clinical trial) of Directive 2001/20/EC.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: ANX13-43-consistent
+    source: EU-GMP-ANX13
+    locator: "43"
+    quote: >-
+      The Sponsor should ensure that the details set out in the clinical trial application and considered by
+      the Qualified Person are consistent with what is finally accepted by the Competent Authorities.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: ANX13-44
+    source: EU-GMP-ANX13
+    locator: "44"
+    quote: >-
+      Shipping of investigational products should be conducted according to instructions given by or on
+      behalf of the sponsor in the shipping order.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: ANX13-45
+    source: EU-GMP-ANX13
+    locator: "45"
+    quote: >-
+      De-coding arrangements should be available to the appropriate responsible personnel before
+      investigational medicinal products are shipped to the investigator site.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: ANX13-46
+    source: EU-GMP-ANX13
+    locator: "46"
+    quote: >-
+      A detailed inventory of the shipments made by the manufacturer or importer should be maintained. It
+      should particularly mention the addressees' identification.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+
+  # --- Great Britain: batches certified in a listed country (EU and EEA)
+  - id: MHRA-IMP-verify
+    source: MHRA-IMP-IMPORT
+    locator: "3"
+    quote: >-
+      IMPs are not made available for use in Great Britain clinical trial sites until appropriate QP
+      certification in a listed country has been verified by the QP named on the UK MIA(IMP)
+    class: R
+    applies_when: {all: [{includes: [answers.markets, GB]}, {eq: [answers.listed_imports, true]}]}
+  - id: MHRA-IMP-evidence
+    source: MHRA-IMP-IMPORT
+    locator: "3.3"
+    quote: >-
+      Written evidence should be available to demonstrate that each batch of IMP imported from a listed
+      country has been QP certified for use in the specified UK trial. This should be verified before the
+      first shipment of IMP from each batch to the Great Britain trial site(s).
+    class: R
+    applies_when: {all: [{includes: [answers.markets, GB]}, {eq: [answers.listed_imports, true]}]}
+  - id: MHRA-IMP-agreements
+    source: MHRA-IMP-IMPORT
+    locator: "3.1"
+    quote: >-
+      There should be written agreements which describe the assigned responsibilities and provision of
+      relevant information between the organisations.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, GB]}, {eq: [answers.listed_imports, true]}]}
+  - id: MHRA-IMP-authorised
+    source: MHRA-IMP-IMPORT
+    locator: "3"
+    quote: the clinical trial is authorised by the MHRA before IMP is made available to the investigator
+    class: R
+    applies_when: {all: [{includes: [answers.markets, GB]}, {eq: [answers.listed_imports, true]}]}

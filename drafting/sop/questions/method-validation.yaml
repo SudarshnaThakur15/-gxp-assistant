@@ -1,0 +1,33 @@
+# Questions for analytical method validation, verification and transfer (LB-02). Defaults are labelled
+# with their class of evidence and are NOT validated by a subject matter expert.
+
+questions:
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      EV-04: Change control
+      EV-01: Deviation management
+      LB-01: Sampling, testing and data review
+    profile: sop_index
+    required: false
+
+  - id: develops_methods
+    layer: L6
+    group: Scope
+    text: Does the client develop its own analytical methods?
+    help: Then the development follows ICH Q14, starting from an analytical target profile.
+    type: bool
+    required: true
+    default_rule: rules.develops_default
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are validation, verification and transfer records kept?
+    type: text
+    required: true
+    default: {value: "For as long as the method is in use, and then as set in the client's record retention procedure.", class: C, mode: apply}

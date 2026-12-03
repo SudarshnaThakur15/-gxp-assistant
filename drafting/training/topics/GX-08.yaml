@@ -1,0 +1,111 @@
+id: GX-08
+title: Computerised systems and electronic records
+subtitle: Using GxP systems, logins and electronic signatures properly
+audience: All users of GxP computerised systems, system owners and IT support
+minutes: 45
+status: sme_review
+objectives:
+  - Say why a computerised system used for GxP work has to be validated
+  - Use your own login and electronic signature, and never share them
+  - Understand why audit trails and backups matter
+  - Report system problems and incidents
+slides:
+  - kind: bullets
+    title: Why systems are controlled
+    bullets:
+      - A GxP system makes, stores or processes records that decisions depend on
+      - It must do what it is meant to do, every time
+      - It is checked before use, kept under change control and reviewed regularly
+      - The same record rules apply as on paper
+    notes: Ask which systems the group uses every day that handle GxP records.
+  - kind: rule
+    title: Access for authorised people only
+    req: ANX11-12
+    means:
+      - Use only your own account
+      - Do not share passwords or leave a session open
+      - Access is requested, approved and removed when your role changes
+    notes: Ask what the group does when a colleague needs quick access.
+  - kind: rule
+    title: Your electronic signature is yours alone
+    req: CFR-11.100a
+    means:
+      - It is unique to you and cannot be reused or reassigned
+      - It has the same weight as your handwritten signature
+      - Never let anyone sign in your name
+    notes: Explain that shared logins make it impossible to say who did what.
+  - kind: rule
+    title: Electronic signatures carry weight
+    req: computerised:ANX11-14
+    means:
+      - Linked to the record, with the time and date
+      - A signature on one record cannot be moved to another
+    notes: Show a signature manifestation from the group's own system.
+  - kind: rule
+    title: The audit trail tells the history
+    req: CFR-11.10e
+    means:
+      - Changes to records are logged with who, what and when
+      - Do not try to bypass or switch off an audit trail
+      - Reviewers read the audit trail as part of review
+    notes: Ask who in the room has reviewed an audit trail and what they looked for.
+  - kind: rule
+    title: Changes and deletions need a reason
+    req: ANX11-9
+    means:
+      - Say why you changed or deleted GxP data
+      - Audit trails are reviewed regularly
+    notes: Connect to GX-02 on data integrity.
+  - kind: rule
+    title: Back-ups protect the record
+    req: computerised:ANX11-7.2
+    means:
+      - Data is backed up regularly and the ability to restore it is checked
+      - Do not keep GxP data only on a local drive or a memory stick
+    notes: Ask where the group's local spreadsheets are saved.
+  - kind: rule
+    title: Report every incident
+    req: ANX11-13
+    means:
+      - Report system failures, errors and anything odd
+      - The root cause of a critical incident is found and fixed
+    notes: Explain how to report and to whom.
+  - kind: scenario
+    title: Scenario, the frozen screen
+    situation: The system freezes in the middle of entering a result. When it restarts, the entry is missing and you cannot tell whether it was saved.
+    questions:
+      - What do you do?
+      - What should you not do?
+      - Who needs to know?
+    answer: Stop and do not re-enter the result as if nothing happened. Report the incident to the system owner and your supervisor, check the audit trail to see what was saved, and record what you did and why.
+    notes: Ask what the group would have done on a busy day.
+quiz:
+  - q: Whose login do you use to sign a record?
+    right: Only your own
+    wrong: [Whoever is quickest, Your supervisor's, A shared team login]
+    why: An electronic signature is unique to one individual and is not reused or reassigned.
+    req: CFR-11.100a
+  - q: What does an audit trail help to show?
+    right: Who changed a record, what changed and when
+    wrong: [Only the final value, Only who logged in, Only the backup time]
+    why: The audit trail records the date and time of entries and actions that create, modify or delete records.
+    req: CFR-11.10e
+  - q: You need to delete a GxP entry. What must you do?
+    right: Record the reason, since the reason for a change or deletion is documented
+    wrong: [Delete it quietly, Ask a colleague to delete it, Switch off the audit trail first]
+    why: The reason for changing or deleting GMP-relevant data is documented.
+    req: ANX11-9
+  - q: Why are backups checked as well as taken?
+    right: To be sure the data can be restored when it is needed
+    wrong: [To save disk space, To show the IT team is busy, Because the law requires a weekly test]
+    why: The ability to restore the data is checked and monitored periodically.
+    req: computerised:ANX11-7.2
+  - q: A system fault happens. What do you do?
+    right: Report it so that it can be assessed
+    wrong: [Work around it and say nothing, Wait to see if it happens again, Ask a colleague for their login]
+    why: All incidents, not only failures and data errors, are reported and assessed.
+    req: ANX11-13
+  - q: Where should GxP data be saved?
+    right: In the validated, backed-up system or location the procedure names
+    wrong: [On a memory stick, On your desktop, In a personal cloud account]
+    why: Data kept outside controlled locations is not protected by access control and back-up.

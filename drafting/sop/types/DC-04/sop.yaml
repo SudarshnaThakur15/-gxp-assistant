@@ -1,0 +1,105 @@
+# Control of blank forms and templates (taxonomy DC-04), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/forms.yaml, or an evidence class). Placeholders as in QS-03. Status stays `sme_review`
+# until a subject matter expert approves the pack; until then every draft carries `notice`.
+
+id: DC-04
+title: Control of blank forms and templates
+archetype: T
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How blank forms, worksheets, logbooks and notebooks are issued as numbered controlled copies of an
+  approved master, used, returned and reconciled, so that no record can be recreated or discarded unseen.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, forms]
+rules: [forms]
+requirements: [forms]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} controls blank forms and templates, so that every record made
+          on one can be traced to a controlled copy and no record can be recreated or discarded unnoticed.
+        basis: [MHRA-DI-5.1-proformas, EU-CH4-4.1-templates, P]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies at {{sites}} to blank forms, worksheets, batch and test records, logbooks and
+          notebooks used to record GMP data, on paper or printed from electronic templates. How the masters are
+          written and approved is set out in {{sop:DC-01}}.
+        basis: [MHRA-DI-6.7-forms, EU-CH4-4.1-templates, P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: rules
+    parent: general
+    title: Rules for controlled copies
+    blocks:
+      - p: >-
+          Masters of forms and templates are approved documents, protected from change outside document control.
+          Controlled copies are issued {{issue_method}}, and each copy is checked against its master so that
+          reproducing it introduces no error.
+        basis: [EU-CH4-4.1-templates, EU-CH4-4.2-reproduction, CFR-211.188a]
+      - p: >-
+          Every controlled copy carries a unique number and is recorded in {{forms_log}} with the person it was
+          issued to, the date and the purpose. Bound notebooks have numbered pages and are issued by Document
+          Control, so that an unofficial notebook or a missing page can be detected.
+        basis: [MHRA-DI-6.7-forms, MHRA-DI-6.7-notebooks, MHRA-DI-5.1-proformas, FDA-DI-Q6-forms]
+      - p: >-
+          A spoiled copy is voided, not destroyed, and kept with the completed ones as part of the record, with the
+          written reason it was replaced. Issued forms are reconciled {{reconciliation}}.
+        basis: [MHRA-DI-6.7-forms, MHRA-DI-5.1-proformas, FDA-DI-Q6-forms, FDA-DI-Q6-replaced, C]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Everyone who records GMP data on forms, and Document Control staff, are trained in this procedure.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

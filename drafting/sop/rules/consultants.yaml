@@ -1,0 +1,24 @@
+# Decision tables for the use of consultants (PE-04). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-CN.api
+    hit_policy: first
+    rules:
+      - when: {all: [{includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}, {includes: [answers.products, api]}]}
+        then: {set: {api: true}}
+        basis: ICH Q7 3.3 for a manufacturer of active substances
+      - when: {}
+        then: {set: {api: false}}
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH2]}
+        basis: EU GMP 2.23
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211]}
+        basis: 21 CFR 211.34
+      - when: {eq: [rules.api, true]}
+        then: {cite: [ICH-Q7]}
+        basis: ICH Q7 3.30 and 3.31

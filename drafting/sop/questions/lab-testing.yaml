@@ -1,0 +1,34 @@
+# Questions for sampling, testing and data review (LB-01). Defaults are labelled with their class of
+# evidence and are NOT validated by a subject matter expert.
+
+questions:
+  - id: lab_system
+    layer: L4
+    group: Systems
+    text: Where are test results recorded?
+    type: text
+    required: true
+    default: {value: "the laboratory's worksheets, notebooks and chromatography data system", class: C, mode: apply}
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      DC-02: Good documentation practice
+      EV-05: Out-of-specification and out-of-trend investigation
+      LB-02: Analytical method validation, verification and transfer
+      LB-03: Laboratory instrument qualification and calibration
+      RL-01: Batch record review and disposition
+    profile: sop_index
+    required: false
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are laboratory records kept?
+    type: text
+    required: true
+    default: {value: "As long as the batch records they support, as set in the client's record retention procedure.", class: C, mode: apply}

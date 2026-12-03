@@ -1,0 +1,33 @@
+# Questions for the use of consultants (PE-04): where consultants are recorded (L4), the procedures it
+# hands over to (L3) and its own questions (L6).
+#
+# Defaults are labelled with their class of evidence and are NOT validated by a subject matter expert.
+
+questions:
+  - id: consultant_register
+    layer: L4
+    group: Systems
+    text: Where are the records of consultants kept?
+    type: text
+    required: true
+    default: {value: the list of approved consultants kept by QA, class: C, mode: apply}
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      AU-03: Outsourced activities and quality agreements
+      PE-01: Training and qualification
+    profile: sop_index
+    required: false
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are consultant records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

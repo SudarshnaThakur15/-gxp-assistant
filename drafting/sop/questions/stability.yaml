@@ -1,0 +1,34 @@
+# Questions for the stability programme (LB-04). Defaults are labelled with their class of evidence and
+# are NOT validated by a subject matter expert.
+
+questions:
+  - id: stability_system
+    layer: L4
+    group: Systems
+    text: Where are stability protocols, pull schedules and results kept?
+    type: text
+    required: true
+    default: {value: the stability module of the laboratory information management system, class: C, mode: apply}
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      EV-05: Out-of-specification and out-of-trend investigation
+      EV-07: Quality defects and recall
+      EV-08: Regulatory reporting of quality events
+      QS-04: Product quality review
+      LB-01: Sampling, testing and data review
+    profile: sop_index
+    required: false
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are stability records kept?
+    type: text
+    required: true
+    default: {value: "Until at least one year after the expiry of the last batch they support, as set in the client's record retention procedure.", class: C, mode: apply}

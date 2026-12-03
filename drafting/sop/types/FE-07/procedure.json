@@ -1,0 +1,124 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "FE-07.ccs",
+ "version": "0.1.0",
+ "sop_type": "FE-07",
+ "title": "Contamination control strategy",
+ "note": "Governance (G) with a review cycle: compile inputs, review each control point, update the strategy, report effectiveness to management.",
+ "lanes": [
+  {
+   "id": "owner",
+   "role": "R-QRMLEAD",
+   "duties": "Leads the strategy and its reviews.",
+   "basis": [
+    "ANX1-2.3"
+   ]
+  },
+  {
+   "id": "qa",
+   "role": "R-QA",
+   "duties": "Approves the strategy and reports its effectiveness to management review.",
+   "basis": [
+    "ANX1-2.3-review"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "review",
+   "title": "Review and update"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "cc.start",
+   "kind": "start",
+   "label": "Review due",
+   "lane": "owner",
+   "phase": "review",
+   "text": "The strategy is due for review, or a change could affect it",
+   "basis": [
+    "ANX1-2.3-review",
+    "ANX1-2.6"
+   ]
+  },
+  {
+   "id": "cc.inputs",
+   "kind": "task",
+   "label": "Gather the inputs",
+   "lane": "owner",
+   "phase": "review",
+   "text": "Gather the monitoring trends, deviations, CAPA and changes since the last review.",
+   "records": [
+    "Review inputs"
+   ],
+   "basis": [
+    "ANX1-2.3-review"
+   ]
+  },
+  {
+   "id": "cc.assess",
+   "kind": "task",
+   "label": "Assess each control",
+   "lane": "owner",
+   "phase": "review",
+   "text": "Assess the effectiveness of each critical control point with quality risk management ({{sop:QS-03}}), and update the strategy where needed.",
+   "records": [
+    "Updated strategy"
+   ],
+   "basis": [
+    "ANX1-2.3",
+    "ANX1-2.6"
+   ]
+  },
+  {
+   "id": "cc.approve",
+   "kind": "task",
+   "label": "Approve and report",
+   "lane": "qa",
+   "phase": "review",
+   "text": "Approve the updated strategy and report its effectiveness to management review ({{sop:QS-02}}).",
+   "basis": [
+    "ANX1-2.3-review"
+   ]
+  },
+  {
+   "id": "cc.end",
+   "kind": "end",
+   "label": "Strategy current",
+   "lane": "qa",
+   "phase": "review",
+   "text": "The strategy is current and its effectiveness reported",
+   "basis": [
+    "ANX1-2.3-review"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "cc.start",
+   "to": "cc.inputs",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "cc.inputs",
+   "to": "cc.assess",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "cc.assess",
+   "to": "cc.approve",
+   "kind": "sequence"
+  },
+  {
+   "id": "e04",
+   "from": "cc.approve",
+   "to": "cc.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

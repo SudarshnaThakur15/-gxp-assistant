@@ -1,0 +1,66 @@
+# Decision tables for the change control SOP (EV-04). Hit policy and outputs as in qrm.yaml. The
+# impact areas start from a base list; later tables add the areas that apply to this client.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q10]}
+        basis: ICH Q10 3.2.3 applies in every regime covered
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH1]}
+        basis: EU GMP 1.4 (xii) and (xiii), 1.10 (v); MHRA applies the EU GMP Guide in Great Britain
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211], set: {us: true}}
+        basis: 21 CFR 211.100(a) (changes to procedures approved by the quality control unit)
+
+  - id: D-CC.impact-default
+    hit_policy: first
+    rules:
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer, qc_lab]]}
+        then: {set: {impact_default: [quality, validation, regulatory, documents, training, calibration, stability, suppliers]}}
+        basis: Annex 15 11.4 lists quality, systems, documentation, validation, regulatory status, calibration and maintenance
+      - when: {}
+        then: {set: {impact_default: [quality, validation, regulatory, documents, training, suppliers]}}
+        basis: A company without its own manufacturing; its contract manufacturers assess the rest
+
+  - id: D-CC.annex15
+    hit_policy: first
+    rules:
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {includes_any: [answers.org_types, [manufacturer, contract_manufacturer, qc_lab]]}]}
+        then: {cite: [EU-GMP-ANX15], set: {annex15: true}}
+        basis: Annex 15 section 11 (change control at manufacturing sites and laboratories)
+      - when: {}
+        then: {set: {annex15: false}}
+
+  - id: D-07.computerised
+    hit_policy: first
+    rules:
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.computerised_systems, true]}]}
+        then: {cite: [EU-GMP-ANX11], set: {computerised: true, computerised_eu: true}, add: {impact_default: [computerised]}}
+        basis: Annex 11 section 10
+      - when: {eq: [answers.computerised_systems, true]}
+        then: {set: {computerised: true, computerised_eu: false}, add: {impact_default: [computerised]}}
+        basis: Computerised systems in use; Annex 11 is cited only for EU and GB
+      - when: {}
+        then: {set: {computerised: false, computerised_eu: false}}
+
+  - id: D-CC.contract
+    hit_policy: first
+    rules:
+      - when: {includes: [answers.org_types, contract_manufacturer]}
+        then: {add: {impact_default: [customers]}}
+        basis: A contract manufacturer's changes may need the contract giver's agreement (quality agreement)
+      - when: {}
+        then: {}
+
+  - id: D-CC.review-default
+    hit_policy: first
+    rules:
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+        then: {set: {review_default: [pqr, management_review]}}
+        basis: Changes are reviewed in the product quality review (EU GMP 1.10 (v)) and management review (ICH Q10 3.2.4)
+      - when: {}
+        then: {set: {review_default: [management_review]}}
+        basis: The effectiveness of changes is an input to management review (ICH Q10 3.2.4)

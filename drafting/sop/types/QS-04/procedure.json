@@ -1,0 +1,59 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "QS-04.pqr",
+  "version": "0.1.0",
+  "sop_type": "QS-04",
+  "title": "Product quality review",
+  "note": "The periodic programme archetype (P): schedule, collect the data, evaluate trends and consistency, decide actions, approve, follow up through CAPA, report to management review.",
+  "lanes": [
+    {"id": "area", "role": "R-AREA",
+     "duties": "Provides the data for the review from their area.",
+     "basis": ["EU-CH1-1.10", "P"]},
+    {"id": "qa", "role": "R-QA",
+     "duties": "Schedules and writes each review, evaluates its data, decides the actions needed and reports the conclusions to management review.",
+     "basis": ["EU-CH1-1.11-evaluate", "CFR-211.180e"]}
+  ],
+  "phases": [
+    {"id": "prepare", "title": "Preparation"},
+    {"id": "evaluate", "title": "Evaluation and actions"},
+    {"id": "report", "title": "Approval and reporting"}
+  ],
+  "nodes": [
+    {"id": "pq.start", "kind": "start", "label": "Review due", "lane": "qa", "phase": "prepare",
+     "text": "A product's quality review falls due", "basis": ["EU-CH1-1.10-annual", "CFR-211.180e"]},
+    {"id": "pq.plan", "kind": "task", "label": "Start the review", "lane": "qa", "phase": "prepare",
+     "text": "Open the review for the period, confirm who provides each part of it, and ask each area for its data.",
+     "basis": ["EU-CH1-1.11-agreement", "P"]},
+    {"id": "pq.data", "kind": "task", "label": "Provide the data", "lane": "area", "phase": "prepare",
+     "text": "Provide the data for your area for each part of {{ref:table.pqr_content}}, for the whole review period.",
+     "basis": ["EU-CH1-1.10-i", "CFR-211.180e1", "CFR-211.180e2"]},
+    {"id": "pq.evaluate", "kind": "decision", "label": "Actions needed?", "lane": "qa", "phase": "evaluate",
+     "text": "Evaluate the data against the previous review: look for trends, and judge whether the process is consistent and the specifications are still appropriate. Decide whether corrective and preventive action or revalidation is needed, and record the reasons.",
+     "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "No"}],
+     "basis": ["EU-CH1-1.10", "EU-CH1-1.11-evaluate", "Q7-2.51", "CFR-211.180e"]},
+    {"id": "pq.capa", "kind": "subprocess", "label": "Raise CAPA", "lane": "qa", "phase": "evaluate",
+     "calls": ["EV-03"],
+     "text": "Raise the corrective and preventive actions and any revalidation the review calls for, and track them to completion ({{sop:EV-03}}).",
+     "records": ["CAPA raised from the review"], "basis": ["EU-CH1-1.11-manage", "Q7-2.51"]},
+    {"id": "pq.approve", "kind": "task", "label": "Approve the review", "lane": "qa", "phase": "report",
+     "text": "Complete the review report with its conclusions and actions, have it approved, and send it to the other party where the review is shared.",
+     "records": ["Product quality review report"], "basis": ["EU-CH1-1.11-agreement", "P"]},
+    {"id": "pq.mr", "kind": "subprocess", "label": "Report to management review", "lane": "qa", "phase": "report",
+     "calls": ["QS-02"],
+     "text": "Report the conclusions and the status of the actions to management review ({{sop:QS-02}}).",
+     "basis": ["P"]},
+    {"id": "pq.end", "kind": "end", "label": "Review complete", "lane": "qa", "phase": "report",
+     "text": "The review is complete and its actions are tracked", "basis": ["EU-CH1-1.11-manage"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "pq.start", "to": "pq.plan", "kind": "sequence"},
+    {"id": "e02", "from": "pq.plan", "to": "pq.data", "kind": "sequence"},
+    {"id": "e03", "from": "pq.data", "to": "pq.evaluate", "kind": "sequence"},
+    {"id": "e04", "from": "pq.evaluate", "to": "pq.capa", "kind": "outcome", "outcome": "yes"},
+    {"id": "e05", "from": "pq.evaluate", "to": "pq.approve", "kind": "outcome", "outcome": "no"},
+    {"id": "e06", "from": "pq.capa", "to": "pq.approve", "kind": "sequence"},
+    {"id": "e07", "from": "pq.approve", "to": "pq.mr", "kind": "sequence"},
+    {"id": "e08", "from": "pq.mr", "to": "pq.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

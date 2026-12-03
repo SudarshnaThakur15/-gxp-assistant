@@ -1,19 +1,26 @@
+import { Check as CheckIcon, Minus, Pencil, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 
+import { LinkArrow } from "@/components/icons";
 import type { Check, Citation, Outcome, DocRef } from "@/lib/api";
 import { CHECK_PLAIN, SHORT, STATUS, type Tone } from "@/lib/plain";
 import { LinkPending } from "@/components/pending";
 
 export function Eyebrow({ children }: { children: React.ReactNode }) {
-  return <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-text">{children}</p>;
+  return <p className="text-xs font-semibold text-faint">{children}</p>;
 }
 
-export function PageHeader({ eyebrow, title, children }: { eyebrow: string; title: string; children?: React.ReactNode }) {
+export function PageHeader({ eyebrow, title, actions, children }: {
+  eyebrow?: string; title: string; actions?: React.ReactNode; children?: React.ReactNode;
+}) {
   return (
-    <header className="flex flex-col gap-2">
-      <Eyebrow>{eyebrow}</Eyebrow>
-      <h1 className="max-w-3xl text-3xl font-extrabold leading-[1.08] sm:text-4xl">{title}</h1>
-      {children && <p className="max-w-2xl text-[15px] leading-relaxed text-muted">{children}</p>}
+    <header className="flex flex-wrap items-start justify-between gap-4">
+      <div className="flex min-w-0 flex-[1_1_28rem] flex-col gap-1.5">
+        {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+        <h1 className="max-w-3xl">{title}</h1>
+        {children && <p className="max-w-2xl text-base leading-relaxed text-muted">{children}</p>}
+      </div>
+      {actions && <div className="flex flex-wrap items-center gap-3">{actions}</div>}
     </header>
   );
 }
@@ -25,10 +32,10 @@ export function Card({ title, aside, children, className = "" }: {
   className?: string;
 }) {
   return (
-    <section className={`rounded-card border border-line bg-white p-5 shadow-card sm:p-6 ${className}`}>
+    <section className={`rounded-card border border-line bg-card p-5 shadow-card sm:p-6 ${className}`}>
       {(title || aside) && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          {title && <h2 className="text-lg font-semibold">{title}</h2>}
+          {title && <h2>{title}</h2>}
           {aside}
         </div>
       )}
@@ -68,7 +75,7 @@ export function TierChip({ tier }: { tier: string }) {
   };
   return (
     <span title={title[tier] ?? "No tier: the request failed safely"}
-      className="rounded-md bg-sunken px-1.5 py-0.5 font-mono text-xs font-semibold text-muted">
+      className="rounded-md bg-sunken px-1.5 py-0.5 tabular-nums text-xs font-semibold text-muted">
       {tier}
     </span>
   );
@@ -77,14 +84,18 @@ export function TierChip({ tier }: { tier: string }) {
 // Every step says who decided it: the AI, or fixed rules with no AI inside.
 export function ByBadge({ by, model }: { by: string; model?: string | null }) {
   if (by === "AI") {
-    return <Pill tone="wait" className="uppercase tracking-wide">AI{model ? ` · ${model}` : ""}</Pill>;
+    return <Pill tone="wait">AI{model ? ` · ${model}` : ""}</Pill>;
   }
   if (by.includes("AI")) return <Pill tone="neutral">Rules and AI</Pill>;
   return <Pill tone="neutral">Rules only</Pill>;
 }
 
-export function Mono({ children, className = "" }: { children: React.ReactNode; className?: string }) {
-  return <span className={`font-mono text-[0.8rem] ${className}`}>{children}</span>;
+// An identifier in running text. Ones people read (document codes, record numbers, versions, rule ids,
+// model names) stay in the text face at the text's own size, with even-width digits, so their letter
+// spacing matches the words around them. `mono` is only for strings machines compare: hashes, file paths
+// and commands, where fixed-width characters help the eye.
+export function Code({ children, mono = false, className = "" }: { children: React.ReactNode; mono?: boolean; className?: string }) {
+  return <span className={`${mono ? "font-mono text-[0.875em]" : "tabular-nums"} ${className}`}>{children}</span>;
 }
 
 export function citationRef(c: Pick<Citation, "doc" | "version" | "section">) {
@@ -96,14 +107,15 @@ export function sectionAnchor(section: string) {
   return `s-${section.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
 }
 
-export function citationHref(c: Pick<Citation, "doc" | "version" | "section">) {
-  return `/documents/${encodeURIComponent(c.doc)}?v=${encodeURIComponent(c.version)}#${sectionAnchor(c.section)}`;
+export function citationHref(c: Pick<Citation, "doc" | "version"> & { section: string | null }) {
+  const document = `/documents/${encodeURIComponent(c.doc)}?v=${encodeURIComponent(c.version)}`;
+  return c.section ? `${document}#${sectionAnchor(c.section)}` : document;
 }
 
 export function CitationChip({ c }: { c: Pick<Citation, "doc" | "version" | "section"> }) {
   return (
     <Link href={citationHref(c)}
-      className="rounded-md bg-brand-soft px-1.5 py-0.5 font-mono text-[0.8rem] font-medium text-brand-text transition-colors hover:bg-brand-tint">
+      className="rounded-md bg-brand-soft px-1.5 py-0.5 tabular-nums text-xs font-medium text-brand-text transition-colors hover:bg-brand-tint">
       {citationRef(c)}
     </Link>
   );
@@ -112,7 +124,7 @@ export function CitationChip({ c }: { c: Pick<Citation, "doc" | "version" | "sec
 // A clause of a controlled document, resolved against the library when the page loaded.
 export function DocRefLink({ r }: { r: DocRef }) {
   if (r.external) {
-    return <a href={r.external} target="_blank" rel="noreferrer" className="font-medium text-brand-text hover:underline">{r.label} ↗</a>;
+    return <a href={r.external} target="_blank" rel="noreferrer" className="font-medium text-brand-text hover:underline">{r.label} <LinkArrow direction="external" /></a>;
   }
   if (!r.resolved || !r.version) {
     return <span className="text-fail-text" title="This reference no longer resolves to an in-force section">{r.label} (not found)</span>;
@@ -138,7 +150,7 @@ export function Citations({ citations }: { citations: Citation[] }) {
       {citations.map((c) => (
         <li key={c.n} className="flex flex-col gap-2">
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1 text-[11px] font-semibold text-white">{c.n}</span>
+            <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-ink px-1 text-xs font-semibold text-white">{c.n}</span>
             <CitationChip c={c} />
             {c.title && <span className="text-body">{c.title}</span>}
             {c.page != null && <span className="text-xs text-faint">page {c.page}</span>}
@@ -150,11 +162,11 @@ export function Citations({ citations }: { citations: Citation[] }) {
   );
 }
 
-const CHECK_ICON: Record<Check["status"], { icon: string; cls: string; label: string }> = {
-  pass: { icon: "✓", cls: "bg-ok-bg text-ok-text", label: "passed" },
-  fail: { icon: "✕", cls: "bg-fail-bg text-fail-text", label: "failed" },
-  fixed: { icon: "✎", cls: "bg-brand-soft text-brand-text", label: "fixed by a rule" },
-  skip: { icon: "–", cls: "bg-sunken text-faint", label: "not applicable" },
+const CHECK_ICON: Record<Check["status"], { icon: LucideIcon; cls: string; label: string }> = {
+  pass: { icon: CheckIcon, cls: "bg-ok-bg text-ok-text", label: "passed" },
+  fail: { icon: X, cls: "bg-fail-bg text-fail-text", label: "failed" },
+  fixed: { icon: Pencil, cls: "bg-brand-soft text-brand-text", label: "fixed by a rule" },
+  skip: { icon: Minus, cls: "bg-sunken text-faint", label: "not applicable" },
 };
 
 export function CheckList({ checks }: { checks: Check[] }) {
@@ -162,14 +174,18 @@ export function CheckList({ checks }: { checks: Check[] }) {
     <ul className="divide-y divide-line-soft">
       {checks.map((c) => {
         const s = CHECK_ICON[c.status];
+        const Icon = s.icon;
         return (
           <li key={c.id} className="flex gap-3 py-2.5 text-sm">
-            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold ${s.cls}`} aria-label={s.label}>{s.icon}</span>
+            <span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${s.cls}`}>
+              <Icon aria-hidden="true" className="size-3.5" />
+              <span className="sr-only">{s.label}</span>
+            </span>
             <div className="flex min-w-0 flex-col gap-0.5">
               <p className="text-strong">{CHECK_PLAIN[c.id] ?? c.title}</p>
               <p className="flex flex-wrap items-center gap-2 text-xs text-faint">
-                <Mono>{c.id}</Mono>
-                <span>{c.severity === "hard" ? "blocking: a failure refuses the answer" : "review: a failure holds it for QA"}</span>
+                <Code>{c.id}</Code>
+                <span>{c.severity === "hard" ? "Blocking: a failure refuses the answer" : "Review: a failure holds it for QA"}</span>
                 {c.status === "fixed" && <span className="text-brand-text">fixed by a rule</span>}
               </p>
               {c.detail && <p className="break-words text-xs text-muted">{c.detail}</p>}
@@ -182,7 +198,7 @@ export function CheckList({ checks }: { checks: Check[] }) {
 }
 
 export function EmptyState({ children }: { children: React.ReactNode }) {
-  return <div className="rounded-card border border-dashed border-line bg-white/60 px-5 py-8 text-center text-sm text-muted">{children}</div>;
+  return <div className="rounded-card border border-dashed border-line bg-card/60 px-5 py-8 text-center text-sm text-muted">{children}</div>;
 }
 
 export function ErrorNote({ children }: { children: React.ReactNode }) {
@@ -222,11 +238,11 @@ export function StatusPill({ status, regulatory }: { status: string; regulatory?
 }
 
 export function Stat({ value, label, caption, tone }: { value: React.ReactNode; label: string; caption?: string; tone?: Tone }) {
-  const highlight = tone === "wait" ? "border-wait/40 bg-wait-bg/50" : "border-line bg-white";
+  const highlight = tone === "wait" ? "border-wait/40 bg-wait-bg/50" : "border-line bg-card";
   return (
     <div className={`flex flex-col gap-0.5 rounded-card border p-4 shadow-card ${highlight}`}>
       <p className="text-sm text-muted">{label}</p>
-      <p className={`font-display text-3xl font-extrabold ${tone === "ok" ? "text-ok-text" : "text-strong"}`}>{value}</p>
+      <p className={`text-2xl font-semibold ${tone === "ok" ? "text-ok-text" : "text-strong"}`}>{value}</p>
       {caption && <p className="text-xs text-faint">{caption}</p>}
     </div>
   );
@@ -266,5 +282,5 @@ export function DocText({ text }: { text: string }) {
     } else { flush(); if (t) blocks.push(<p key={blocks.length}>{inline(t)}</p>); }
   }
   flush();
-  return <div className="flex flex-col gap-2 text-[15px] leading-relaxed text-body">{blocks}</div>;
+  return <div className="flex flex-col gap-2 text-base leading-relaxed text-body">{blocks}</div>;
 }

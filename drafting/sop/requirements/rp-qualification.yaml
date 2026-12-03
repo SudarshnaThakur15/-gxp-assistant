@@ -1,0 +1,147 @@
+# Requirements for responsible person duties and qualifying suppliers and customers (DS-01). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+# US wholesale distribution rules (21 CFR Part 205 and the Drug Supply Chain Security Act) are not in the corpus.
+
+requirements:
+- id: GDP-2.2-rp
+  source: EU-GDP
+  locator: "2.2"
+  quote: The wholesale distributor must designate a person as responsible person.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: GDP-2.2-personal
+  source: EU-GDP
+  locator: "2.2"
+  quote: >-
+    The responsible person should fulfil their responsibilities personally and should be continuously contactable.
+    The responsible person may delegate duties but not responsibilities.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: GDP-2.2-vi
+  source: EU-GDP
+  locator: 2.2 (vi)
+  quote: ensuring that suppliers and customers are approved;
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: GDP-2.2-x-xi
+  source: EU-GDP
+  locator: 2.2 (x) and (xi)
+  quote: >-
+    (x) deciding on the final disposition of returned, rejected, recalled or falsified products; (xi) approving
+    any returns to saleable stock;
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: GDP-5.2
+  source: EU-GDP
+  locator: "5.2"
+  quote: >-
+    Wholesale distributors must obtain their supplies of medicinal products only from persons who are themselves
+    in possession of a wholesale distribution authorisation, or who are in possession of a manufacturing authorisation
+    which covers the product in question
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: GDP-5.2-qual
+  source: EU-GDP
+  locator: "5.2"
+  quote: >-
+    Appropriate qualification and approval of suppliers, should be performed prior to any procurement of medicinal
+    products. This should be controlled by a procedure and the results documented and periodically rechecked.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: GDP-5.2-due
+  source: EU-GDP
+  locator: "5.2"
+  quote: >-
+    When entering into a new contract with new suppliers, the wholesale distributor should carry out 'due diligence'
+    checks in order to assess the suitability, competence and reliability of the other party.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: GDP-5.3
+  source: EU-GDP
+  locator: "5.3"
+  quote: >-
+    Wholesale distributors must ensure they supply medicinal products only to persons who are themselves in
+    possession of a wholesale distribution authorisation or who are authorised or entitled to supply medicinal
+    products to the public.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: GDP-5.3-monitor
+  source: EU-GDP
+  locator: "5.3"
+  quote: >-
+    Unusual sales patterns that may constitute diversion or misuse of medicinal product should be investigated
+    and reported to competent authorities where necessary.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor

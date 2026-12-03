@@ -5,8 +5,8 @@ import { useActionState } from "react";
 import { answerTeam, askTeam, type TeamState } from "@/app/actions";
 
 const INITIAL: TeamState = { error: null, done: false };
-const field = "rounded-lg border border-line bg-white px-3 py-2 text-sm text-strong focus:border-brand focus:outline-none";
-const button = "w-fit rounded-lg bg-brand-action px-4 py-2 text-sm font-semibold text-white shadow-brand transition-transform active:scale-[0.97] disabled:cursor-wait disabled:opacity-40";
+const field = "rounded-lg border border-line bg-card px-3 py-2 text-sm text-strong focus:border-brand focus:outline-none";
+const button = "w-fit rounded-full action-primary px-4 py-2 text-sm font-semibold shadow-brand motion-safe:active:scale-[0.98] disabled:cursor-wait disabled:opacity-40";
 
 export const TEAMS = [
   { id: "quality-control", name: "Quality Control" },

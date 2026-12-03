@@ -1,0 +1,142 @@
+# Investigational product labelling, release, shipping, returns and destruction (taxonomy CT-01),
+# knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/imp-supply.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+#
+# A status flow (archetype S): labelled, released and shipped (RL-03), at the trial site, returned,
+# reconciled, destroyed. The particulars of an EU or GB label are set by texts not in the corpus
+# (Regulation (EU) No 536/2014 Annex VI; the amended UK Clinical Trials Regulations): they are named,
+# not quoted.
+
+id: CT-01
+title: Investigational product labelling, release, shipping, returns and destruction
+archetype: S
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How investigational products are labelled, released and shipped to trial sites, how unused and
+  returned product comes back, and how it is reconciled before it is destroyed with the sponsor's
+  written authorisation.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, imp-supply]
+rules: [imp-supply]
+requirements: [imp-supply]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} labels and supplies investigational products to trial sites,
+          and how unused and returned product is reconciled and destroyed, so that every unit is accounted for.
+        basis: [ANX13-54, IMP-11.3-reconcile, E6-3.15.3-ii, CFR-312.57a]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}} and to every investigational product {{client}} supplies to
+          clinical trials. The certification and release of each batch follow {{sop:RL-03}}, and recalls
+          follow {{sop:CT-02}}.
+        basis: [P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: IMP, meaning: Investigational medicinal product}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: labelling
+    parent: general
+    title: Labelling
+    blocks:
+      - p: >-
+          Labels are coded and worded so that they protect the blinding, where a trial is blinded, and carry
+          the particulars the applicable regulation requires.
+        when: {eq: [rules.sponsor, true]}
+        basis: [E6-3.15.2-a-label]
+      - p: >-
+          For trials in the EU, labels carry the particulars listed in Annex VI to Regulation (EU) No 536/2014,
+          and labelling is done at an authorised manufacturing site. Where an expiry date must change, an
+          additional label states the new expiry date and repeats the batch number and the clinical trial
+          reference number.
+        when: {includes: [answers.markets, EU]}
+        basis: [IMP-6.6-labelling, IMP-6.6-expiry]
+      - p: >-
+          For trials in Great Britain, labels carry the particulars set out in the Clinical Trials Regulations,
+          as amended from 28 April 2026.
+        when: {includes: [answers.markets, GB]}
+        basis: [MHRA-CT-labelling]
+      - p: >-
+          For US trials, the immediate package bears the statement "Caution: New Drug—Limited by Federal (or
+          United States) law to investigational use."
+        when: {includes: [answers.markets, US]}
+        basis: [CFR-312.6a]
+
+  - id: returns
+    parent: general
+    title: Returns and destruction
+    blocks:
+      - p: >-
+          Investigational products come back from trial sites on the conditions {{client}} or the sponsor sets
+          in approved written procedures. Returned product is clearly identified and stored in a controlled,
+          dedicated area, with an inventory.
+        basis: [ANX13-51, ANX13-52, IMP-11.2]
+      - p: >-
+          When an investigator's participation is discontinued or ends, all unused supplies are returned, or
+          disposed of otherwise where {{client}} authorises it and the disposal exposes no one to the drug.
+        when: {all: [{includes: [answers.markets, US]}, {eq: [rules.sponsor, true]}]}
+        basis: [CFR-312.59, E6-3.15.3-iv]
+      - p: >-
+          Destruction takes place {{destruction_route}}, only with the sponsor's prior written authorisation and
+          only after the delivered, used and recovered quantities for the trial site or trial period have been
+          reconciled and any discrepancy explained. A dated certificate or receipt of destruction identifies the
+          batches or patient numbers and the quantities destroyed.
+        basis: [ANX13-53, ANX13-54, ANX13-55, IMP-11.3-authorise, IMP-11.3-reconcile, IMP-11.3-records]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: The people who label, ship, receive or destroy investigational products are trained in this procedure.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

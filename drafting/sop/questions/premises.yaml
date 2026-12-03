@@ -1,0 +1,38 @@
+questions:
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      EV-01: Deviation management
+      FE-06: Environmental monitoring
+      AU-03: Outsourced activities and quality agreements
+    profile: sop_index
+    required: false
+  - id: pest_contractor
+    layer: L6
+    group: Pest control
+    text: Who carries out pest control?
+    type: text
+    required: true
+    default: {value: a specialist pest control contractor under a written agreement, class: C, mode: apply}
+  - id: pest_visits
+    layer: L6
+    group: Pest control
+    text: How often are pest control devices inspected?
+    type: choice
+    options:
+      monthly: every month, with a review of the trend every quarter
+      eight: at least eight times a year, with a review of the trend at each visit
+    policy: true
+    required: true
+    default: {value: monthly, class: P, note: Common practice.}
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are cleaning and pest control records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

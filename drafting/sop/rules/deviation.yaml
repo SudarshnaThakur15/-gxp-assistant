@@ -1,0 +1,34 @@
+# Decision tables for the deviation management SOP (EV-01). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q10]}
+        basis: ICH Q10 3.2.2 applies in every regime covered
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH1, EU-GMP-CH5]}
+        basis: EU GMP 1.4 (xiv), 1.8 (vii) and 5.15; MHRA applies the EU GMP Guide in Great Britain
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211], set: {us: true}}
+        basis: 21 CFR 211.100(b) and 211.192
+
+  - id: D-05.qp
+    hit_policy: first
+    rules:
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.qp_certification, true]}]}
+        then: {cite: [EU-GMP-ANX16], set: {qp_site: true}}
+        basis: Annex 16 3 (unexpected deviations before certification)
+      - when: {}
+        then: {set: {qp_site: false}}
+
+  - id: D-DEV.trend-default
+    hit_policy: first
+    rules:
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+        then: {set: {trend_default: [management_review, pqr]}}
+        basis: Deviations feed the product quality review of a manufacturer and management review (ICH Q10 3.2.4)
+      - when: {}
+        then: {set: {trend_default: [management_review]}}
+        basis: Deviations feed management review (ICH Q10 3.2.4)

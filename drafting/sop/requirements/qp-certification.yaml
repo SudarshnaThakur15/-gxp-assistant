@@ -1,0 +1,378 @@
+# Requirements for QP certification and batch release (RL-02). One quote each, word for word from
+# the source (pack_check verifies every quote against the corpus copy). `class`: U universal,
+# R regime-specific. Annex 16 applies in the EU and in Great Britain; the US has no Qualified Person.
+#
+# Two ways a client meets them: its own QP certifies at its site (rules.qp_site), or the QP of another
+# manufacturer or importer certifies and the client releases the certified batch (rules.external).
+
+requirements:
+  # --- what may not happen before certification (both ways)
+  - id: EU-CH1-1.4-xv
+    source: EU-GMP-CH1
+    locator: "1.4 (xv)"
+    quote: >-
+      Medicinal products are not sold or supplied before a Qualified Person has certified that each
+      production batch has been produced and controlled in accordance with the requirements of the
+      Marketing Authorisation and any other regulations relevant to the production, control and release
+      of medicinal products;
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH5-5.63
+    source: EU-GMP-CH5
+    locator: "5.63"
+    quote: Finished products should be held in quarantine until their final release under conditions established by the manufacturer.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: ANX16-4.1
+    source: EU-GMP-ANX16
+    locator: "4.1"
+    quote: >-
+      Batches of medicinal products should only be released for sale or supply to the market after
+      certification by a QP as described above.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: ANX16-4.1-quarantine
+    source: EU-GMP-ANX16
+    locator: "4.1"
+    quote: >-
+      Until a batch is certified, it should remain at the site of manufacture or be shipped under
+      quarantine to another site which has been approved for that purpose by the relevant Competent
+      Authority.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: ANX16-4.2
+    source: EU-GMP-ANX16
+    locator: "4.2"
+    quote: >-
+      Safeguards to ensure that uncertified batches are not transferred to saleable stock should be in
+      place and may be physical in nature, e.g. the use of segregation and labelling or electronic in
+      nature, e.g. the use of validated computerised systems.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: ANX16-4.2-moves
+    source: EU-GMP-ANX16
+    locator: "4.2"
+    quote: >-
+      When uncertified batches are moved from one authorised site to another, the safeguards to prevent
+      premature release should remain.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+
+  # --- when certification and the transfer to saleable stock happen at different sites
+  - id: ANX16-GP-iii
+    source: EU-GMP-ANX16
+    locator: "General principles, batch release (iii)"
+    quote: >-
+      If this transfer is performed at a site other than that where certification takes place, then the
+      arrangement should be documented in a written agreement between the sites.
+    class: R
+    applies_when: {eq: [rules.two_sites, true]}
+  - id: ANX16-4.3
+    source: EU-GMP-ANX16
+    locator: "4.3"
+    quote: >-
+      The steps necessary to notify QP certification to the site where the transfer to saleable stock is
+      to take place should be defined within a technical agreement. Such notification by a QP to the
+      site should be formal and unambiguous and should be subject to the requirements of Chapter 4 of
+      EudraLex, Volume 4, Part I.
+    class: R
+    applies_when: {eq: [rules.two_sites, true]}
+  - id: EU-CH7-qp
+    source: EU-GMP-CH7
+    locator: "Principle"
+    quote: >-
+      The Quality Management System of the Contract Giver must clearly state the way that the Qualified
+      Person certifying each batch of product for release exercises his full responsibility.
+    class: R
+    applies_when: {eq: [rules.external, true]}
+
+  # --- the client's own QP
+  - id: EU-CH4-4.27
+    source: EU-GMP-CH4
+    locator: "4.27"
+    quote: >-
+      Written release and rejection procedures should be available for materials and products, and in
+      particular for the certification for sale of the finished product by the Qualified Person(s). All
+      records should be available to the Qualified Person.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: EU-CH2-2.6-delegate
+    source: EU-GMP-CH2
+    locator: "2.6"
+    quote: The responsibilities of a Qualified Person may be delegated, but only to other Qualified Person(s).
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.2
+    source: EU-GMP-ANX16
+    locator: "1.2"
+    quote: >-
+      Any QP involved in the certification, or confirmation of a batch must have detailed knowledge of
+      the steps for which they are taking responsibility. The QPs should be able to prove their
+      continuous training regarding the product type, production processes, technical advances and
+      changes to GMP.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.3
+    source: EU-GMP-ANX16
+    locator: "1.3"
+    quote: >-
+      the QP performing certification of the finished product must ensure that all necessary steps have
+      been completed under accepted pharmaceutical quality systems to assure compliance of the batch
+      with GMP, the MA and any other legal obligations in the Member State where certification is taking
+      place.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.4.3
+    source: EU-GMP-ANX16
+    locator: "1.4.3"
+    quote: >-
+      Any sharing of responsibilities amongst QPs in relation to compliance of a batch must be defined in
+      a document formally agreed by all parties. This document should detail responsibility for
+      assessment of the impact any deviation(s) has/have on compliance of the batch with GMP and the MA.
+    class: R
+    applies_when: {all: [{eq: [rules.qp_site, true]}, {eq: [answers.shared_qp, true]}]}
+  - id: ANX16-1.6-mia
+    source: EU-GMP-ANX16
+    locator: "1.6 (i)"
+    quote: Certification is permitted under the terms of the MIA.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.6-register
+    source: EU-GMP-ANX16
+    locator: "1.6 (iii)"
+    quote: Certification is recorded in a register or equivalent document.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.7
+    source: EU-GMP-ANX16
+    locator: "1.7"
+    quote: >-
+      These tasks may be delegated to appropriately trained personnel or third parties. It is recognised
+      that the QP will need to rely on the pharmaceutical quality system and the QP should have on-going
+      assurance that this reliance is well founded.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.7.1
+    source: EU-GMP-ANX16
+    locator: "1.7.1"
+    quote: >-
+      All activities associated with manufacture and testing of the medicinal product have been
+      conducted in accordance with the principles and guidelines of GMP.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.7.2
+    source: EU-GMP-ANX16
+    locator: "1.7.2"
+    quote: >-
+      The entire supply chain of the active substance and medicinal product up to the stage of
+      certification is documented and available for the QP.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.7.3
+    source: EU-GMP-ANX16
+    locator: "1.7.3"
+    quote: >-
+      All audits of sites involved in the manufacture and the testing of the medicinal products and in
+      the manufacture of the active substance have been carried out and that the audit reports are
+      available to the QP performing the certification.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.7.5
+    source: EU-GMP-ANX16
+    locator: "1.7.5"
+    quote: All manufacturing activities and testing activities are consistent with those described in the MA.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.7.6
+    source: EU-GMP-ANX16
+    locator: "1.7.6"
+    quote: >-
+      The source and specifications of starting materials and packaging materials used in the batch are
+      compliant with the MA.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.7.11
+    source: EU-GMP-ANX16
+    locator: "1.7.11"
+    quote: >-
+      All records are complete and endorsed by appropriate personnel. All required in-process controls
+      and checks have been made.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.7.12
+    source: EU-GMP-ANX16
+    locator: "1.7.12"
+    quote: >-
+      All manufacturing and testing processes remain in the validated state. Personnel are trained and
+      qualified as appropriate.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.7.13
+    source: EU-GMP-ANX16
+    locator: "1.7.13"
+    quote: >-
+      Finished product quality control (QC) test data complies with the Finished Product Specification
+      described in the MA, or where authorised, the Real Time Release Testing programme.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.7.14
+    source: EU-GMP-ANX16
+    locator: "1.7.14"
+    quote: >-
+      Any regulatory post-marketing commitments relating to manufacture or testing of the product have
+      been addressed. On-going stability data continues to support certification.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.7.15
+    source: EU-GMP-ANX16
+    locator: "1.7.15"
+    quote: >-
+      The impact of any change to product manufacturing or testing has been evaluated and any additional
+      checks and tests are complete.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.7.16
+    source: EU-GMP-ANX16
+    locator: "1.7.16"
+    quote: >-
+      All investigations pertaining to the batch being certified (including out of specification and out
+      of trend investigations) have been completed to a sufficient level to support certification.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.7.17
+    source: EU-GMP-ANX16
+    locator: "1.7.17"
+    quote: >-
+      Any on-going complaints, investigations or recalls do not negate the conditions for certification
+      of the batch in question.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.7.18-20
+    source: EU-GMP-ANX16
+    locator: "1.7.18 to 1.7.20"
+    quote: >-
+      The required technical agreements are in place. 1.7.19 The self-inspection programme is active and
+      current. 1.7.20 The appropriate arrangements for distribution and shipment are in place.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-1.7.21
+    source: EU-GMP-ANX16
+    locator: "1.7.21"
+    quote: >-
+      In the case of medicinal products for human use intended to be placed on the market in the Union,
+      the safety features referred to in Article 54(o) of Directive 2001/83/EC, as amended, have been
+      affixed to the packaging, where appropriate.
+    class: R
+    applies_when: {all: [{eq: [rules.qp_site, true]}, {includes: [answers.markets, EU]}]}
+  - id: ANX16-1.10.1
+    source: EU-GMP-ANX16
+    locator: "1.10.1"
+    quote: >-
+      The record must be kept up to date as operations are carried out and must remain at the disposal
+      of the agents of the competent authority for the period specified in the provisions of the Member
+      State concerned and in any event for at least five years.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-2.2-iv
+    source: EU-GMP-ANX16
+    locator: "2.2 (iv)"
+    quote: >-
+      The QP should ensure that a written final assessment and approval of third party audit reports
+      have been made.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-2.2-v
+    source: EU-GMP-ANX16
+    locator: "2.2 (v)"
+    quote: >-
+      the QP should be aware of the outcome of an audit with critical impact on the product quality
+      before certifying the relevant batches.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+
+  # --- unexpected deviations (Annex 16 section 3)
+  - id: ANX16-3
+    source: EU-GMP-ANX16
+    locator: "3"
+    quote: The deviation should be thoroughly investigated and the root cause corrected.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-3.1
+    source: EU-GMP-ANX16
+    locator: "3.1"
+    quote: >-
+      The impact of the deviation should be assessed in accordance with a quality risk management process
+      using an appropriate approach such as described in Part III of the GMP Guide.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-3.1-negligible
+    source: EU-GMP-ANX16
+    locator: "3.1 (i)"
+    quote: >-
+      Evaluation of the potential impact of the deviation on quality, safety or efficacy of the batch(es)
+      concerned and conclusion that the impact is negligible.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-3.1-stability
+    source: EU-GMP-ANX16
+    locator: "3.1 (ii)"
+    quote: Consideration of the need to include the affected batch(es) in the ongoing stability programme.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: ANX16-3.1-aware
+    source: EU-GMP-ANX16
+    locator: "3.1"
+    quote: >-
+      the QP performing certification of a batch of medicinal product should be aware of and take into
+      consideration any deviations which have the potential to impact compliance with GMP and/or
+      compliance with the MA.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+
+  # --- batches imported from outside the EU or GB
+  - id: ANX16-1.5.3
+    source: EU-GMP-ANX16
+    locator: "1.5.3"
+    quote: >-
+      Conditions of storage and transport for the batch and the sample, if sent separately, should be
+      taken into account by the QP before certification of a batch.
+    class: R
+    applies_when: {eq: [rules.import, true]}
+  - id: ANX16-1.5.4
+    source: EU-GMP-ANX16
+    locator: "1.5.4"
+    quote: >-
+      Unless an MRA or similar agreement is in place between the EU and the exporting country, the QP is
+      also responsible for ensuring that the finished medicinal product batch has undergone in a Member
+      State a full qualitative analysis, a quantitative analysis of at least all the active substances
+      and all the other tests or checks necessary to ensure the quality of medicinal products is in
+      accordance with the requirements of the MA.
+    class: R
+    applies_when: {eq: [rules.import, true]}
+  - id: ANX16-1.5.5
+    source: EU-GMP-ANX16
+    locator: "1.5.5"
+    quote: Sampling of imported product should be fully representative of the batch.
+    class: R
+    applies_when: {eq: [rules.import, true]}
+  - id: ANX16-1.5.6
+    source: EU-GMP-ANX16
+    locator: "1.5.5 and 1.5.6"
+    quote: >-
+      Where sampling is performed at a third country manufacturing site, the technical justification
+      should include a formal Quality Risk Management process to identify and manage any risks associated
+      with this approach.
+    class: R
+    applies_when: {all: [{eq: [rules.import, true]}, {eq: [answers.third_country_sampling, true]}]}
+
+  # --- the US: no Qualified Person; the quality unit approves or rejects
+  - id: CFR-211.22a-release
+    source: US-CFR-211
+    locator: "211.22(a)"
+    quote: >-
+      There shall be a quality control unit that shall have the responsibility and authority to approve or reject all
+      components, drug product containers, closures, in-process materials, packaging material, labeling,
+      and drug products, and the authority to review production records to assure that no errors have
+      occurred or, if errors have occurred, that they have been fully investigated.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

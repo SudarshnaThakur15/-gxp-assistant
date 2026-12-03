@@ -1,0 +1,39 @@
+# Decision tables for the outsourced activities SOP (AU-03). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q10]}
+        basis: ICH Q10 2.7 applies in every regime covered
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH7]}
+        basis: EU GMP Chapter 7; MHRA applies the EU GMP Guide in Great Britain
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211], set: {us: true}}
+        basis: 21 CFR 211.22(a) (products made under contract approved or rejected by the quality unit)
+
+  # The activities offered: what each of the client's activities usually outsources (collected, so a
+  # client with two activities gets both lists).
+  - id: D-OUT.activities-default
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {outsourced_default: []}}
+        basis: Start empty; every organisation type adds its own
+      - when: {includes: [answers.org_types, virtual_sponsor]}
+        then: {add: {outsourced_default: [manufacturing, testing, packaging, storage_distribution, clinical_supply]}}
+        basis: A sponsor without its own manufacturing outsources it
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+        then: {add: {outsourced_default: [testing, storage_distribution, services]}}
+        basis: A manufacturing site commonly outsources some testing, storage, transport and services
+      - when: {includes: [answers.org_types, importer]}
+        then: {add: {outsourced_default: [testing, storage_distribution, services]}}
+        basis: An importer commonly outsources the testing of imported batches, storage and transport
+      - when: {includes: [answers.org_types, qc_lab]}
+        then: {add: {outsourced_default: [testing, services]}}
+        basis: A laboratory commonly subcontracts some tests, and calibration and maintenance
+      - when: {includes: [answers.org_types, distributor]}
+        then: {add: {outsourced_default: [storage_distribution, services]}}
+        basis: A distributor commonly outsources transport and some storage

@@ -1,0 +1,95 @@
+# Out-of-specification and out-of-trend investigation (taxonomy EV-05), knowledge pack v0.1.0.
+# Every block names its basis (requirement IDs from requirements/oos.yaml, or an evidence class).
+
+id: EV-05
+title: Out-of-specification and out-of-trend investigation
+archetype: C
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a result outside its specification or its trend is reported, assessed in the laboratory for an
+  assignable error, investigated in full where no such error is found, and concluded with a decision on the
+  batch and CAPA.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, oos]
+rules: [oos]
+requirements: [oos]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} investigates test results that are out of specification or out
+          of trend, so that no result is set aside without a documented, scientifically sound reason.
+        basis: [EU-CH6-6.9, EU-CH6-6.7-iv, CFR-211.192-oos]
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to results from release, in-process and stability testing of materials and
+          products at {{sites}} or at contract laboratories working for {{client}}. Results are recorded so that
+          trends can be evaluated.
+        basis: [EU-CH6-6.9, P]
+  - id: terms
+    title: Definitions, acronyms and related documents
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: OOS, meaning: Out of specification}
+      - {term: OOT, meaning: Out of trend}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QC, meaning: Quality control}
+      - {term: SOP, meaning: Standard operating procedure}
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+  - id: general
+    title: General requirements
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+  - id: rules
+    parent: general
+    title: Rules for the investigation
+    blocks:
+      - p: >-
+          An OOS or OOT result is never assumed to be a laboratory error. It is invalidated only when the
+          laboratory assessment finds clear evidence of an assignable error; otherwise a full investigation is
+          made. The solutions and samples used are kept until the assessment is complete and examined as part of
+          it.
+        basis: [FDA-OOS-invalidate, FDA-OOS-solutions, EU-CH6-6.9]
+      - p: >-
+          Additional testing is controlled {{retest_rule}}. Results are investigated {{timelines}}.
+        basis: [FDA-OOS-phase2, C]
+      - p: >-
+          Any departure from a written specification or test procedure during the investigation is recorded and
+          justified.
+        when: {includes: [answers.markets, US]}
+        basis: [CFR-211.160a-deviation]
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Analysts, laboratory supervisors and QA staff are trained in this procedure.
+        basis: [P]
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+  - id: history
+    title: History of changes
+    generate: history

@@ -1,0 +1,125 @@
+# Regulatory reporting of quality events SOP (taxonomy EV-08), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/reporting.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: EV-08
+title: Regulatory reporting of quality events
+archetype: C
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client decides whether a quality event must be reported, to whom and by when, and makes,
+  follows up and records each report.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, reporting]
+rules: [reporting]
+requirements: [reporting]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} decides whether a quality event must be reported to a
+          competent authority or to the marketing authorisation holder, and makes each report on time.
+        basis: [EU-CH8-8.15, P]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}}. It is used by the procedures that find quality events:
+          deviations ({{sop:EV-01}}), complaints ({{sop:EV-06}}), recalls ({{sop:EV-07}}) and data
+          integrity incidents ({{sop:EV-12}}).
+        basis: [P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: FDA, meaning: US Food and Drug Administration, when: {eq: [rules.us, true]}}
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: MAH, meaning: Marketing authorisation holder}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: reportable
+    parent: general
+    title: What is reported, to whom and when
+    blocks:
+      - p: >-
+          A quality defect that may lead to a recall, or to an abnormal restriction in supply, is reported
+          in a timely manner to the marketing authorisation holder or sponsor and to every competent
+          authority concerned. The authorities are told before any recall starts.
+        when: {includes_any: [answers.markets, [EU, GB]]}
+        basis: [EU-CH8-8.15, EU-CH8-8.26]
+      - p: >-
+          Any constraint in manufacturing that may lead to an abnormal restriction in supply is reported
+          to the marketing authorisation holder {{mah_notice}}, in time for it to tell the authorities.
+        when: {includes: [answers.org_types, contract_manufacturer]}
+        basis: [EU-CH5-5.71, C]
+      - p: Significant data integrity incidents are notified to the regulatory authorities.
+        when: {includes: [answers.markets, GB]}
+        basis: [MHRA-DI-3.9]
+      - p: >-
+          For US drug applications, a field alert report goes to the responsible FDA district office
+          within 3 working days of receiving the information, for any mix-up of the product or its
+          labelling with another article, and for any contamination, significant change or
+          deterioration, or failure to meet specification of a distributed batch. It may be made first
+          by telephone, with prompt written follow-up.
+        when: {eq: [answers.us_nda, true]}
+        basis: [CFR-314.81b1-time, CFR-314.81b1-i, CFR-314.81b1-ii, CFR-314.81b1-followup]
+      - p: >-
+          For US biological product licences, a deviation from GMP, regulations, standards or
+          specifications in a distributed product that may affect its safety, purity or potency is
+          reported on Form FDA 3486 as soon as possible, and no later than 45 calendar days after the
+          information was received.
+        when: {eq: [answers.us_bla, true]}
+        basis: [CFR-600.14b, CFR-600.14c, CFR-600.14d]
+      - p: "Whether an event is reportable is decided by {{decided_by}}."
+        basis: [C]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: QA and regulatory affairs staff who assess or make reports are trained in this procedure.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

@@ -1,0 +1,62 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "EV-12.di-incidents",
+  "version": "0.1.0",
+  "sop_type": "EV-12",
+  "title": "Data integrity incidents",
+  "note": "The case archetype (C): report, contain, classify, investigate the scope and root cause, assess the impact on product and decisions, notify where significant, CAPA, close.",
+  "lanes": [
+    {"id": "staff", "role": "R-DOER",
+     "duties": "Reports any suspected data integrity failure at once, and preserves the data and records concerned.",
+     "basis": ["ANX11-13-incidents", "MHRA-DI-6.5-reporting"]},
+    {"id": "di", "role": "R-DIOWNER",
+     "duties": "Contains and classifies the incident, leads its investigation and decides whether it is significant.",
+     "basis": ["ANX11-13-incidents", "MHRA-DI-3.9"]},
+    {"id": "qa", "role": "R-QA",
+     "duties": "Assesses the impact on product, results and decisions, notifies the authorities where needed, and approves the CAPA and the closure.",
+     "basis": ["Q10-3.2.2-di", "CFR-211.192-extend-di"]}
+  ],
+  "phases": [
+    {"id": "report", "title": "Reporting and containment"},
+    {"id": "investigate", "title": "Investigation and impact"},
+    {"id": "close", "title": "Actions and closure"}
+  ],
+  "nodes": [
+    {"id": "di.start", "kind": "start", "label": "Concern raised", "lane": "staff", "phase": "report",
+     "text": "Someone suspects that GMP data are incomplete, inaccurate, unattributable or unreliable", "basis": ["ANX11-13-incidents"]},
+    {"id": "di.report", "kind": "task", "label": "Report and preserve", "lane": "staff", "phase": "report",
+     "text": "Report the concern at once {{report_channel}}, and leave the data, records and audit trails concerned as they are.",
+     "records": ["Incident report"], "basis": ["ANX11-13-incidents", "MHRA-DI-6.5-reporting"]},
+    {"id": "di.contain", "kind": "task", "label": "Contain and classify", "lane": "di", "phase": "report",
+     "text": "Secure the data and audit trails, stop further use of the affected records or system where needed, hold any affected batch or result, and classify the incident.",
+     "records": ["Containment and classification"], "basis": ["ANX11-13-incidents", "C"]},
+    {"id": "di.investigate", "kind": "task", "label": "Investigate", "lane": "di", "phase": "investigate",
+     "text": "Investigate what happened and why, extend the investigation to other records, batches, products and systems associated with the failure, and record its conclusions ({{sop:EV-01}}).",
+     "records": ["Investigation report"], "basis": ["ANX11-13-incidents", "CFR-211.192-extend-di", "FDA-DI-falsification", "FDA-DI-remediate"]},
+    {"id": "di.impact", "kind": "decision", "label": "Significant?", "lane": "qa", "phase": "investigate",
+     "text": "Assess the impact on product quality, patient safety, released batches, test results and regulatory submissions, and decide whether the incident is significant.",
+     "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "No"}],
+     "records": ["Impact assessment"], "basis": ["MHRA-DI-3.9", "CFR-211.192-extend-di"]},
+    {"id": "di.notify", "kind": "subprocess", "label": "Notify and escalate", "lane": "qa", "phase": "investigate",
+     "calls": ["EV-08"],
+     "text": "Escalate the incident to senior management ({{sop:QS-06}}), notify the competent authorities ({{sop:EV-08}}), and decide what happens to any affected batch ({{sop:RL-01}}).",
+     "records": ["Notifications"], "basis": ["MHRA-DI-3.9"]},
+    {"id": "di.capa", "kind": "subprocess", "label": "CAPA", "lane": "qa", "phase": "close",
+     "calls": ["EV-03"],
+     "text": "Raise corrective and preventive actions on the root cause, including changes to systems, procedures or training, and track them to completion ({{sop:EV-03}}).",
+     "records": ["CAPA"], "basis": ["ANX11-13-incidents", "Q10-3.2.2-di"]},
+    {"id": "di.close", "kind": "end", "label": "Incident closed", "lane": "qa", "phase": "close",
+     "text": "The incident is closed once its actions are in place", "basis": ["Q10-3.2.2-di"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "di.start", "to": "di.report", "kind": "sequence"},
+    {"id": "e02", "from": "di.report", "to": "di.contain", "kind": "sequence"},
+    {"id": "e03", "from": "di.contain", "to": "di.investigate", "kind": "sequence"},
+    {"id": "e04", "from": "di.investigate", "to": "di.impact", "kind": "sequence"},
+    {"id": "e05", "from": "di.impact", "to": "di.notify", "kind": "outcome", "outcome": "yes"},
+    {"id": "e06", "from": "di.impact", "to": "di.capa", "kind": "outcome", "outcome": "no"},
+    {"id": "e07", "from": "di.notify", "to": "di.capa", "kind": "sequence"},
+    {"id": "e08", "from": "di.capa", "to": "di.close", "kind": "sequence"}
+  ],
+  "routes": []
+}

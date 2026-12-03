@@ -1,0 +1,195 @@
+# Consulting project statement of work: the master template.
+#
+# Synthetic: written for this demo, not PQP's contract wording. The structure is the one PQP's
+# commercial lead asked for: the project is costed first, as buckets of work broken into line items,
+# each with who does it, where, for how many hours and what the client provides; the document is then
+# generated from that estimate. The client sees the work, the days and the fee; the internal cost and
+# margin stay in PQP's workbook. Fixed wording lives in `body` and is never changed by the assistant.
+
+id: project-sow
+title: Consulting project statement of work
+version: "0.1"
+status: synthetic
+summary: A costed consulting project (remediation, readiness, implementation), from a work breakdown to the signed document.
+notice: Synthetic demonstration template written for this demo. Not PQP's contract wording.
+numbering: {prefix: SOW, digits: 3}
+
+fields:
+  # --- the client, word for word from the client register (confirm each one) ---
+  - {name: client_name, label: Client legal name, source: register, from: client.legal_name, group: Client}
+  - {name: client_contact_name, label: Client contact, source: register, from: client.contact_name, group: Client}
+  - {name: client_contact_title, label: Client contact's title, source: register, from: client.contact_title, group: Client}
+  - {name: client_contact_email, label: Client contact's email, source: register, from: client.contact_email, type: email, group: Client}
+  - {name: invoice_email, label: Invoices to, source: register, from: client.invoice_email, type: email, group: Client}
+  - {name: ap_contact, label: Accounts payable contact, source: register, from: client.ap_contact, group: Client}
+  - {name: client_signatory_name, label: Client signatory, source: register, from: client.signatory_name, group: Client,
+     ask: "Who signs for the client?"}
+  - {name: client_signatory_title, label: Client signatory's title, source: register, from: client.signatory_title, group: Client}
+  - {name: agreement, label: Agreement, source: register, from: client.agreement.type, type: choice, group: Client,
+     options: {standalone: Stands on its own, msa: Under a master agreement},
+     ask: "Does this SOW stand on its own, or is it issued under a master agreement?"}
+  - {name: msa_reference, label: Master agreement, source: register, from: client.agreement.reference, group: Client,
+     required_if: {agreement: msa}}
+
+  # --- the project: entered by the consultant (or read from the client's request, then confirmed) ---
+  - {name: project_title, label: Project, source: entered, type: text, max: 120, group: Project, compose: true,
+     ask: "What is the project called?", hint: "e.g. Quality system remediation after the March inspection"}
+  - {name: project_objective, label: Objective, source: entered, type: text, max: 500, long: true, group: Project, compose: true,
+     ask: "In two or three sentences, what should the project achieve for the client?"}
+  - {name: client_ref, label: Client's reference or purchase order, source: entered, type: reference, group: Project,
+     optional: true, ask: "Does the client have a reference or purchase order for this? Skip if not yet.",
+     hint: "e.g. PO-2027-118"}
+  - {name: pricing, label: Pricing, source: entered, type: choice, group: Project,
+     options: {fixed: Fixed price, tm: Time and materials},
+     ask: "Fixed price, or time and materials at the day rates?"}
+  - {name: project_start, label: Work starts, source: entered, type: date, group: Project,
+     ask: "When does the work start?"}
+  - {name: sign_by, label: Sign by, source: entered, type: date, group: Terms,
+     ask: "By when must the client sign for these prices and dates to hold?"}
+
+  # --- worked out from the work breakdown ---
+  - {name: project_end, label: Work ends, source: calculated, rule: project_end, type: date, group: Terms}
+  - {name: total_fee, label: Fee, source: calculated, rule: total_fee, type: money, group: Terms}
+  - {name: sow_number, label: PQP reference, source: calculated, rule: sow_number, group: Terms}
+
+  # --- PQP's side: fixed in the template's register entry ---
+  - {name: pqp_name, label: PQP entity, source: fixed, from: pqp.legal_name, group: PQP}
+  - {name: pqp_contact_name, label: PQP contact, source: fixed, from: pqp.contact_name, group: PQP}
+  - {name: pqp_contact_email, label: PQP contact's email, source: fixed, from: pqp.contact_email, group: PQP}
+  - {name: pqp_signatory_name, label: PQP signatory, source: fixed, from: pqp.signatory_name, group: PQP}
+  - {name: pqp_signatory_title, label: PQP signatory's title, source: fixed, from: pqp.signatory_title, group: PQP}
+
+# The default work breakdown: a quality system remediation. The consultant changes the buckets, lines,
+# hours and roles to fit the project; every number in the document follows.
+estimate:
+  pricing: fixed
+  start_from: project_start
+  payments: monthly
+  pm: {role: PM2, share: 0.12}
+  buckets:
+    - id: mobilise
+      name: Mobilisation
+      start_week: 0
+      weeks: 2
+      lines:
+        - {id: kick-off, name: Kick-off meeting, where: onsite, effort: {C4: 3, C3: 3},
+           deliverable: "Agreed scope, plan, roles and ways of working",
+           dependency: The Client's sponsor and process owners for two hours}
+        - {id: plan, name: Project plan, where: remote, effort: {C3: 6},
+           deliverable: Project plan with milestones and a responsibilities chart,
+           dependency: The names of the Client's process owners}
+    - id: assess
+      name: Gap assessment
+      start_week: 2
+      weeks: 4
+      lines:
+        - {id: doc-review, name: Quality system document review, where: remote, effort: {C3: 32},
+           deliverable: Review notes against EU GMP Part I,
+           dependency: "Read access to the quality manual, SOPs and the last year's records"}
+        - {id: interviews, name: Interviews with process owners, qty: 8, unit: interview, where: onsite, effort: {C3: 1.5},
+           deliverable: Interview notes, dependency: Each process owner for one hour}
+        - {id: gap-report, name: Gap assessment report, where: remote, effort: {C3: 16, C4: 4},
+           deliverable: "Gaps ranked by risk, each with a proposed fix"}
+    - id: remediate
+      name: Remediation
+      start_week: 6
+      weeks: 8
+      lines:
+        - {id: sops, name: SOP updates, qty: 10, unit: SOP, where: remote, effort: {C2: 8, W1: 4},
+           deliverable: Updated SOPs ready for the Client's approval,
+           dependency: "The Client's SOP template and one reviewer for each SOP"}
+        - {id: capa, name: CAPA plan for the remaining gaps, where: remote, effort: {C3: 12},
+           deliverable: "CAPA plan with an owner and a date for each action",
+           dependency: The process owners agree the actions}
+    - id: train
+      name: Training
+      start_week: 14
+      weeks: 2
+      lines:
+        - {id: training, name: Training on the updated SOPs, qty: 2, unit: session, where: onsite, effort: {T1: 6},
+           deliverable: "Training session, materials and attendance record",
+           dependency: A room and the people to be trained}
+    - id: close
+      name: Close-out
+      start_week: 16
+      weeks: 1
+      lines:
+        - {id: close-report, name: Close-out report, where: remote, effort: {C3: 6, C4: 2},
+           deliverable: "What was done, what is left and who owns it"}
+        - {id: mock-inspection, name: Mock inspection, optional: true, where: onsite, effort: {C4: 16, C3: 16},
+           deliverable: A two-day mock inspection and a findings report,
+           dependency: The site and its people for two days}
+
+body:
+  - h1: "Statement of work"
+  - center: "Confidential"
+  - center: "{{project_title}}"
+  - center: "PQP reference {{sow_number}}"
+  - p: >-
+      This statement of work is issued under the {{msa_reference}} between the parties. Where the two
+      differ, the agreement prevails.
+    when: {agreement: msa}
+  - p: >-
+      This statement of work stands on its own: the terms set out below are the whole agreement for
+      this project.
+    when: {agreement: standalone}
+  - p: >-
+      It is made between {{pqp_name}} ("PQP") and {{client_name}} ("the Client") and takes effect on
+      the date of the last signature below.
+  - summary: ""
+  - p: "Client reference: {{client_ref}}."
+    when: client_ref
+
+  - h2: "1. Objective"
+  - p: "{{project_objective}}"
+  - p: >-
+      The work runs from {{project_start|date}} to {{project_end|date}}. The fees and dates in this
+      statement of work hold if it is signed by {{sign_by|date}}.
+
+  - h2: "2. Work, deliverables and fees"
+  - p: "The fee is fixed for the work below."
+    when: {pricing: fixed}
+  - p: >-
+      PQP charges for the time worked, at the day rates in section 4. The fees below are PQP's
+      estimate: PQP tells the Client in writing before the time on any stage goes more than 10% over
+      its estimate, and does not go further without the Client's written agreement.
+    when: {pricing: tm}
+  - estimate: >-
+      Each stage, with its days and fee (project management included), and the work in it: what PQP
+      does, what it delivers, and what the Client provides for it.
+  - optional: >-
+      These extras are not in the fee. PQP carries one out only when the Client asks for it in
+      writing.
+
+  - h2: "3. Timeline"
+  - timeline: "The stages run as follows. A delay on either side moves the later stages by the same time."
+
+  - h2: "4. Team and day rates"
+  - team: >-
+      The roles PQP assigns to the project, the days each gives to it, and the day rate for any further
+      work the Client asks for in writing:
+
+  - h2: "5. Invoicing"
+  - payments: "PQP invoices monthly, for the work planned in each month:"
+  - p: >-
+      Travel and expenses for work on site are charged at cost and invoiced as they are incurred.
+      Invoices are payable within 30 days.
+
+  - h2: "6. Assumptions and changes"
+  - bullets:
+      - "The Client provides what each work item lists under \"Client provides\" by the start of that stage. A delay in providing it moves the dates by the same time."
+      - "Documents are provided, and deliverables written, in English."
+      - "The Client approves its own SOPs and quality records; PQP prepares them for approval."
+      - "Work outside this statement of work starts only when both parties agree it in writing, at the day rates in section 4."
+      - "Either party may end this statement of work with 30 days' written notice; the work done until then is invoiced."
+
+  - h2: "7. Contacts"
+  - bullets:
+      - "Client contact: {{client_contact_name}}, {{client_contact_title}} ({{client_contact_email}})"
+      - "PQP contact: {{pqp_contact_name}} ({{pqp_contact_email}})"
+      - "Invoices to: {{invoice_email}}"
+      - "Accounts payable: {{ap_contact}}"
+
+  - signatures:
+      - {party: "{{pqp_name}}", name: "{{pqp_signatory_name}}", title: "{{pqp_signatory_title}}"}
+      - {party: "{{client_name}}", name: "{{client_signatory_name}}", title: "{{client_signatory_title}}"}

@@ -1,0 +1,121 @@
+# Responsible Person duties and qualifying suppliers and customers (taxonomy DS-01), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/rp-qualification.yaml, or an evidence class).
+
+id: DS-01
+title: Responsible Person duties and qualifying suppliers and customers
+archetype: G
+version: "0.1.0"
+status: sme_review
+summary: >-
+  The Responsible Person's role and duties, and how suppliers and customers are checked and approved before
+  any trade, monitored, and rechecked, so that medicines stay within the legal supply chain.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- rp-qualification
+rules:
+- rp-qualification
+requirements:
+- rp-qualification
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure sets out the duties of {{client}}'s Responsible Person and how {{client}} buys only from
+      authorised suppliers and sells only to authorised customers.
+    basis:
+    - GDP-2.2-rp
+    - GDP-5.2
+    - GDP-5.3
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to the wholesale distribution of medicinal products by {{client}} from {{sites}}.
+      Suppliers of other goods and services are approved under {{sop:AU-02}}.
+    basis:
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rp
+  parent: general
+  title: The Responsible Person
+  blocks:
+  - p: >-
+      {{client}} designates a Responsible Person, with the qualifications national law requires and the authority
+      and resources to act. The Responsible Person carries out the role personally, can always be reached,
+      and may delegate duties but not responsibilities, keeping a record of delegated duties.
+    basis:
+    - GDP-2.2-rp
+    - GDP-2.2-personal
+  - p: >-
+      Among other duties, the Responsible Person makes sure suppliers and customers are approved, decides the
+      final disposition of returned, rejected, recalled and falsified products ({{sop:EV-09}}, {{sop:EV-10}}),
+      and approves every return to saleable stock.
+    basis:
+    - GDP-2.2-vi
+    - GDP-2.2-x-xi
+- id: partners
+  parent: general
+  title: Suppliers and customers
+  blocks:
+  - p: >-
+      Medicines are bought only from holders of a wholesale distribution or manufacturing authorisation that
+      covers them, after due diligence on the supplier's suitability, competence and reliability and before
+      any purchase. Medicines are sold only to holders of a wholesale distribution authorisation or to people
+      entitled to supply the public. Approvals are documented and rechecked {{recheck}}.
+    basis:
+    - GDP-5.2
+    - GDP-5.2-qual
+    - GDP-5.2-due
+    - GDP-5.3
+    - C
+  - p: >-
+      Sales are monitored, and unusual patterns that could mean diversion or misuse are investigated and reported
+      to the competent authorities where needed.
+    basis:
+    - GDP-5.3-monitor
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: The Responsible Person, purchasing and sales staff are trained in this procedure.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

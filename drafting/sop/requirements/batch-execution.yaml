@@ -1,0 +1,119 @@
+# Requirements for batch record execution, line clearance, in-process controls and yields (PR-01). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+- id: CH5-5.40
+  source: EU-GMP-CH5
+  locator: "5.40"
+  quote: >-
+    Before any processing operation is started, steps should be taken to ensure that the work area and equipment
+    are clean and free from any starting materials, products, product residues or documents not required for
+    the current operation.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.12
+  source: EU-GMP-CH5
+  locator: "5.12"
+  quote: >-
+    At all times during processing, all materials, bulk containers, major items of equipment and where appropriate
+    rooms used should be labelled or otherwise identified with an indication of the product or material being
+    processed, its strength (where applicable) and batch number.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.43
+  source: EU-GMP-CH5
+  locator: "5.43"
+  quote: Any necessary in-process controls and environmental controls should be carried out and recorded.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.44
+  source: EU-GMP-CH5
+  locator: "5.44"
+  quote: Any significant deviation from the expected yield should be recorded and investigated.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.15
+  source: EU-GMP-CH5
+  locator: "5.15"
+  quote: >-
+    Any deviation from instructions or procedures should be avoided as far as possible. If a deviation occurs,
+    it should be approved in writing by a competent person, with the involvement of the Quality Control department
+    when appropriate.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH4-4.20
+  source: EU-GMP-CH4
+  locator: "4.20"
+  quote: >-
+    A Batch Processing Record should be kept for each batch processed. It should be based on the relevant parts
+    of the currently approved Manufacturing Formula and Processing Instructions
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CFR-211.100b
+  source: US-CFR-211
+  locator: 211.100(b)
+  quote: >-
+    Written production and process control procedures shall be followed in the execution of the various production
+    and process control functions and shall be documented at the time of performance. Any deviation from the
+    written procedures shall be recorded and justified.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US
+- id: CFR-211.101d
+  source: US-CFR-211
+  locator: 211.101(d)
+  quote: Each component shall either be added to the batch by one person and verified by a second person
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US
+- id: CFR-211.103
+  source: US-CFR-211
+  locator: "211.103"
+  quote: >-
+    Actual yields and percentages of theoretical yield shall be determined at the conclusion of each appropriate
+    phase of manufacturing, processing, packaging, or holding of the drug product.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US
+- id: CFR-211.110a-ipc
+  source: US-CFR-211
+  locator: 211.110(a)
+  quote: >-
+    To assure batch uniformity and integrity of drug products, written procedures shall be established and
+    followed that describe the in-process controls, and tests, or examinations to be conducted on appropriate
+    samples of in-process materials of each batch.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US

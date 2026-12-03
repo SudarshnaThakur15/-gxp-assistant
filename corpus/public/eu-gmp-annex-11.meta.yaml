@@ -12,3 +12,4 @@ confidentiality: public
 regulatory_status: in_force
 source_url: https://health.ec.europa.eu/system/files/2016-11/annex11_01-2011_en_0.pdf
 retrieved: 2026-10-27
+jurisdiction: [EU, GB]  # EU text; Great Britain applies the same Annex 11

@@ -1,0 +1,38 @@
+# Decision tables for the quality manual and quality policy (QS-01). Hit policy and outputs as in
+# qrm.yaml. Tables run in order: the first sets the flags the others read.
+
+tables:
+  - id: D-QM.regime
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {gmp: true, gdp: false, maker: false, eu_gb: false}}
+        basis: Defaults; the rows below replace them where they apply (a later row wins)
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {set: {eu_gb: true}}
+        basis: EU GMP 1.7 and 2.4; MHRA applies the EU GMP Guide in Great Britain
+      - when: {includes: [answers.org_types, distributor]}
+        then: {set: {gdp: true}}
+        basis: EU GDP 1.2
+      - when: {all: [{includes: [answers.org_types, distributor]}, {not: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer, importer, qc_lab, virtual_sponsor]]}}]}
+        then: {set: {gmp: false}}
+        basis: A company that only distributes works under GDP, not GMP
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+        then: {set: {maker: true}}
+        basis: The client makes products, so batch review and product quality review are among its processes
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q10]}
+        basis: ICH Q10 1.8, 2.1 to 2.3
+      - when: {all: [{eq: [rules.eu_gb, true]}, {eq: [rules.gmp, true]}]}
+        then: {cite: [EU-GMP-CH1, EU-GMP-CH2]}
+        basis: EU GMP 1.7 and 2.4
+      - when: {all: [{eq: [rules.eu_gb, true]}, {eq: [rules.gdp, true]}]}
+        then: {cite: [EU-GDP]}
+        basis: EU GDP 1.2
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211]}
+        basis: 21 CFR 211.22(d)

@@ -1,0 +1,55 @@
+# Questions for the escalation SOP (QS-06): the procedures it hands over to (L3) and its own questions
+# (L6).
+#
+# No regulation prescribes the escalation criteria or times below. The defaults are labelled industry
+# practice (P), are NOT validated by a subject matter expert, and policy defaults are only offered.
+
+questions:
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      QS-02: Management review
+      EV-08: Regulatory reporting of quality events
+    profile: sop_index
+    required: false
+
+  - id: escalation_criteria
+    layer: L6
+    group: Criteria
+    text: Which events are escalated, to whom, and how fast?
+    type: table
+    columns:
+      - {key: event, label: Event, type: text}
+      - {key: to, label: Escalated to, type: text}
+      - {key: within, label: Within, type: text}
+    min_rows: 2
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Industry practice, not SME-validated. Replace with the client's own criteria.
+      value:
+        - {event: "A critical deviation, or a quality defect that may harm patients", to: "Head of Quality and the head of the company or site", within: The same working day}
+        - {event: "A possible recall, or a risk to the supply of a product", to: "Head of Quality and the head of the company or site", within: The same working day}
+        - {event: "Notice of a regulatory inspection, or a critical or major inspection finding", to: Head of Quality, within: One working day}
+        - {event: "A significant data integrity incident", to: Head of Quality, within: One working day}
+
+  - id: contacts
+    layer: L6
+    group: Contacts
+    text: How is management reached outside working hours?
+    type: text
+    required: true
+    default: {value: "through the out-of-hours contact list kept by QA", class: P, mode: apply}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are escalation records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

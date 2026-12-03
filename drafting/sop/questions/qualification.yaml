@@ -1,0 +1,40 @@
+questions:
+  - id: vmp
+    layer: L4
+    group: Systems
+    text: Where is the validation master plan kept?
+    type: text
+    required: true
+    default: {value: "the site validation master plan, issued through document control", class: C, mode: apply}
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      QS-03: Quality risk management
+      EV-01: Deviation management
+      EV-04: Change control
+      FE-08: Computerised systems
+      PR-02: Process validation and ongoing process verification
+    profile: sop_index
+    required: false
+  - id: requalification
+    layer: L6
+    group: Requalification
+    text: How is the need for requalification decided?
+    type: choice
+    options:
+      periodic: by a periodic review of each item at a frequency set by its risk, requalifying where the review shows a need
+      fixed: by requalifying critical items at a fixed interval set in the validation master plan, and others by periodic review
+    policy: true
+    required: true
+    default: {value: periodic, class: P, note: Common practice; Annex 15 asks for the period to be justified.}
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are qualification records kept?
+    type: text
+    required: true
+    default: {value: "For the life of the equipment, facility, utility or system, and then as set in the client's record retention procedure.", class: C, mode: apply}

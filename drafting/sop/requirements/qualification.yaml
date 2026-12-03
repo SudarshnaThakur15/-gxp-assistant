@@ -1,0 +1,97 @@
+# Requirements for the validation master plan, qualification and requalification (FE-01). Quotes are
+# checked word for word against the corpus. EU GMP Chapter 3 is not in the corpus.
+
+requirements:
+  - id: ANX15-1.1
+    source: EU-GMP-ANX15
+    locator: "1.1"
+    quote: >-
+      All qualification and validation activities should be planned and take the life cycle of facilities,
+      equipment, utilities, process and product into consideration.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-1.4
+    source: EU-GMP-ANX15
+    locator: "1.4"
+    quote: >-
+      The key elements of the site qualification and validation programme should be clearly defined and
+      documented in a validation master plan (VMP) or equivalent document.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-1.7
+    source: EU-GMP-ANX15
+    locator: "1.7"
+    quote: A quality risk management approach should be used for qualification and validation activities.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-2.4
+    source: EU-GMP-ANX15
+    locator: "2.4"
+    quote: >-
+      Validation protocols should be prepared which defines the critical systems, attributes and parameters
+      and the associated acceptance criteria.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-2.9
+    source: EU-GMP-ANX15
+    locator: "2.9"
+    quote: >-
+      The review and conclusions of the validation should be reported and the results obtained summarised
+      against the acceptance criteria.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-2.10
+    source: EU-GMP-ANX15
+    locator: "2.10"
+    quote: >-
+      A formal release for the next stage in the qualification and validation process should be authorised
+      by the relevant responsible personnel
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-3.2
+    source: EU-GMP-ANX15
+    locator: "3.2"
+    quote: >-
+      The specification for equipment, facilities, utilities or systems should be defined in a URS and/or a
+      functional specification.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-3.8-13
+    source: EU-GMP-ANX15
+    locator: "3.13"
+    quote: >-
+      PQ should normally follow the successful completion of IQ and OQ. However, it may in some cases be
+      appropriate to perform it in conjunction with OQ or Process Validation.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-4.1-requal
+    source: EU-GMP-ANX15
+    locator: "4.1"
+    quote: >-
+      Equipment, facilities, utilities and systems should be evaluated at an appropriate frequency to confirm
+      that they remain in a state of control.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-4.2
+    source: EU-GMP-ANX15
+    locator: "4.2"
+    quote: >-
+      Where re-qualification is necessary and performed at a specific time period, the period should be
+      justified and the criteria for evaluation defined.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.29-val
+    source: EU-GMP-CH4
+    locator: "4.29"
+    quote: Validation and qualification of processes, equipment and systems;
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: CFR-211.63
+    source: US-CFR-211
+    locator: "211.63"
+    quote: >-
+      Equipment used in the manufacture, processing, packing, or holding of a drug product shall be of
+      appropriate design, adequate size, and suitably located to facilitate operations for its intended use
+      and for its cleaning and maintenance.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

@@ -1,0 +1,79 @@
+# Preventive maintenance (taxonomy FE-03), knowledge pack v0.1.0.
+id: FE-03
+title: Preventive maintenance
+archetype: P
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How equipment, facilities and utilities are kept in good repair: planned maintenance on a schedule,
+  corrective repairs, assessment of GMP impact, cleaning and return to use, and records in equipment logs.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, maintenance]
+rules: [maintenance]
+requirements: [maintenance]
+procedure: procedure.json
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} maintains its equipment, facilities and utilities, so that they
+          stay in good repair and in a state of control and do not affect the quality of products.
+        basis: [CFR-211.67a, CFR-211.58, ANX15-4.1-maint, EU-CH4-4.29-maint]
+  - id: scope
+    title: Scope
+    blocks:
+      - p: This procedure applies to the equipment, facilities and utilities used for GMP activities at {{sites}}.
+        basis: [P]
+  - id: terms
+    title: Definitions, acronyms and related documents
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+  - id: general
+    title: General requirements
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+  - id: rules
+    parent: general
+    title: Rules
+    blocks:
+      - p: >-
+          Each item has a written maintenance plan with its tasks and frequency in {{maint_system}}, and
+          responsibility for each task is assigned. Maintenance is planned so that it does not put product at
+          risk, and changes made during maintenance go through change control ({{sop:EV-04}}).
+        basis: [CFR-211.67b-maint, EU-CH4-4.29-maint, CFR-211.67a]
+      - p: >-
+          Major maintenance is recorded in the equipment log with the date and the product and batch last
+          processed. Equipment is released back to use by {{handback}}.
+        basis: [CFR-211.182-maint, C]
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Engineering staff and contractors are trained in this procedure and in working in GMP areas.
+        basis: [P]
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+  - id: history
+    title: History of changes
+    generate: history

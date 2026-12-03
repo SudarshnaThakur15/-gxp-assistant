@@ -1,0 +1,38 @@
+# Decision tables for hosting regulatory inspections and client audits (QS-07, with AU-04). Hit policy
+# and outputs as in qrm.yaml. Tables run in order: the first sets the flags the others read.
+
+tables:
+  - id: D-IN.role
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {acceptor: false, api: false, client_audits_default: false}}
+        basis: Defaults; the rows below replace them where they apply (a later row wins)
+      - when: {includes_any: [answers.org_types, [contract_manufacturer, qc_lab]]}
+        then: {set: {acceptor: true, client_audits_default: true}}
+        basis: A contract acceptor is audited by its contract givers and inspected for them (EU GMP 7.13 and 7.17)
+      - when: {includes: [answers.org_types, distributor]}
+        then: {set: {client_audits_default: true}}
+        basis: Distributors are commonly audited by the companies whose products they hold
+      - when: {all: [{includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}, {includes: [answers.products, api]}]}
+        then: {set: {api: true}}
+        basis: ICH Q7 2.18 for a manufacturer of active substances
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q10]}
+        basis: ICH Q10 3.2.4 (inspection results and commitments are management review inputs)
+      - when: {eq: [rules.api, true]}
+        then: {cite: [ICH-Q7]}
+        basis: ICH Q7 2.18
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211]}
+        basis: 21 CFR 211.180(c) and (f)
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.acceptor, true]}]}
+        then: {cite: [EU-GMP-CH7]}
+        basis: EU GMP 7.13 and 7.17
+      - when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.acceptor, true]}]}
+        then: {cite: [EU-REG-2017-1569]}
+        basis: Regulation (EU) 2017/1569 Article 13(4)

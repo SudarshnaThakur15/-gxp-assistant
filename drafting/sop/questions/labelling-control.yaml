@@ -1,0 +1,40 @@
+# Questions for label issuance, reconciliation and line clearance (PK-01). Defaults are labelled with their class of evidence and
+# are NOT validated by a subject matter expert; policy defaults are only offered.
+
+questions:
+- id: sop_refs
+  layer: L3
+  group: Related procedures
+  text: Which of the client's procedures does this SOP hand work over to?
+  help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+  type: sop_refs
+  sop_types:
+    EV-01: Deviation management
+    PR-01: Batch record execution, line clearance, in-process controls and yields
+    MA-04: Rejected material and destruction
+  profile: sop_index
+  required: false
+- id: recon_limits
+  layer: L6
+  group: Reconciliation
+  text: How are the limits for label reconciliation set?
+  type: choice
+  options:
+    history: for each product and line from historical operating data, and reviewed each year
+    fixed: a fixed limit set for each pack type in the packaging instructions
+  policy: true
+  required: true
+  default:
+    value: history
+    class: P
+    note: Common practice; 21 CFR 211.125(c) expects narrow limits based on historical data.
+- id: retention
+  layer: L6
+  group: Records
+  text: How long are the records of this procedure kept?
+  type: text
+  required: true
+  default:
+    value: As set in the client's record retention procedure.
+    class: C
+    mode: apply

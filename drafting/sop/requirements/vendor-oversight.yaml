@@ -1,0 +1,164 @@
+# Requirements for sponsor oversight of GMP vendors (CT-03): the vendors that make, package, test,
+# store or release investigational products. One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+  # --- ICH E6(R3): the sponsor and its service providers (every market)
+  - id: E6-3.6.1
+    source: ICH-E6R3
+    locator: "3.6.1"
+    quote: >-
+      Agreements made by the sponsor with the investigator/institution, service providers and any other
+      parties (e.g., independent data monitoring committee (IDMC), adjudication committee) involved with
+      the clinical trial should be documented prior to initiating the activities.
+    class: U
+    applies_when: {eq: [rules.sponsor, true]}
+  - id: E6-3.6.2
+    source: ICH-E6R3
+    locator: "3.6.2"
+    quote: Agreements should be updated when necessary to reflect significant changes in the activities transferred.
+    class: U
+    applies_when: {eq: [rules.sponsor, true]}
+  - id: E6-3.6.4
+    source: ICH-E6R3
+    locator: "3.6.4"
+    quote: >-
+      Any of the sponsor's trial-related activities that are transferred to and assumed by a service
+      provider should be documented in an agreement.
+    class: U
+    applies_when: {eq: [rules.sponsor, true]}
+  - id: E6-3.6.6
+    source: ICH-E6R3
+    locator: "3.6.6"
+    quote: >-
+      Any service provider used to perform clinical trial activities should implement appropriate quality
+      management and report to the sponsor incidents that might have an impact on the safety of trial
+      participants or/and trial results.
+    class: U
+    applies_when: {eq: [rules.sponsor, true]}
+  - id: E6-3.6.7
+    source: ICH-E6R3
+    locator: "3.6.7"
+    quote: >-
+      The sponsor is responsible for assessing the suitability of and selecting the service provider to
+      ensure that they can adequately undertake the activities transferred to them. The sponsor should
+      provide the service providers with the protocol where necessary as well as any other documents
+      required for them to perform their activities.
+    class: U
+    applies_when: {eq: [rules.sponsor, true]}
+  - id: E6-3.6.8
+    source: ICH-E6R3
+    locator: "3.6.8"
+    quote: >-
+      The sponsor should have access to relevant information (e.g., SOPs and performance metrics) for
+      selection and oversight of service providers.
+    class: U
+    applies_when: {eq: [rules.sponsor, true]}
+  - id: E6-3.6.9
+    source: ICH-E6R3
+    locator: "3.6.9"
+    quote: >-
+      The sponsor should ensure appropriate oversight of important trial-related activities that are
+      transferred to service providers, including activities further subcontracted by the service provider.
+    class: U
+    applies_when: {eq: [rules.sponsor, true]}
+
+  # --- US sponsors: 21 CFR 312.52
+  - id: CFR-312.52a
+    source: US-CFR-312
+    locator: "312.52(a)"
+    quote: >-
+      Any such transfer shall be described in writing. If not all obligations are transferred, the writing
+      is required to describe each of the obligations being assumed by the contract research organization.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, US]}, {eq: [rules.sponsor, true]}]}
+
+  # --- EU GMP Chapter 7 (EU and GB): the contract giver
+  - id: EU-CH7-7.5
+    source: EU-GMP-CH7
+    locator: "7.5"
+    quote: >-
+      Prior to outsourcing activities, the Contract Giver is responsible for assessing the legality,
+      suitability and the competence of the Contract Acceptor to carry out successfully the outsourced
+      activities.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH7-7.6
+    source: EU-GMP-CH7
+    locator: "7.6"
+    quote: >-
+      The Contract Giver should ensure that the Contract Acceptor is fully aware of any problems associated
+      with the product or the work which might pose a hazard to his premises, equipment, personnel, other
+      materials or other products.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH7-7.7
+    source: EU-GMP-CH7
+    locator: "7.7"
+    quote: >-
+      The Contract Giver should monitor and review the performance of the Contract Acceptor and the
+      identification and implementation of any needed improvement.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH7-7.8
+    source: EU-GMP-CH7
+    locator: "7.8"
+    quote: >-
+      The Contract Giver should be responsible for reviewing and assessing the records and the results
+      related to the outsourced activities.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH7-7.15
+    source: EU-GMP-CH7
+    locator: "7.15"
+    quote: The Contract should describe clearly who undertakes each step of the outsourced activity
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+  - id: EU-CH7-7.16
+    source: EU-GMP-CH7
+    locator: "7.16"
+    quote: >-
+      All records related to the outsourced activities, e.g. manufacturing, analytical and distribution
+      records, and reference samples, should be kept by, or be available to, the Contract Giver.
+    class: R
+    applies_when: {eq: [rules.eu_gb, true]}
+
+  # --- EU: Regulation (EU) 2017/1569 and the Commission's IMP guidelines
+  - id: REG1569-13-contract
+    source: EU-REG-2017-1569
+    locator: "Article 13(1) and (2)"
+    quote: >-
+      The contract shall clearly lay down the responsibilities of each party. It shall lay down an
+      obligation for the party to whom the operations are outsourced to follow good manufacturing practice
+      and set out the manner in which the qualified person responsible for certifying each batch is to
+      discharge his responsibilities.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: REG1569-13-subcontract
+    source: EU-REG-2017-1569
+    locator: "Article 13(3)"
+    quote: >-
+      The party to whom the operations are outsourced shall not subcontract any of the operations entrusted
+      to him under the contract without written consent from the contract giver.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: IMP-1-agreement
+    source: EU-GMP-IMP
+    locator: "1, Introduction"
+    quote: >-
+      For manufacturers to be able to apply and comply with good manufacturing practice for investigational
+      medicinal products, co-operation between manufacturers and sponsors of clinical trials is required.
+      This co-operation should be described in a technical agreement between the sponsor and manufacturer
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+
+  # --- Great Britain: Annex 13 (2010)
+  - id: ANX13-8
+    source: EU-GMP-ANX13
+    locator: "8"
+    quote: >-
+      The order should request the processing and/or packaging of a certain number of units and/or their
+      shipping and be given by or on behalf of the sponsor to the manufacturer. It should be in writing
+      (though it may be transmitted by electronic means), and precise enough to avoid any ambiguity.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}

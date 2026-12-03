@@ -1,0 +1,76 @@
+# Requirements for process validation and ongoing process verification (PR-02). Quotes checked word for
+# word. FDA's process validation guidance (2011) is not in the corpus.
+requirements:
+  - id: ANX15-5.7
+    source: EU-GMP-ANX15
+    locator: "5.7"
+    quote: >-
+      Process validation should establish whether all quality attributes and process parameters, which are
+      considered important for ensuring the validated state and acceptable product quality, can be
+      consistently met by the process.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-5.14
+    source: EU-GMP-ANX15
+    locator: "5.14"
+    quote: Where validation batches are released to the market, this should be pre-defined.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-5.20
+    source: EU-GMP-ANX15
+    locator: "5.20"
+    quote: >-
+      it is generally considered acceptable that a minimum of three consecutive batches manufactured under
+      routine conditions could constitute a validation of the process.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-5.21
+    source: EU-GMP-ANX15
+    locator: "5.21"
+    quote: >-
+      A process validation protocol should be prepared which defines the critical process parameters (CPP),
+      critical quality attributes (CQA) and the associated acceptance criteria which should be based on
+      development data or documented process knowledge.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-5.29
+    source: EU-GMP-ANX15
+    locator: "5.29"
+    quote: >-
+      Manufacturers should monitor product quality to ensure that a state of control is maintained throughout
+      the product lifecycle with the relevant process trends evaluated.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-5.31
+    source: EU-GMP-ANX15
+    locator: "5.30 and 5.31"
+    quote: >-
+      Ongoing process verification should be conducted under an approved protocol or equivalent documents and
+      a corresponding report should be prepared to document the results obtained.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-5.32
+    source: EU-GMP-ANX15
+    locator: "5.32"
+    quote: >-
+      Ongoing process verification should be used throughout the product lifecycle to support the validated
+      status of the product as documented in the Product Quality Review.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: CFR-211.100a-pv
+    source: US-CFR-211
+    locator: "211.100(a)"
+    quote: >-
+      There shall be written procedures for production and process control designed to assure that the drug
+      products have the identity, strength, quality, and purity they purport or are represented to possess.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.110a
+    source: US-CFR-211
+    locator: "211.110(a)"
+    quote: >-
+      Such control procedures shall be established to monitor the output and to validate the performance of
+      those manufacturing processes that may be responsible for causing variability in the characteristics of
+      in-process material and the drug product.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

@@ -1,0 +1,192 @@
+# Requirements for quality defects and recall, including mock recall (EV-07). One quote each, word for
+# word from the source (pack_check verifies every quote against the corpus copy). `class`: U
+# universal, R regime-specific.
+
+requirements:
+  - id: Q10-3.2.2-system
+    source: ICH-Q10
+    locator: "3.2.2"
+    quote: >-
+      The pharmaceutical company should have a system for implementing corrective actions and
+      preventive actions resulting from the investigation of complaints, product rejections,
+      non-conformances, recalls, deviations, audits, regulatory inspections and findings, and trends
+      from process performance and product quality monitoring.
+    class: U
+
+  # --- EU GMP Chapter 8 (EU and GB)
+  - id: EU-CH8-8.1-qp
+    source: EU-GMP-CH8
+    locator: "8.1"
+    quote: >-
+      If these persons do not include the Qualified Person involved in the certification for release of
+      the concerned batch or batches, the latter should be made formally aware of any investigations,
+      any risk-reducing actions and any recall operations, in a timely manner.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: EU-CH8-8.20
+    source: EU-GMP-CH8
+    locator: "8.20"
+    quote: >-
+      There should be established written procedures, regularly reviewed and updated when necessary, in
+      order to undertake any recall activity or implement any other risk-reducing actions.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.21
+    source: EU-GMP-CH8
+    locator: "8.21"
+    quote: >-
+      After a product has been placed on the market, any retrieval of it from the distribution network
+      as a result of a quality defect should be regarded and managed as a recall.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.22
+    source: EU-GMP-CH8
+    locator: "8.22"
+    quote: Recall operations should be capable of being initiated promptly and at any time.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.23
+    source: EU-GMP-CH8
+    locator: "8.23"
+    quote: >-
+      The batch/product distribution records should be readily available to the persons responsible for
+      recalls, and should contain sufficient information on wholesalers and directly supplied customers
+      (with addresses, phone and/or fax numbers inside and outside working hours, batches and amounts
+      delivered), including those for exported products and medical samples.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.24-sites
+    source: EU-GMP-CH8
+    locator: "8.24"
+    quote: >-
+      In the case of investigational medicinal products, all trial sites should be identified and the
+      countries of destination should be indicated.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.imp, true]}]}
+  - id: EU-CH8-8.24-unblind
+    source: EU-GMP-CH8
+    locator: "8.24"
+    quote: >-
+      The sponsor should implement a procedure for the rapid unblinding of blinded products, where this is
+      necessary for a prompt recall.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.imp, true]}]}
+  - id: EU-CH8-8.25
+    source: EU-GMP-CH8
+    locator: "8.25"
+    quote: >-
+      Consideration should be given following consultation with the concerned Competent Authorities, as
+      to how far into the distribution network a recall action should extend, taking into account the
+      potential risk to public or animal health and any impact that the proposed recall action may have.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.26
+    source: EU-GMP-CH8
+    locator: "8.26"
+    quote: >-
+      All concerned Competent Authorities should be informed in advance in cases where products are
+      intended to be recalled.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.27-shortage
+    source: EU-GMP-CH8
+    locator: "8.27"
+    quote: >-
+      Taking account of its therapeutic use the risk of shortage of a medicinal product which has no
+      authorised alternative should be considered before deciding on a risk-reducing action such as a
+      recall.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.27-agree
+    source: EU-GMP-CH8
+    locator: "8.27"
+    quote: >-
+      Any decisions not to execute a risk-reducing action which would otherwise be required should be
+      agreed with the competent authority in advance.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.28
+    source: EU-GMP-CH8
+    locator: "8.28"
+    quote: >-
+      Recalled products should be identified and stored separately in a secure area while awaiting a
+      decision on their fate. A formal disposition of all recalled batches should be made and documented.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.29
+    source: EU-GMP-CH8
+    locator: "8.29"
+    quote: >-
+      The progress of the recall process should be recorded until closure and a final report issued,
+      including a reconciliation between the delivered and recovered quantities of the concerned
+      products/batches.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.30
+    source: EU-GMP-CH8
+    locator: "8.30"
+    quote: >-
+      The effectiveness of the arrangements in place for recalls should be periodically evaluated to
+      confirm that they remain robust and fit for use.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.30-hours
+    source: EU-GMP-CH8
+    locator: "8.30"
+    quote: >-
+      Such evaluations should extend to both within office-hour situations as well as out-of-office hour
+      situations and, when performing such evaluations, consideration should be given as to whether
+      mock-recall actions should be performed.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.31
+    source: EU-GMP-CH8
+    locator: "8.31"
+    quote: >-
+      Such actions may include the issuance of cautionary communications to healthcare professionals in
+      relation to their use of a batch that is potentially defective.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+
+  # --- 21 CFR Part 7 Subpart C (US)
+  - id: CFR-7.42b1
+    source: US-CFR-7C
+    locator: "7.42(b)(1)"
+    quote: >-
+      Depending on the product's degree of hazard and extent of distribution, the recall strategy will
+      specify the level in the distribution chain to which the recall is to extend
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-7.42b2
+    source: US-CFR-7C
+    locator: "7.42(b)(2)"
+    quote: >-
+      It is reserved for urgent situations where other means for preventing use of the recalled product
+      appear inadequate.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-7.42b3
+    source: US-CFR-7C
+    locator: "7.42(b)(3)"
+    quote: >-
+      The purpose of effectiveness checks is to verify that all consignees at the recall depth specified
+      by the strategy have received notification about the recall and have taken appropriate action.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-7.46a
+    source: US-CFR-7C
+    locator: "7.46(a)"
+    quote: >-
+      A firm that does so because it believes the product to be violative is requested to notify
+      immediately the appropriate Food and Drug Administration district office listed in § 5.115 of this
+      chapter.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-7.53a
+    source: US-CFR-7C
+    locator: "7.53(a)"
+    quote: >-
+      The recalling firm is requested to submit periodic recall status reports to the appropriate Food
+      and Drug Administration district office so that the agency may assess the progress of the recall.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

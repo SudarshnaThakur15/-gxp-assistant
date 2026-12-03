@@ -1,0 +1,241 @@
+# QP certification and batch release (taxonomy RL-02), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/qp-certification.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+#
+# A status flow (archetype S): the batch moves from quarantine to certified to released, or is not
+# certified. The statuses are a table; the procedure is drawn as the same flowchart as every SOP.
+
+id: RL-02
+title: QP certification and batch release
+archetype: S
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How no batch is sold or supplied before a Qualified Person has certified it: the certification file,
+  what the QP makes sure of, unexpected deviations, imported batches, the certification register, and
+  the transfer to saleable stock, whether the client's own QP certifies or another company's QP does.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, qp-certification]
+rules: [qp-certification]
+requirements: [qp-certification]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} makes sure that no batch is sold or supplied before its
+          Qualified Person has certified it, and how a certified batch is then released.
+        when: {eq: [rules.qp_site, true]}
+        basis: [EU-CH1-1.4-xv, ANX16-4.1]
+      - p: >-
+          This procedure describes how {{client}} makes sure that no batch is sold or supplied before
+          {{certifier}} has certified it, and how the certified batch is then released.
+        when: {eq: [rules.external, true]}
+        basis: [EU-CH1-1.4-xv, ANX16-4.1]
+      - p: >-
+          This procedure describes how {{client}} releases batches of drug products, which its quality
+          control unit approves or rejects.
+        when: {eq: [rules.eu_gb, false]}
+        basis: [CFR-211.22a-release]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}} and to every batch of finished product released for sale or
+          supply. Investigational medicinal products are released under their own procedure.
+        basis: [P]
+      - p: >-
+          Products for the US market have no QP certification: the quality control unit approves or
+          rejects them after reviewing their production records ({{sop:RL-01}}).
+        when: {includes: [answers.markets, US]}
+        basis: [CFR-211.22a-release]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: definitions
+    parent: terms
+    title: Definitions
+    generate: definitions
+    terms:
+      - Certification of the finished product batch
+      - term: Confirmation
+        when: {eq: [answers.shared_qp, true]}
+      - Qualified Person (QP)
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: MA, meaning: Marketing authorisation}
+      - {term: MIA, meaning: Manufacturing or import authorisation, when: {eq: [rules.qp_site, true]}}
+      - {term: MRA, meaning: Mutual recognition agreement, when: {eq: [rules.import, true]}}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QC, meaning: Quality control, when: {eq: [rules.qp_site, true]}}
+      - {term: QP, meaning: Qualified Person, when: {eq: [rules.eu_gb, true]}}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+    blocks:
+      - p: >-
+          The QP has detailed knowledge of the steps they take responsibility for, and keeps up a training
+          record on the product type, the production processes, technical advances and changes to GMP
+          ({{sop:PE-01}}). The QP's responsibilities can be delegated only to another QP.
+        when: {eq: [rules.qp_site, true]}
+        basis: [ANX16-1.2, EU-CH2-2.6-delegate]
+
+  - id: statuses
+    parent: general
+    title: Statuses of a batch
+    blocks:
+      - table:
+          id: statuses
+          caption: Statuses of a batch and who moves it on
+          header: [Status, Meaning, Moved on by, Next status]
+          rows:
+            - cells: [Quarantine, Made or received and not yet certified. It cannot be sold or supplied., "{{role:R-QP}}, by certifying it", Certified or not certified]
+              when: {eq: [rules.qp_site, true]}
+            - cells: [Quarantine, Made or received and not yet certified. It cannot be sold or supplied., "{{role:R-QA}}, once the certification is received", Certified]
+              when: {eq: [rules.external, true]}
+            - cells: [Quarantine, Made or received and not yet approved. It cannot be sold or supplied., "The quality control unit, by approving it", Released]
+              when: {eq: [rules.eu_gb, false]}
+            - cells: [Certified, Certified by the QP. Not yet in saleable stock., "{{role:R-DIST}}", Released]
+              when: {eq: [rules.eu_gb, true]}
+            - cells: [Released, In saleable stock. It can be sold or supplied., "", ""]
+            - cells: [Not certified, Kept in quarantine while its disposition is decided., "{{role:R-QA}}", "As decided under {{sop:MA-04}}"]
+              when: {eq: [rules.qp_site, true]}
+        basis: [ANX16-4.1, EU-CH5-5.63, P]
+      - p: >-
+          Uncertified batches are kept out of saleable stock {{safeguard}}. Until it is certified, a batch
+          stays at the site of manufacture or is shipped under quarantine to a site approved for that
+          purpose by the competent authority, and the safeguards stay in place while it moves between
+          authorised sites.
+        when: {eq: [rules.eu_gb, true]}
+        basis: [ANX16-4.2, ANX16-4.2-moves, ANX16-4.1-quarantine]
+
+  - id: checklist
+    parent: general
+    title: What the QP makes sure of before certifying
+    when: {eq: [rules.qp_site, true]}
+    blocks:
+      - p: >-
+          The QP may have the points of {{ref:table.qp_checklist}} checked by trained staff or by third
+          parties, and relies on the quality system only with ongoing assurance that this reliance is
+          well founded.
+        basis: [ANX16-1.7]
+      - table:
+          id: qp_checklist
+          caption: Points the QP makes sure of before certifying a batch
+          header: [Point, Shown by]
+          rows:
+            - cells: ["The batch was made and tested under GMP, its records are complete and endorsed, and every required in-process control and check was made.", "The batch record review ({{sop:RL-01}})"]
+            - cells: ["Manufacture and testing are as the marketing authorisation describes, and the starting and packaging materials come from the sources and meet the specifications it sets.", "The batch record review and the supplier records ({{sop:AU-02}})"]
+            - cells: ["The supply chain of the active substance and of the product is documented, and the audits of the sites involved are done, with their reports available to the QP.", "The supply chain record and the audit reports ({{sop:AU-02}})"]
+            - cells: ["The finished product test results meet the specification in the marketing authorisation.", "The QC results"]
+            - cells: ["Processes remain validated, and the people involved are trained and qualified.", "The validation status and the training records ({{sop:PE-01}})"]
+            - cells: ["Changes affecting the batch were evaluated, and the extra checks and tests they needed are complete.", "The change records ({{sop:EV-04}})"]
+            - cells: ["Investigations concerning the batch, including out-of-specification and out-of-trend results, are complete enough to support certification, and no open complaint, investigation or recall rules it out.", "The deviation, complaint and recall records ({{sop:EV-01}}, {{sop:EV-06}}, {{sop:EV-07}})"]
+            - cells: ["Post-marketing commitments on manufacture or testing are addressed, and ongoing stability data still support certification.", "The commitments register and the stability results ({{sop:LB-04}})"]
+            - cells: ["The technical agreements needed are in place, the self-inspection programme is active and current, and the arrangements for distribution and shipment are in place.", "The agreements ({{sop:AU-03}}) and the self-inspection programme"]
+            - cells: ["Certification of the product is permitted by {{client}}'s manufacturing or import authorisation.", "The authorisation"]
+            - cells: ["The safety features are affixed to the packaging, where appropriate.", "The packaging records"]
+              when: {includes: [answers.markets, EU]}
+            - cells: ["An imported batch was fully tested after importation, unless a mutual recognition agreement applies.", "The import test results"]
+              when: {eq: [rules.import, true]}
+        basis: [ANX16-1.7.1, ANX16-1.7.11, ANX16-1.7.5, ANX16-1.7.6, ANX16-1.7.2, ANX16-1.7.3, ANX16-1.7.13,
+                ANX16-1.7.12, ANX16-1.7.15, ANX16-1.7.16, ANX16-1.7.17, ANX16-1.7.14, ANX16-1.7.18-20,
+                ANX16-1.6-mia, ANX16-1.7.21]
+      - p: >-
+          Where the QP relies on audits made by third parties, a written final assessment and approval of
+          each audit report is made, and the QP knows the outcome of any audit with a critical impact on
+          product quality before certifying the batches concerned.
+        basis: [ANX16-2.2-iv, ANX16-2.2-v]
+      - p: >-
+          QPs at other sites confirm steps of some batches. The sharing of responsibilities is set out in a
+          document agreed by all the QPs involved, including who assesses the impact of a deviation on
+          compliance with GMP and the marketing authorisation.
+        when: {eq: [answers.shared_qp, true]}
+        basis: [ANX16-1.4.3]
+
+  - id: imported
+    parent: general
+    title: Imported batches
+    when: {eq: [rules.import, true]}
+    blocks:
+      - p: >-
+          An imported batch is certified only after it has been fully tested after importation, on samples
+          fully representative of the batch, unless a mutual recognition agreement with the exporting
+          country applies. The QP takes account of the storage and transport conditions of the batch and
+          of its samples.
+        basis: [ANX16-1.5.4, ANX16-1.5.5, ANX16-1.5.3]
+      - p: >-
+          Samples are taken at the manufacturing site outside the EU or Great Britain. This is justified in
+          writing through a formal quality risk management process ({{sop:QS-03}}), and the
+          responsibilities for sampling are set out in a written agreement between the sites.
+        when: {eq: [answers.third_country_sampling, true]}
+        basis: [ANX16-1.5.6]
+
+  - id: two_sites
+    parent: general
+    title: Certification and release at different sites
+    when: {eq: [rules.two_sites, true]}
+    blocks:
+      - p: >-
+          A written agreement between the site where a batch is certified and the site that transfers it to
+          saleable stock documents the arrangement, including how the certification is notified: formally,
+          unambiguously and in writing ({{sop:AU-03}}).
+        basis: [ANX16-GP-iii, ANX16-4.3]
+      - p: >-
+          {{client}}'s quality system sets out, in its agreement with the certifying company, how
+          {{certifier}} exercises full responsibility for certifying each batch.
+        when: {eq: [rules.external, true]}
+        basis: [EU-CH7-qp]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+    blocks:
+      - p: >-
+          The certification register is kept up to date as operations are carried out and stays available
+          to the competent authority for at least five years.
+        when: {eq: [rules.qp_site, true]}
+        basis: [ANX16-1.10.1]
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: The people who prepare certification files or change the status of batches are trained in this procedure.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

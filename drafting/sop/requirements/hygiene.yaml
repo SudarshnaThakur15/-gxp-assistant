@@ -1,0 +1,117 @@
+# Requirements for hygiene, gowning and health (PE-03). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+- id: CH2-2.15
+  source: EU-GMP-CH2
+  locator: "2.15"
+  quote: >-
+    Detailed hygiene programmes should be established and adapted to the different needs within the factory.
+    They should include procedures relating to the health, hygiene practices and clothing of personnel.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH2-2.16
+  source: EU-GMP-CH2
+  locator: "2.16"
+  quote: All personnel should receive medical examination upon recruitment.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH2-2.17
+  source: EU-GMP-CH2
+  locator: "2.17"
+  quote: >-
+    Steps should be taken to ensure as far as is practicable that no person affected by an infectious disease
+    or having open lesions on the exposed surface of the body is engaged in the manufacture of medicinal products.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH2-2.18-19
+  source: EU-GMP-CH2
+  locator: 2.18 and 2.19
+  quote: >-
+    Every person entering the manufacturing areas should wear protective garments appropriate to the operations
+    to be carried out. 2.19 Eating, drinking, chewing or smoking, or the storage of food, drink, smoking materials
+    or personal medication in the production and storage areas should be prohibited.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH2-2.20-21
+  source: EU-GMP-CH2
+  locator: 2.20 and 2.21
+  quote: >-
+    Direct contact should be avoided between the operator's hands and the exposed product as well as with any
+    part of the equipment that comes into contact with the products. 2.21 Personnel should be instructed to
+    use the hand-washing facilities.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: ANX1-7.4
+  source: EU-GMP-ANX1
+  locator: "7.4"
+  quote: >-
+    Compliance with aseptic gowning procedures should be confirmed by assessment and periodic reassessment
+    at least annually, and should involve both visual and microbial assessment
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - eq:
+      - answers.sterile
+      - true
+- id: CFR-211.28
+  source: US-CFR-211
+  locator: 211.28(a) and (b)
+  quote: >-
+    Personnel engaged in the manufacture, processing, packing, or holding of a drug product shall wear clean
+    clothing appropriate for the duties they perform. Protective apparel, such as head, face, hand, and arm
+    coverings, shall be worn as necessary to protect drug products from contamination. (b) Personnel shall
+    practice good sanitation and health habits.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US
+- id: CFR-211.28c
+  source: US-CFR-211
+  locator: 211.28(c)
+  quote: >-
+    Only personnel authorized by supervisory personnel shall enter those areas of the buildings and facilities
+    designated as limited-access areas.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US
+- id: CFR-211.28d
+  source: US-CFR-211
+  locator: 211.28(d)
+  quote: >-
+    Any person shown at any time (either by medical examination or supervisory observation) to have an apparent
+    illness or open lesions that may adversely affect the safety or quality of drug products shall be excluded
+    from direct contact with components, drug product containers, closures, in-process materials, and drug
+    products
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US

@@ -9,6 +9,7 @@
     stripped for documents whose metadata sets `line_numbers: true`.
 """
 
+import os
 import re
 import unicodedata
 from collections import defaultdict
@@ -20,7 +21,7 @@ from docx import Document
 from docx.table import Table
 from docx.text.paragraph import Paragraph
 
-from app.corpus import Source
+from app.corpus import INTERNAL, RESTRICTED, Source
 
 PARSERS = {  # bump the /N suffix whenever parsing rules change: it forces re-ingestion
     "markdown": "markdown-headings/2",
@@ -56,8 +57,14 @@ class Section:
         return f"{self.number} {self.heading}" if self.number else self.heading
 
 
+RESTRICTED_SWITCH = "GXP_ALLOW_RESTRICTED"  # set only by `ingest --include-restricted`
+
+
 def parse(source: Source) -> list[Section]:
-    sections = {"markdown": _parse_markdown, "pdf": _parse_pdf, "docx": _parse_docx}[source.format](source)
+    restricted = source.path.resolve().is_relative_to(INTERNAL) or source.meta.get("confidentiality") == RESTRICTED
+    if restricted and os.environ.get(RESTRICTED_SWITCH) != "1":
+        raise PermissionError(f"{source.path.name} is restricted: only `ingest --include-restricted` may parse it")
+    sections ={"markdown": _parse_markdown, "pdf": _parse_pdf, "docx": _parse_docx}[source.format](source)
     for s in sections:
         s.text = normalise(s.text)
         s.heading = normalise(s.heading)

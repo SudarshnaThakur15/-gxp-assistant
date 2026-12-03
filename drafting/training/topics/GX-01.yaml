@@ -1,0 +1,116 @@
+# Core GxP topic GX-01. Explanations are authored (status sme_review); every quotation is a requirement
+# from drafting/sop/requirements, already checked word for word against the corpus.
+id: GX-01
+title: GMP and GDP awareness
+subtitle: Why the rules exist and what each of us does every day
+audience: All staff working under GMP or GDP, including new starters
+minutes: 45
+status: sme_review
+objectives:
+  - Say what GMP and GDP are for, and who they protect
+  - Name your own responsibilities and where they are written down
+  - Follow procedures as written, and record work when you do it
+  - Know what to do when something does not go to plan
+slides:
+  - kind: bullets
+    title: What GMP and GDP are for
+    bullets:
+      - "**Good manufacturing practice (GMP)** covers how medicines are made, tested and released"
+      - "**Good distribution practice (GDP)** covers how medicines are stored, transported and supplied"
+      - "Both exist for one reason: the patient who uses the medicine cannot check its quality for themselves"
+      - They are the same idea in two places, a quality system that is written down, followed and checked
+    notes: Open with a patient story from the group's own work if you have one. Ask who the last link in the chain is.
+  - kind: rule
+    title: The patient comes first
+    req: Q9R1-3-patient
+    means:
+      - Every rule in this course traces back to protecting the patient
+      - When a rule is unclear, ask which choice protects the patient
+    notes: This is from the ICH risk management guideline. It is the thread through the whole course.
+  - kind: rule
+    title: Everyone knows their own part
+    req: EU-CH2-principle
+    means:
+      - Your responsibilities are in your job description and in the SOPs for your tasks
+      - If you do not know whether a task is yours, ask your supervisor before you do it
+    notes: Ask each person to name one task that is theirs and one that is not.
+  - kind: rule
+    title: Following procedures and being trained to do so
+    req: EU-CH1-1.8-v
+    means:
+      - Work from the current approved procedure, not from memory
+      - Do not carry out a task you have not been trained on
+    notes: Ask how people check that the copy they hold is the current version.
+  - kind: columns
+    title: What good practice looks like every day
+    columns:
+      - heading: Do
+        tone: good
+        items:
+          - Follow the approved procedure for the task
+          - Record the work as you do it, in the right place
+          - Keep your area clean and tidy
+          - Report anything unusual straight away
+          - Ask when you are unsure
+      - heading: Do not
+        tone: bad
+        items:
+          - Work from memory or from an old copy
+          - Leave records to be filled in later
+          - Take shortcuts to save time
+          - Keep quiet about a mistake
+          - Carry out tasks you are not trained for
+    notes: Ask the group for one real example of each from their own area. No names.
+  - kind: rule
+    title: When something does not go to plan
+    req: CH5-5.15
+    means:
+      - A departure from the procedure is raised, not hidden
+      - A competent person approves any departure in writing, with Quality involved where it applies
+    notes: Stress that reporting early is always better than reporting late.
+  - kind: scenario
+    title: Scenario, the shortcut
+    situation: A balance used for weighing is due its daily check, but the queue is long and the previous shift left a note saying it was fine yesterday.
+    questions:
+      - What should you do?
+      - Who needs to know?
+      - What record would show the check was done?
+    answer: Do the daily check and record it. A note about yesterday says nothing about today. Tell the supervisor if the balance is out of tolerance or the check cannot be done.
+    notes: Let the group argue for a few minutes before you give the suggested answer.
+  - kind: scenario
+    title: Scenario, the second copy
+    situation: You find two versions of the same procedure on the shelf in your area. They differ in one step.
+    questions:
+      - Which one do you follow?
+      - What do you do with the other?
+      - Who do you tell?
+    answer: Stop, follow neither until you know which is current, and tell your supervisor or the document control owner. Do not carry on with the task on a guess.
+    notes: Link this to document control. Only the current approved version should be available where work is done.
+quiz:
+  - q: What is the main reason GMP and GDP exist?
+    right: To protect the patient who uses the medicine
+    wrong: [To keep inspectors satisfied, To make production faster, To reduce the cost of materials]
+    why: Every GMP and GDP rule traces back to protecting the patient.
+  - q: What should you do if you are unsure which version of a procedure is current?
+    right: Stop and ask your supervisor or document control before you carry on
+    wrong: [Use the one you remember best, Use the newest-looking printout, Ask a colleague and use whichever they use]
+    why: Only the current approved version may be used, and a guess is not a check.
+  - q: When should you record the result of a task?
+    right: At the time you do it
+    wrong: [At the end of the shift, When a supervisor asks, When you have a spare moment]
+    why: Records are made at the time of the action so that they are accurate and traceable.
+    req: EU-CH4-4.8
+  - q: Who approves a departure from a procedure?
+    right: A competent person, in writing
+    wrong: ["The operator doing the task", "Nobody, if the departure is small", "Whoever is on the same shift"]
+    why: A departure is approved in writing by a competent person, with Quality involved where it applies.
+    req: CH5-5.15
+  - q: You made a mistake that nobody saw. What do you do?
+    right: Report it so it can be assessed
+    wrong: [Correct it quietly, Wait to see whether it matters, Tell a colleague only]
+    why: Reporting early lets Quality assess the impact on the product. Hidden mistakes cannot be assessed.
+  - q: Where are your responsibilities recorded?
+    right: In your job description and the procedures for your tasks
+    wrong: ["In an email from your manager", "In the site newsletter", "Nowhere, you learn them on the job"]
+    why: Responsibilities are clearly understood by the individual and recorded.
+    req: EU-CH2-principle

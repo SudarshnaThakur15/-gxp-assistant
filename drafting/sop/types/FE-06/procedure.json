@@ -1,0 +1,168 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "FE-06.env-monitoring",
+ "version": "0.1.0",
+ "sop_type": "FE-06",
+ "title": "Environmental monitoring",
+ "note": "The periodic programme archetype (P): sample to plan, read results, compare with alert and action levels, investigate excursions, trend, feed batch release.",
+ "lanes": [
+  {
+   "id": "qc",
+   "role": "R-QC",
+   "duties": "Takes and reads the monitoring samples and trends the results.",
+   "basis": [
+    "ANX1-9.4"
+   ]
+  },
+  {
+   "id": "qa",
+   "role": "R-QA",
+   "duties": "Reviews excursions and trends, and the results before batch certification.",
+   "basis": [
+    "ANX1-9.3"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "monitor",
+   "title": "Monitoring"
+  },
+  {
+   "id": "review",
+   "title": "Review"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "em.start",
+   "kind": "start",
+   "label": "Monitoring due",
+   "lane": "qc",
+   "phase": "monitor",
+   "text": "Monitoring falls due by the programme, or a batch is being processed",
+   "basis": [
+    "ANX1-9.4"
+   ]
+  },
+  {
+   "id": "em.sample",
+   "kind": "task",
+   "label": "Sample and read",
+   "lane": "qc",
+   "phase": "monitor",
+   "text": "Take the samples the programme sets for the location and activity, incubate and read them, and record the results.",
+   "records": [
+    "Monitoring results"
+   ],
+   "basis": [
+    "ANX1-9.4",
+    "CFR-211.42-iv"
+   ]
+  },
+  {
+   "id": "em.limits",
+   "kind": "decision",
+   "label": "Above a level?",
+   "lane": "qc",
+   "phase": "monitor",
+   "text": "Compare each result with its alert and action levels, and decide whether any is exceeded.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "No"
+    }
+   ],
+   "basis": [
+    "ANX1-9.10"
+   ]
+  },
+  {
+   "id": "em.investigate",
+   "kind": "subprocess",
+   "label": "Investigate",
+   "lane": "qa",
+   "phase": "review",
+   "calls": [
+    "EV-01"
+   ],
+   "text": "Investigate the excursion and its impact on product as a deviation ({{sop:EV-01}}).",
+   "basis": [
+    "ANX1-9.3",
+    "ANX1-9.10"
+   ]
+  },
+  {
+   "id": "em.trend",
+   "kind": "task",
+   "label": "Trend and report",
+   "lane": "qc",
+   "phase": "review",
+   "text": "Trend the results as set, and report them for the batch review and the contamination control strategy review.",
+   "records": [
+    "Trend report"
+   ],
+   "basis": [
+    "ANX1-9.3",
+    "ANX1-9.1",
+    "C"
+   ]
+  },
+  {
+   "id": "em.end",
+   "kind": "end",
+   "label": "Area in control",
+   "lane": "qc",
+   "phase": "review",
+   "text": "The area's monitoring is reviewed",
+   "basis": [
+    "ANX1-9.1"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "em.start",
+   "to": "em.sample",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "em.sample",
+   "to": "em.limits",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "em.limits",
+   "to": "em.investigate",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e04",
+   "from": "em.limits",
+   "to": "em.trend",
+   "kind": "outcome",
+   "outcome": "no"
+  },
+  {
+   "id": "e05",
+   "from": "em.investigate",
+   "to": "em.trend",
+   "kind": "sequence"
+  },
+  {
+   "id": "e06",
+   "from": "em.trend",
+   "to": "em.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

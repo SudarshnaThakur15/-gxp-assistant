@@ -1,0 +1,143 @@
+# Requirements for outsourced activities and quality agreements (AU-03). One quote each, word for word
+# from the source (pack_check verifies every quote against the corpus copy). `class`: U universal, R
+# regime-specific.
+
+requirements:
+  # --- ICH Q10 (every regime covered)
+  - id: Q10-2.7a
+    source: ICH-Q10
+    locator: "2.7 (a)"
+    quote: >-
+      Assessing prior to outsourcing operations or selecting material suppliers, the suitability and
+      competence of the other party to carry out the activity or provide the material using a defined
+      supply chain (e.g., audits, material evaluations, qualification);
+    class: U
+  - id: Q10-2.7b
+    source: ICH-Q10
+    locator: "2.7 (b)"
+    quote: >-
+      Defining the responsibilities and communication processes for quality-related activities of the
+      involved parties. For outsourced activities, this should be included in a written agreement
+      between the contract giver and contract acceptor;
+    class: U
+  - id: Q10-2.7c
+    source: ICH-Q10
+    locator: "2.7 (c)"
+    quote: >-
+      Monitoring and review of the performance of the contract acceptor or the quality of the material
+      from the provider, and the identification and implementation of any needed improvements;
+    class: U
+
+  # --- EU GMP Chapter 7 (EU and GB)
+  - id: EU-CH7-principle
+    source: EU-GMP-CH7
+    locator: "Principle"
+    quote: >-
+      Any activity covered by the GMP Guide that is outsourced should be appropriately defined, agreed and
+      controlled in order to avoid misunderstandings which could result in a product or operation of
+      unsatisfactory quality.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH7-contract
+    source: EU-GMP-CH7
+    locator: "Principle"
+    quote: >-
+      There must be a written Contract between the Contract Giver and the Contract Acceptor which clearly
+      establishes the duties of each party.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH7-7.5
+    source: EU-GMP-CH7
+    locator: "7.5"
+    quote: >-
+      Prior to outsourcing activities, the Contract Giver is responsible for assessing the legality,
+      suitability and the competence of the Contract Acceptor to carry out successfully the outsourced
+      activities.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH7-7.6
+    source: EU-GMP-CH7
+    locator: "7.6"
+    quote: >-
+      The Contract Giver should provide the Contract Acceptor with all the information and knowledge
+      necessary to carry out the contracted operations correctly in accordance with regulations in force,
+      and the Marketing Authorisation for the product concerned.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH7-7.7
+    source: EU-GMP-CH7
+    locator: "7.7"
+    quote: >-
+      The Contract Giver should monitor and review the performance of the Contract Acceptor and the
+      identification and implementation of any needed improvement.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH7-7.8
+    source: EU-GMP-CH7
+    locator: "7.8"
+    quote: >-
+      The Contract Giver should be responsible for reviewing and assessing the records and the results
+      related to the outsourced activities.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH7-7.11
+    source: EU-GMP-CH7
+    locator: "7.11"
+    quote: >-
+      The Contract Acceptor should not subcontract to a third party any of the work entrusted to him under
+      the Contract without the Contract Giver's prior evaluation and approval of the arrangements.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH7-7.12
+    source: EU-GMP-CH7
+    locator: "7.12"
+    quote: >-
+      The Contract Acceptor should not make unauthorized changes, outside the terms of the Contract, which
+      may adversely affect the quality of the outsourced activities for the Contract Giver.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {includes: [answers.org_types, contract_manufacturer]}]}
+  - id: EU-CH7-7.14
+    source: EU-GMP-CH7
+    locator: "7.14"
+    quote: >-
+      A Contract should be drawn up between the Contract Giver and the Contract Acceptor which specifies
+      their respective responsibilities and communication processes relating to the outsourced
+      activities.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH7-7.15
+    source: EU-GMP-CH7
+    locator: "7.15"
+    quote: >-
+      The Contract should describe clearly who undertakes each step of the outsourced activity, e.g.
+      knowledge management, technology transfer, supply chain, subcontracting, quality and purchasing of
+      materials, testing and releasing materials, undertaking production and quality controls (including
+      in-process controls, sampling and analysis).
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH7-7.16
+    source: EU-GMP-CH7
+    locator: "7.16"
+    quote: >-
+      All records related to the outsourced activities, e.g. manufacturing, analytical and distribution
+      records, and reference samples, should be kept by, or be available to, the Contract Giver.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH7-7.17
+    source: EU-GMP-CH7
+    locator: "7.17"
+    quote: >-
+      The Contract should permit the Contract Giver to audit outsourced activities, performed by the
+      Contract Acceptor or his mutually agreed subcontractors
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+
+  # --- 21 CFR 211.22(a) (US)
+  - id: CFR-211.22a-contract
+    source: US-CFR-211
+    locator: "211.22(a)"
+    quote: >-
+      The quality control unit shall be responsible for approving or rejecting drug products manufactured,
+      processed, packed, or held under contract by another company.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

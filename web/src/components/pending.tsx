@@ -1,5 +1,6 @@
 "use client";
 
+import { LoaderCircle } from "lucide-react";
 import { useLinkStatus } from "next/link";
 import { useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
@@ -30,5 +31,5 @@ export function LinkPending() {
 }
 
 export function Spinner({ className = "h-4 w-4" }: { className?: string }) {
-  return <span aria-hidden className={`inline-block animate-spin rounded-full border-2 border-current border-t-transparent ${className}`} />;
+  return <LoaderCircle aria-hidden="true" className={`inline-block shrink-0 motion-safe:animate-spin ${className}`} />;
 }

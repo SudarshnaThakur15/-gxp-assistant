@@ -1,0 +1,206 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "EV-11.excursions",
+ "version": "0.1.0",
+ "sop_type": "EV-11",
+ "title": "Temperature excursions in storage and transport",
+ "note": "The case archetype (C): report and hold, gather the data, assess against stability data, release or reject, CAPA.",
+ "lanes": [
+  {
+   "id": "wh",
+   "role": "R-DIST",
+   "duties": "Reports the excursion, holds the product and gathers the temperature data.",
+   "basis": [
+    "GDP-9.2-excursion"
+   ]
+  },
+  {
+   "id": "qa",
+   "role": "R-QA",
+   "duties": "Assesses the excursion, decides what happens to the product and raises CAPA.",
+   "basis": [
+    "CFR-211.142b"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "contain",
+   "title": "Report and hold"
+  },
+  {
+   "id": "assess",
+   "title": "Assessment and decision"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ex.start",
+   "kind": "start",
+   "label": "Excursion detected",
+   "lane": "wh",
+   "phase": "contain",
+   "text": "A storage or transport temperature is found outside its limits",
+   "basis": [
+    "GDP-3.2.1"
+   ]
+  },
+  {
+   "id": "ex.hold",
+   "kind": "task",
+   "label": "Report and hold",
+   "lane": "wh",
+   "phase": "contain",
+   "text": "Report the excursion at once, tell the distributor and recipient where it happened in transport, and hold the products affected.",
+   "records": [
+    "Excursion report"
+   ],
+   "basis": [
+    "GDP-9.2-excursion"
+   ]
+  },
+  {
+   "id": "ex.data",
+   "kind": "task",
+   "label": "Gather the data",
+   "lane": "wh",
+   "phase": "contain",
+   "text": "Gather the monitoring data: the duration, the highest and lowest temperatures, and the products and quantities affected.",
+   "records": [
+    "Temperature data"
+   ],
+   "basis": [
+    "ANX15-6.4-exc",
+    "GDP-3.2.1"
+   ]
+  },
+  {
+   "id": "ex.assess",
+   "kind": "decision",
+   "label": "Quality unaffected?",
+   "lane": "qa",
+   "phase": "assess",
+   "text": "Assess the excursion against the product's stability data, with the marketing authorisation holder where needed, and decide whether the quality is unaffected.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "No"
+    }
+   ],
+   "records": [
+    "Excursion assessment"
+   ],
+   "basis": [
+    "GDP-9.2-excursion",
+    "CFR-211.142b"
+   ]
+  },
+  {
+   "id": "ex.release",
+   "kind": "task",
+   "label": "Release the product",
+   "lane": "qa",
+   "phase": "assess",
+   "text": "Release the product from hold, record the justification, and give customers the evidence if they ask.",
+   "basis": [
+    "GDP-9.4-info"
+   ]
+  },
+  {
+   "id": "ex.reject",
+   "kind": "subprocess",
+   "label": "Reject the product",
+   "lane": "qa",
+   "phase": "assess",
+   "calls": [
+    "MA-04"
+   ],
+   "text": "Reject the affected product ({{sop:MA-04}}).",
+   "basis": [
+    "CFR-211.142b"
+   ]
+  },
+  {
+   "id": "ex.capa",
+   "kind": "subprocess",
+   "label": "CAPA",
+   "lane": "qa",
+   "phase": "assess",
+   "calls": [
+    "EV-03"
+   ],
+   "text": "Investigate the cause and raise CAPA ({{sop:EV-03}}).",
+   "basis": [
+    "GDP-9.2-excursion"
+   ]
+  },
+  {
+   "id": "ex.end",
+   "kind": "end",
+   "label": "Excursion closed",
+   "lane": "qa",
+   "phase": "assess",
+   "text": "The excursion is closed",
+   "basis": [
+    "GDP-9.2-excursion"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "ex.start",
+   "to": "ex.hold",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "ex.hold",
+   "to": "ex.data",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "ex.data",
+   "to": "ex.assess",
+   "kind": "sequence"
+  },
+  {
+   "id": "e04",
+   "from": "ex.assess",
+   "to": "ex.release",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e05",
+   "from": "ex.assess",
+   "to": "ex.reject",
+   "kind": "outcome",
+   "outcome": "no"
+  },
+  {
+   "id": "e06",
+   "from": "ex.release",
+   "to": "ex.capa",
+   "kind": "sequence"
+  },
+  {
+   "id": "e07",
+   "from": "ex.reject",
+   "to": "ex.capa",
+   "kind": "sequence"
+  },
+  {
+   "id": "e08",
+   "from": "ex.capa",
+   "to": "ex.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

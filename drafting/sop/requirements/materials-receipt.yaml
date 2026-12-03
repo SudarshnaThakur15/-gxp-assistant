@@ -1,0 +1,167 @@
+# Requirements for receipt, quarantine, sampling and release of materials (MA-01). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+- id: CH5-5.3
+  source: EU-GMP-CH5
+  locator: "5.3"
+  quote: >-
+    All incoming materials should be checked to ensure that the consignment corresponds to the order. Containers
+    should be cleaned where necessary and labelled with the prescribed data.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.4
+  source: EU-GMP-CH5
+  locator: "5.4"
+  quote: >-
+    Damage to containers and any other problem which might adversely affect the quality of a material should
+    be investigated, recorded and reported to the Quality Control Department.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.5
+  source: EU-GMP-CH5
+  locator: "5.5"
+  quote: >-
+    Incoming materials and finished products should be physically or administratively quarantined immediately
+    after receipt or processing, until they have been released for use or distribution.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.30
+  source: EU-GMP-CH5
+  locator: "5.30"
+  quote: The receiving checks on each delivery should be documented.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.31
+  source: EU-GMP-CH5
+  locator: "5.31"
+  quote: >-
+    If one material delivery is made up of different batches, each batch must be considered as separate for
+    sampling, testing and release.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.34
+  source: EU-GMP-CH5
+  locator: "5.34"
+  quote: >-
+    Only starting materials which have been released by the Quality Control department and which are within
+    their retest period should be used.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.35
+  source: EU-GMP-CH5
+  locator: "5.35"
+  quote: >-
+    They can utilise partial or full test results from the approved starting material manufacturer but must,
+    as a minimum, perform identification testing
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.47
+  source: EU-GMP-CH5
+  locator: "5.47"
+  quote: >-
+    Each delivery or batch of printed or primary packaging material should be given a specific reference number
+    or identification mark.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH4-4.22
+  source: EU-GMP-CH4
+  locator: "4.22"
+  quote: >-
+    There should be written procedures and records for the receipt of each delivery of each starting material,
+    (including bulk, intermediate or finished goods), primary, secondary and printed packaging materials.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CFR-211.80a
+  source: US-CFR-211
+  locator: 211.80(a)
+  quote: >-
+    There shall be written procedures describing in sufficient detail the receipt, identification, storage,
+    handling, sampling, testing, and approval or rejection of components and drug product containers and closures;
+    such written procedures shall be followed.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US
+- id: CFR-211.82
+  source: US-CFR-211
+  locator: 211.82(a) and (b)
+  quote: >-
+    Upon receipt and before acceptance, each container or grouping of containers of components, drug product
+    containers, and closures shall be examined visually for appropriate labeling as to contents, container
+    damage or broken seals, and contamination.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US
+- id: CFR-211.82b
+  source: US-CFR-211
+  locator: 211.82(b)
+  quote: >-
+    Components, drug product containers, and closures shall be stored under quarantine until they have been
+    tested or examined, whichever is appropriate, and released.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US
+- id: CFR-211.87
+  source: US-CFR-211
+  locator: "211.87"
+  quote: >-
+    Components, drug product containers, and closures shall be retested or reexamined, as appropriate, for
+    identity, strength, quality, and purity and approved or rejected by the quality control unit
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US
+- id: CFR-211.122a
+  source: US-CFR-211
+  locator: 211.122(a)
+  quote: >-
+    Labeling and packaging materials shall be representatively sampled, and examined or tested upon receipt
+    and before use in packaging or labeling of a drug product.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US

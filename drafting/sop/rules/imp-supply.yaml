@@ -1,0 +1,29 @@
+# Decision tables for investigational product labelling, shipping, returns and destruction (CT-01).
+# Hit policy and outputs as in qrm.yaml. Tables run in order: the first sets the flags the others read.
+
+tables:
+  - id: D-IS.role
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {sponsor: false}}
+        basis: Default; a manufacturer or importer acts on the sponsor's instructions
+      - when: {includes: [answers.org_types, virtual_sponsor]}
+        then: {set: {sponsor: true}}
+        basis: The client sponsors trials (ICH E6(R3) 3.15; Annex 13 53)
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {eq: [rules.sponsor, true]}
+        then: {cite: [ICH-E6R3]}
+        basis: ICH E6(R3) 3.15.2 and 3.15.3 (labelling, records, disposition)
+      - when: {includes: [answers.markets, EU]}
+        then: {cite: [EU-GMP-IMP]}
+        basis: The Commission's IMP guidelines 6.6, 11.2 and 11.3
+      - when: {includes: [answers.markets, GB]}
+        then: {cite: [EU-GMP-ANX13, MHRA-CT-GMP]}
+        basis: Annex 13 (2010) 51 to 55; MHRA guidance on GMP for clinical trials (labelling now in the Clinical Trials Regulations)
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-312]}
+        basis: 21 CFR 312.6, 312.57 and 312.59

@@ -66,8 +66,8 @@ def trust(conn: psycopg.Connection, viewer: str) -> dict:
                           "tokens": sum((x.get("input_tokens") or 0) + (x.get("output_tokens") or 0) for x in used),
                           "ai_did": "; ".join(ai) or "not called: decided by rules alone",
                           "rules_did": LABELS[outcome(p, None)],
-                          "person_did": {"approved": "QA Manager approved and signed",
-                                         "rejected": "QA Manager rejected and signed"}.get(review and review["outcome"],
+                          "person_did": {"approved": "QP reviewer approved and signed",
+                                         "rejected": "QP reviewer rejected and signed"}.get(review and review["outcome"],
                                          "waiting for a QA signature" if o == "held" else "nothing needed")})
 
     safeguards = [
@@ -137,8 +137,9 @@ def proof() -> dict:
 def sources(conn: psycopg.Connection) -> dict:
     """Where the knowledge base comes from, and what the last import did."""
     rows = conn.execute("""
-        SELECT source_format, tenant_id, coalesce(client_id, '') AS client, status, count(*)
-          FROM documents GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3, 4
+        SELECT d.source_format, d.tenant_id, coalesce(c.name, d.client_id, '') AS client, d.status, count(*)
+          FROM documents d LEFT JOIN clients c ON c.id = d.client_id
+         GROUP BY 1, 2, 3, 4 ORDER BY 1, 2, 3, 4
     """).fetchall()
     last = conn.execute("""
         SELECT seq, recorded_at, payload FROM audit_log WHERE event_type = 'ingest.run' ORDER BY seq DESC LIMIT 1

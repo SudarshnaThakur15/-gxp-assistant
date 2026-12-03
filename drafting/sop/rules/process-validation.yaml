@@ -1,0 +1,10 @@
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-ANX15]}
+        basis: EU GMP Annex 15, section 5
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211]}
+        basis: 21 CFR 211.100(a) and 211.110(a)

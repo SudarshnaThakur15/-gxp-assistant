@@ -1,0 +1,38 @@
+# Decision tables for emergency unblinding and recall of investigational products (CT-02). Hit
+# policy and outputs as in qrm.yaml. Tables run in order: the first sets the flags the others read.
+
+tables:
+  # The client's part: a sponsor of trials, or a manufacturer or importer of trial products working
+  # with the sponsor (Regulation (EU) 2017/1569 Article 14 puts the recall system on the manufacturer,
+  # in cooperation with the sponsor).
+  - id: D-CT.role
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {sponsor: false, eu_gb: false}}
+        basis: Defaults; the rows below replace them where they apply (a later row wins)
+      - when: {includes: [answers.org_types, virtual_sponsor]}
+        then: {set: {sponsor: true}}
+        basis: The client sponsors trials (ICH E6(R3) 3.15; EU GMP 8.24)
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {set: {eu_gb: true}}
+        basis: EU GMP 8.24; MHRA applies the EU GMP Guide in Great Britain
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {eq: [rules.sponsor, true]}
+        then: {cite: [ICH-E6R3]}
+        basis: ICH E6(R3) 2.11 and 3.15 (blinding, emergency unblinding, retrieval)
+      - when: {eq: [rules.eu_gb, true]}
+        then: {cite: [EU-GMP-CH8]}
+        basis: EU GMP 8.24 (trial sites, rapid unblinding for a recall)
+      - when: {includes: [answers.markets, EU]}
+        then: {cite: [EU-REG-2017-1569, EU-GMP-IMP]}
+        basis: Regulation (EU) 2017/1569 Article 14 and the Commission's IMP guidelines 6.4, 11.1 and 11.2
+      - when: {includes: [answers.markets, GB]}
+        then: {cite: [EU-GMP-ANX13]}
+        basis: Annex 13 (2010), still applied to investigational products in Great Britain
+      - when: {all: [{includes: [answers.markets, US]}, {eq: [rules.sponsor, true]}]}
+        then: {cite: [US-CFR-312]}
+        basis: 21 CFR 312.56(d) (discontinuing an investigation that presents a significant risk)

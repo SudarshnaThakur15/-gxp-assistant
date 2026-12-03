@@ -1,0 +1,105 @@
+# Quality metrics and trending (taxonomy QS-05), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/metrics.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries `notice`.
+
+id: QS-05
+title: Quality metrics and trending
+archetype: P
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How the client monitors its quality system and its processes: the metrics it tracks, how often they are
+  reviewed, when a change counts as an adverse trend, and how trends lead to investigation, CAPA and
+  management review.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, metrics]
+rules: [metrics]
+requirements: [metrics]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} measures the performance of its quality system and its
+          processes, finds adverse trends early, and acts on them, so that a state of control is maintained.
+        basis: [Q10-3.2.1, Q10-2.3e-kpi, EU-CH1-1.4-viii-ix]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: "This procedure applies to {{sites}}. The metrics tracked are:"
+        basis: [Q10-3.2.1-e]
+      - bullets: {from: metrics}
+        basis: [Q10-3.2.1-e, Q10-3.2.1-c, EU-CH8-8.19, C]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: rules
+    parent: general
+    title: Review and trend rules
+    blocks:
+      - p: >-
+          The metrics are calculated in {{metrics_system}} and reviewed {{review_frequency}}. A change in a
+          metric is treated as an adverse trend {{trend_rule}}. Each adverse trend is investigated to find the
+          source of the variation.
+        basis: [Q10-3.2.1-d, EU-CH8-8.19, C]
+      - p: >-
+          Monitoring results are taken into account in batch release, in investigating deviations, and in
+          deciding preventive actions.
+        when: {includes_any: [answers.markets, [EU, GB]]}
+        basis: [EU-CH1-1.4-viii-ix]
+      - p: >-
+          Where a metric measures progress towards a quality objective, it is reported against that objective
+          ({{sop:QS-02}}).
+        basis: [Q10-2.3e-kpi]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: The people who calculate or review metrics are trained in this procedure and in the trend rules.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

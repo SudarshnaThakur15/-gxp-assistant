@@ -1,0 +1,103 @@
+# Reprocessing (taxonomy PR-05), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/reprocessing.yaml, or an evidence class).
+
+id: PR-05
+title: Reprocessing
+archetype: C
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a batch that does not meet its standards may exceptionally be reprocessed or recovered: risk evaluation,
+  quality unit approval, an authorised procedure, records and additional testing.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- reprocessing
+rules:
+- reprocessing
+requirements:
+- reprocessing
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes when and how {{client}} may reprocess or recover a batch, so that a reprocessed
+      batch meets every standard and specification.
+    basis:
+    - CH5-5.67
+    - CFR-211.115a
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to the reprocessing of batches that do not conform, and to the recovery of earlier
+      batches into a batch of the same product, at {{sites}}.
+    basis:
+    - CH5-5.68
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rules
+  parent: general
+  title: Rules
+  blocks:
+  - p: >-
+      Reprocessing is exceptional. It is done only where the quality of the final product is not affected and
+      it will meet its specifications, after a documented risk evaluation ({{sop:QS-03}}), with the quality
+      unit's prior approval, and by a defined and authorised procedure. Recovery of earlier batches is authorised
+      beforehand in the same way.
+    basis:
+    - CH5-5.67
+    - CH5-5.68
+    - CFR-211.115b
+    - CFR-211.115a
+  - p: >-
+      Every reprocessing is recorded, and quality control decides what additional testing the reprocessed batch
+      needs before its disposition.
+    basis:
+    - CH5-5.67
+    - CH5-5.69
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: Production supervisors and QA staff are trained in this procedure.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

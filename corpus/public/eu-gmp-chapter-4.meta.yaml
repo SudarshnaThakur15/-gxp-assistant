@@ -1,0 +1,15 @@
+code: EU-GMP-CH4
+title: "EudraLex Volume 4, Part I, Chapter 4: Documentation"
+version: "2011"
+status: effective
+doc_type: guideline
+effective_date: 2011-06-30
+review_date: null
+owner: European Commission
+tenant: public
+client: null
+confidentiality: public
+regulatory_status: in_force
+jurisdiction: [EU, GB]  # in force before the UK left the EU; Great Britain applies the same text
+source_url: https://health.ec.europa.eu/document/download/104b3eb8-81a7-4858-9419-cb06562adb66_en?filename=chapter4_01-2011_en.pdf
+retrieved: 2026-11-27

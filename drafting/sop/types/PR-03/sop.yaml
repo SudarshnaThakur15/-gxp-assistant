@@ -1,0 +1,103 @@
+# Cross-contamination control based on toxicological evaluation (taxonomy PR-03), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/cross-contamination.yaml, or an evidence class).
+
+id: PR-03
+title: Cross-contamination control based on toxicological evaluation
+archetype: G
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How the risk of cross-contamination in a shared facility is assessed with quality risk management and a toxicological
+  evaluation of each product, how dedication, segregation and cleaning limits follow from it, and how the measures
+  are reviewed.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- cross-contamination
+rules:
+- cross-contamination
+requirements:
+- cross-contamination
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} prevents cross-contamination between the products it makes in
+      shared premises and equipment, based on what each product could do to a patient.
+    basis:
+    - CH5-5.18
+    - CH5-5.20
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to every product made, or proposed to be made, in shared premises or equipment
+      at {{sites}}.
+    basis:
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rules
+  parent: general
+  title: Rules
+  blocks:
+  - p: >-
+      Each product has a toxicological evaluation by a qualified expert that sets a health-based exposure limit.
+      Quality risk management ({{sop:QS-03}}) uses it, with the facility, flows, process and cleaning, to decide
+      whether premises or equipment are dedicated, whether production is segregated, and which technical and
+      organisational measures apply.
+    basis:
+    - CH5-5.20
+    - CH5-5.20-dedicate
+  - p: >-
+      Cleaning limits for shared equipment are based on the toxicological evaluation ({{sop:FE-04}}). The measures
+      and their effectiveness are reviewed periodically, and whenever a new product is introduced ({{sop:EV-04}}).
+    basis:
+    - ANX15-10.6-tox
+    - CH5-5.22
+    - CFR-211.67a-cc
+    - CH5-5.18
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: The people who assess cross-contamination risk or set limits are trained in this procedure.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

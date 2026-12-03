@@ -1,0 +1,137 @@
+# Questions for the quality risk management SOP (QS-03): its record system (L4), the procedures it
+# hands over to (L3) and its own questions (L6).
+
+questions:
+  - id: qrm_system
+    layer: L4
+    group: Systems
+    text: Where are quality risk management records kept?
+    help: Named in the procedure steps that create records.
+    type: text
+    profile: systems.qrm
+    required: true
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      EV-04: Change control
+      EV-03: Corrective and preventive action (CAPA)
+    profile: sop_index
+    required: false
+
+  - id: applications
+    layer: L6
+    group: Where QRM applies
+    text: Where does the client apply quality risk management?
+    help: The areas come from ICH Q9(R1) Annex II, plus contamination control and computerised systems where they apply.
+    type: multi
+    options:
+      quality_management: Quality management (deviations, complaints, CAPA, change control, audits)
+      development: Product and process development
+      facilities: Facilities, equipment and utilities
+      materials: Materials management and supplier qualification
+      production: Production, including validation and in-process controls
+      laboratory: Laboratory control and stability studies
+      packaging: Packaging and labelling
+      supply_chain: Supply chain and outsourced activities
+      computerised_systems: Computerised systems
+      contamination_control: Contamination control strategy (sterile manufacture)
+    option_when:
+      computerised_systems: {eq: [rules.computerised, true]}
+      contamination_control: {eq: [rules.sterile_manufacture, true]}
+    required: true
+    default_rule: rules.applications_default
+
+  - id: tools
+    layer: L6
+    group: Methods
+    text: Which risk management tools may be used?
+    help: The list is the non-exhaustive list in ICH Q9(R1) 5 and Annex I.
+    type: multi
+    options:
+      basic: Basic facilitation methods (flowcharts, check sheets, process mapping, cause and effect diagrams)
+      fmea: Failure Mode Effects Analysis (FMEA)
+      fmeca: Failure Mode, Effects and Criticality Analysis (FMECA)
+      fta: Fault Tree Analysis (FTA)
+      haccp: Hazard Analysis and Critical Control Points (HACCP)
+      hazop: Hazard Operability Analysis (HAZOP)
+      pha: Preliminary Hazard Analysis (PHA)
+      rrf: Risk ranking and filtering
+      stats: Supporting statistical tools
+    policy: true
+    required: true
+    default:
+      class: P
+      note: A common selection; the client chooses.
+      value: [basic, fmea, rrf]
+
+  - id: qa_approval
+    layer: L6
+    group: Records
+    text: Which QRM records does QA approve?
+    type: choice
+    options:
+      all: Every QRM record
+      standalone: Standalone QRM reports only
+      none: None (the decision maker approves)
+    policy: true
+    required: true
+    default: {value: standalone, class: P, note: Common practice; embedded assessments are approved with their originating record.}
+
+  - id: recipients
+    layer: L6
+    group: Communication
+    text: Who is told of the outcome of a QRM activity?
+    type: multi
+    options:
+      affected_departments: The departments affected
+      management_review: Senior management, through management review
+      qp: The Qualified Person
+      contract_giver: The contract giver (marketing authorisation holder)
+      contract_acceptors: Contract manufacturers and suppliers concerned
+    option_when:
+      qp: {eq: [answers.qp_certification, true]}
+      contract_giver: {includes: [answers.org_types, contract_manufacturer]}
+    required: true
+    default: {value: [affected_departments, management_review], class: P, mode: apply}
+
+  - id: include_availability
+    layer: L6
+    group: Scope
+    text: Should the procedure cover risks to product availability (supply)?
+    help: ICH Q9(R1) 6.1. Suggested for manufacturers and marketing authorisation holders.
+    type: bool
+    required: true
+    default_rule: rules.availability_default
+
+  - id: subjectivity_measures
+    layer: L6
+    group: Methods
+    text: How does the client manage subjectivity in risk assessments?
+    help: ICH Q9(R1) 5.3 names bias and assumptions, proper use of tools, and use of data and knowledge.
+    type: multi
+    options:
+      defined_scales: Rating scales with written descriptions
+      cross_functional: Cross-functional teams for standalone assessments
+      facilitator: A facilitator for higher-formality assessments
+      assumptions: Recording assumptions and sources of uncertainty
+      data_sources: Basing ratings on data and documented knowledge
+      independent_review: Review of ratings by someone outside the team
+    required: true
+    default:
+      class: P
+      note: Practice built on ICH Q9(R1) 5.1 and 5.3.
+      mode: apply
+      value: [defined_scales, cross_functional, facilitator, assumptions, data_sources]
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are QRM records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

@@ -1,0 +1,139 @@
+# Questions for the complaints SOP (EV-06): its record system (L4), the procedures it hands over to
+# (L3) and its own questions (L6).
+#
+# No regulation prescribes the classes, deadlines or reply rules below. The defaults are labelled
+# industry practice (P), are NOT validated by a subject matter expert, and policy defaults are only
+# offered: the client must accept or replace each one before a draft can be generated.
+
+questions:
+  - id: complaint_system
+    layer: L4
+    group: Systems
+    text: Where are complaint records kept?
+    help: Named in the procedure steps that create records.
+    type: text
+    profile: systems.complaints
+    required: true
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      QS-03: Quality risk management
+      EV-01: Deviation management
+      EV-03: Corrective and preventive action (CAPA)
+      EV-07: Quality defects and recall
+      EV-08: Regulatory reporting of quality events
+      EV-10: Suspected falsified products
+    profile: sop_index
+    required: false
+
+  - id: intake
+    layer: L6
+    group: Receiving complaints
+    text: How can complaints reach the client?
+    type: multi
+    options:
+      phone: by telephone
+      email: by email
+      web: through the website
+      partners: through distributors, contract givers or other partners
+      authorities: from a competent authority
+    required: true
+    default: {value: [phone, email, partners, authorities], class: P, mode: apply}
+
+  - id: log_deadline
+    layer: L6
+    group: Receiving complaints
+    text: How soon after receipt must a complaint be recorded?
+    type: choice
+    options: {d1: one working day, d2: two working days}
+    policy: true
+    required: true
+    default: {value: d1, class: P, note: Common practice.}
+
+  - id: complaint_classes
+    layer: L6
+    group: Classification
+    text: Which classes does the client use for complaints that may be quality defects?
+    type: table
+    columns:
+      - {key: class, label: Class, type: text}
+      - {key: criteria, label: Criteria, type: text}
+      - {key: assess_within, label: Initial assessment within, type: text}
+      - {key: close_within, label: Closed within, type: text}
+    min_rows: 2
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Industry practice, not SME-validated. Replace with the client's own classes and deadlines.
+      value:
+        - {class: Critical, criteria: "A defect that could harm patients, or a suspected falsified product.", assess_within: Same working day, close_within: 30 calendar days}
+        - {class: Major, criteria: "A defect that could affect the quality of the product but not harm patients.", assess_within: Two working days, close_within: 30 calendar days}
+        - {class: Minor, criteria: "A cosmetic or packaging defect with no effect on quality or safety.", assess_within: Five working days, close_within: 60 calendar days}
+
+  - id: pv_contact
+    layer: L6
+    group: Adverse events
+    text: Who receives reports of suspected adverse events?
+    type: text
+    required: true
+    default: {value: "the pharmacovigilance function of the marketing authorisation holder", class: C, mode: apply}
+
+  - id: reply_by
+    layer: L6
+    group: Closure
+    text: Who replies to the complainant?
+    type: choice
+    options:
+      qa: quality assurance
+      customer_service: customer service, with QA approving the content
+      mah: the marketing authorisation holder, with information from QA
+    policy: true
+    required: true
+    default: {value: qa, class: P, note: Common practice.}
+
+  - id: contract_giver_notice
+    layer: L6
+    group: Communication
+    text: How is the contract giver told of complaints about its products?
+    type: text
+    required: true
+    visible_when: {includes: [answers.org_types, contract_manufacturer]}
+    default: {value: as its quality agreement requires, class: C, mode: apply}
+
+  - id: trend_frequency
+    layer: L6
+    group: Trending
+    text: How often are complaints trended?
+    type: choice
+    options: {monthly: every month, quarterly: every quarter}
+    policy: true
+    required: true
+    default: {value: quarterly, class: P, note: Common practice.}
+
+  - id: trend_forum
+    layer: L6
+    group: Trending
+    text: Where are complaint trends reported?
+    type: multi
+    options:
+      management_review: management review
+      pqr: the product quality review
+      quality_meeting: the site quality meeting
+    option_when:
+      pqr: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+    required: true
+    default_rule: rules.trend_default
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are complaint records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

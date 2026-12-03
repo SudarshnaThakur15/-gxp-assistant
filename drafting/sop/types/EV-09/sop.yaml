@@ -1,0 +1,99 @@
+# Returned goods (taxonomy EV-09), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/returns.yaml, or an evidence class).
+
+id: EV-09
+title: Returned goods
+archetype: S
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How products returned from the market are identified and held, assessed by a competent person against their
+  storage and handling history, and returned to stock only when their quality is beyond doubt, otherwise destroyed.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- returns
+rules:
+- returns
+requirements:
+- returns
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} handles products returned from the market, so that a returned
+      product goes back to saleable stock only when its quality is not in doubt.
+    basis:
+    - CH5-5.70
+    - CFR-211.204
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to products returned to {{sites}} from customers and distributors. A return that
+      comes with a complaint is also handled under {{sop:EV-06}}.
+    basis:
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rules
+  parent: general
+  title: Rules
+  blocks:
+  - p: >-
+      A returned product is identified as returned and held apart until it is assessed. The assessment takes
+      account of the product, its storage conditions, its condition and history and the time since it was dispatched,
+      and is made by a trained person authorised to do so.
+    basis:
+    - CFR-211.204
+    - CH5-5.70-assess
+    - GDP-6.3
+  - p: >-
+      It goes back to saleable stock only when its quality is beyond doubt; otherwise it is destroyed ({{sop:MA-04}}).
+      Every decision is recorded.
+    basis:
+    - CH5-5.70
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: Warehouse and quality staff who handle returns are trained in this procedure.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

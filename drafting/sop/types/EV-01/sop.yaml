@@ -1,0 +1,201 @@
+# Deviation management SOP (taxonomy EV-01, with investigation and root cause analysis, EV-02,
+# built in), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/deviation.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: EV-01
+title: Deviation management
+archetype: C
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client records, classifies, investigates and closes deviations: root cause analysis, impact on
+  other batches and products, corrective and preventive actions, and trending.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, deviation]
+rules: [deviation]
+requirements: [deviation]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} records, classifies, investigates and closes
+          deviations, determines their root cause and their impact on products, and starts corrective
+          and preventive actions.
+        basis: [EU-CH1-1.8-vii, CFR-211.100b, Q10-3.2.2-system]
+      - p: >-
+          Investigations use a structured approach to find the root cause. Their effort, formality and
+          documentation are proportionate to the risk.
+        basis: [Q10-3.2.2-structured, Q10-3.2.2-commensurate]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}}. It covers every departure from an approved instruction,
+          procedure, specification or established standard in a GMP activity, including its
+          investigation and root cause analysis.
+        basis: [CFR-211.100b, EU-CH1-1.4-xiv-rca]
+      - p: "These events are handled in their own procedures, not as deviations: {{other_procedures|list}}."
+        when: {exists: answers.other_procedures}
+        basis: [P]
+      - p: >-
+          Any unexplained discrepancy, or a failure of a batch or its components to meet a
+          specification, is investigated under this procedure whether or not the batch has been
+          distributed.
+        basis: [CFR-211.192-investigate]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: definitions
+    parent: terms
+    title: Definitions
+    generate: definitions
+    terms:
+      - Corrective action
+      - Deviation
+      - Preventive action
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: MA, meaning: Marketing authorisation, when: {eq: [rules.qp_site, true]}}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QP, meaning: Qualified Person, when: {eq: [rules.qp_site, true]}}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: planned
+    parent: general
+    title: Avoiding deviations
+    blocks:
+      - p: >-
+          Deviations are avoided as far as possible. A planned departure from an approved procedure is
+          not handled as a deviation: it goes through change control ({{sop:EV-04}}).
+        when: {eq: [answers.planned_deviations, not_allowed]}
+        basis: [EU-CH5-5.15-avoid, C]
+      - p: >-
+          Deviations are avoided as far as possible. A planned deviation is recorded and approved by QA
+          before it takes place, with its justification, its duration or the batches it covers, and an
+          assessment of its impact.
+        when: {eq: [answers.planned_deviations, prior_approval]}
+        basis: [EU-CH5-5.15-avoid, EU-CH5-5.15-approve, C]
+
+  - id: classification
+    parent: general
+    title: Classification
+    blocks:
+      - p: >-
+          Each deviation is classified by its potential impact on product quality, patient safety and
+          data integrity, using quality risk management principles ({{sop:QS-03}}). The class sets
+          how far the deviation is investigated, who approves it and when it is closed.
+        basis: [EU-CH1-1.4-xiv-qrm, Q10-3.2.2-commensurate]
+      - table: {id: deviation_classes, from: deviation_classes, caption: Deviation classes}
+        basis: [C]
+
+  - id: deadlines
+    parent: general
+    title: Deadlines and extensions
+    blocks:
+      - p: >-
+          A deviation is recorded within {{record_deadline}} of its discovery and closed within the time
+          set for its class in {{ref:table.deviation_classes}}. A deviation that cannot be closed in
+          time gets an extension approved by {{extension_approval}} before its due date, with a written
+          justification and a new date.
+        basis: [C]
+
+  - id: investigation
+    parent: general
+    title: Investigation and root cause analysis
+    blocks:
+      - p: "Investigators use one or more of these root cause analysis methods:"
+        basis: [Q10-3.2.2-structured, EU-CH1-1.4-xiv-rca]
+      - bullets: {from: rca_methods}
+        basis: [P]
+      - p: >-
+          Where the true root cause cannot be determined, the most likely root cause is identified and
+          addressed.
+        basis: [EU-CH1-1.4-xiv-likely]
+      - p: >-
+          Human error is concluded as the cause only with a written justification showing that process,
+          procedural and system causes were looked for and are not present.
+        basis: [EU-CH1-1.4-xiv-human]
+      - p: >-
+          Every investigation extends to other batches of the same product and to other products that
+          may be associated with the same failure or discrepancy.
+        basis: [CFR-211.192-extend]
+
+  - id: impact
+    parent: general
+    title: Impact assessment and batch release
+    blocks:
+      - p: "Every impact assessment considers:"
+        basis: [ANX16-3.1-qrm, ANX16-3.1-stability, CFR-211.192-extend, P]
+      - bullets: {from: impact_checks}
+        basis: [P]
+      - p: "{{release_rule}}"
+        basis: [C]
+      - p: >-
+          Before certifying a batch, the QP takes into account every deviation that may affect its
+          compliance with GMP or the marketing authorisation.
+        when: {eq: [rules.qp_site, true]}
+        basis: [ANX16-3.1-qp-aware]
+
+  - id: trending
+    parent: general
+    title: Trending
+    blocks:
+      - p: >-
+          Deviations are trended {{trend_frequency}} by class, area, root cause and recurrence, so that
+          repeated problems lead to corrective and preventive action. The trends are reported to
+          {{trend_forum|list}}.
+        basis: [Q10-3.2.2-system]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: >-
+          Everyone working in GMP activities is trained to recognise and record deviations.
+          Investigators are trained in root cause analysis before they lead an investigation.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

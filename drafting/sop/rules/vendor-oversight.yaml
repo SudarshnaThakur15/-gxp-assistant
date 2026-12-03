@@ -1,0 +1,47 @@
+# Decision tables for sponsor oversight of GMP vendors (CT-03). Hit policy and outputs as in qrm.yaml.
+# Tables run in order: the first sets the flags the others read.
+
+tables:
+  - id: D-VO.role
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {sponsor: false, eu_gb: false}}
+        basis: Defaults; the rows below replace them where they apply (a later row wins)
+      - when: {includes: [answers.org_types, virtual_sponsor]}
+        then: {set: {sponsor: true}}
+        basis: The client sponsors trials and gives GMP work on its products to vendors (ICH E6(R3) 3.6)
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {set: {eu_gb: true}}
+        basis: EU GMP Chapter 7; MHRA applies the EU GMP Guide in Great Britain
+
+  # The activities a client usually gives to vendors: all of them for a sponsor without its own
+  # manufacturing, testing and storage for anyone else.
+  - id: D-VO.activities
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {vendor_default: [testing, storage]}}
+        basis: A manufacturer or importer usually gives out only some testing and storage
+      - when: {eq: [rules.sponsor, true]}
+        then: {set: {vendor_default: [manufacture, packaging, testing, release, storage]}}
+        basis: A sponsor without its own manufacturing gives out every GMP activity
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {eq: [rules.sponsor, true]}
+        then: {cite: [ICH-E6R3]}
+        basis: ICH E6(R3) 3.6 (agreements, selection and oversight of service providers)
+      - when: {eq: [rules.eu_gb, true]}
+        then: {cite: [EU-GMP-CH7]}
+        basis: EU GMP Chapter 7 (the contract giver)
+      - when: {includes: [answers.markets, EU]}
+        then: {cite: [EU-REG-2017-1569, EU-GMP-IMP]}
+        basis: Regulation (EU) 2017/1569 Article 13 and the Commission's IMP guidelines
+      - when: {includes: [answers.markets, GB]}
+        then: {cite: [EU-GMP-ANX13]}
+        basis: Annex 13 (2010) 8 (the sponsor's order to the manufacturer)
+      - when: {all: [{includes: [answers.markets, US]}, {eq: [rules.sponsor, true]}]}
+        then: {cite: [US-CFR-312]}
+        basis: 21 CFR 312.52 (transfer of obligations described in writing)

@@ -1,0 +1,147 @@
+# Product quality review (taxonomy QS-04), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/pqr.yaml, or an evidence class). Placeholders as in QS-03. Status stays `sme_review`
+# until a subject matter expert approves the pack; until then every draft carries `notice`.
+
+id: QS-04
+title: Product quality review
+archetype: P
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How each product's quality is reviewed at least once a year: what the review covers, how its data are
+  evaluated for trends and for the consistency of the process, how actions are decided and followed up,
+  and how the conclusions reach management.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, pqr]
+rules: [pqr]
+requirements: [pqr]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} reviews the quality of each of its products at least once a
+          year, to verify that the process is consistent and the specifications appropriate, to find trends,
+          and to identify improvements to the product and the process.
+        basis: [EU-CH1-1.10, CFR-211.180e, Q7-2.50]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to every product made at {{sites}} or for {{client}}, including products made
+          only for export.
+        basis: [EU-CH1-1.10, P]
+      - p: >-
+          Where the marketing authorisation holder and the manufacturer are different companies, a technical
+          agreement sets out which of them produces each part of the review ({{sop:AU-03}}).
+        when: {all: [{eq: [rules.eu_gb, true]}, {eq: [rules.shared, true]}]}
+        basis: [EU-CH1-1.11-agreement]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: HVAC, meaning: Heating, ventilation and air conditioning, when: {eq: [rules.eu_gb, true]}}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: schedule
+    parent: general
+    title: Schedule
+    blocks:
+      - p: >-
+          Reviews are made {{review_cycle}}, and each review takes account of the previous one. The records of
+          each product are kept so that their data can be used for the review.
+        basis: [EU-CH1-1.10-annual, CFR-211.180e, Q7-2.50]
+      - p: >-
+          Products of the same type are reviewed together where this is scientifically justified, and the
+          justification is recorded.
+        when: {eq: [answers.grouped, true]}
+        basis: [EU-CH1-1.11-group]
+
+  - id: content
+    parent: general
+    title: What each review covers
+    blocks:
+      - table:
+          id: pqr_content
+          caption: What each product quality review covers
+          header: [Area, What the review looks at]
+          rows:
+            - cells: [Starting and packaging materials, "The materials used, especially those from new sources, and the traceability of the supply chain of the active substances."]
+              when: {eq: [rules.eu_gb, true]}
+            - cells: [Batches, "A representative number of batches, approved or rejected, with their records."]
+              when: {includes: [answers.markets, US]}
+            - cells: [Process and product results, "Critical in-process controls and finished product results."]
+            - cells: [Failed batches, "All batches that failed to meet their specifications, and their investigations."]
+            - cells: [Deviations, "All significant deviations or non-conformances, their investigations, and the effectiveness of the corrective and preventive actions taken."]
+            - cells: [Changes, "All changes to the processes or the analytical methods."]
+            - cells: [Marketing authorisation, "Variations submitted, granted or refused, including export-only dossiers, and post-marketing commitments for new authorisations and variations."]
+              when: {eq: [rules.eu_gb, true]}
+            - cells: [Stability, "The results of the stability programme and any adverse trends."]
+            - cells: ["Complaints, returns and recalls", "All quality-related complaints, returns and recalls, returned or salvaged product, and the investigations made at the time."]
+            - cells: [Earlier corrective actions, "Whether earlier corrective actions on the product, the process or the equipment were adequate."]
+            - cells: [Equipment and utilities, "The qualification status of the relevant equipment and utilities, such as HVAC, water and compressed gases."]
+              when: {eq: [rules.eu_gb, true]}
+            - cells: [Agreements, "Whether the contractual arrangements with contract givers and acceptors are up to date."]
+              when: {eq: [rules.eu_gb, true]}
+        basis: [EU-CH1-1.10-i, EU-CH1-1.10-ii-iii, EU-CH1-1.10-iv, EU-CH1-1.10-v-vi, EU-CH1-1.10-vii-viii,
+                EU-CH1-1.10-ix-x, EU-CH1-1.10-xi-xii, CFR-211.180e1, CFR-211.180e2, P]
+
+  - id: actions
+    parent: general
+    title: Actions and follow-up
+    blocks:
+      - p: >-
+          The results of each review are evaluated, and a decision is recorded on whether corrective and
+          preventive action or revalidation is needed, with the reasons. Agreed actions are managed through
+          CAPA ({{sop:EV-03}}) and completed on time and effectively; their management is checked during
+          self-inspection.
+        basis: [EU-CH1-1.11-evaluate, EU-CH1-1.11-manage, Q7-2.51]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: The people who prepare or approve product quality reviews are trained in this procedure.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

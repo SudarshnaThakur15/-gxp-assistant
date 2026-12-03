@@ -1,0 +1,100 @@
+# Reference and retention samples (taxonomy LB-05), knowledge pack v0.1.0. Every block names its basis
+# (requirement IDs from requirements/samples.yaml, or a class).
+
+id: LB-05
+title: Reference and retention samples
+archetype: P
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How reference and retention samples of starting materials and finished batches are taken in sufficient
+  quantity, stored under the labelled conditions, logged so they can be traced, inspected, used only when
+  authorised, and destroyed once their retention period ends.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, samples]
+rules: [samples]
+requirements: [samples]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} keeps reference and retention samples, so that each batch can
+          be re-tested or examined if a complaint, query or investigation needs it.
+        basis: [EU-CH6-6.14, CFR-211.170b]
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to samples of finished product batches released by {{client}} and, at a
+          manufacturing site, of starting materials, kept at {{sites}} or by a contract partner under a written
+          agreement ({{sop:AU-03}}).
+        basis: [P]
+  - id: terms
+    title: Definitions, acronyms and related documents
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: EEA, meaning: European Economic Area, when: {includes: [answers.markets, EU]}}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QC, meaning: Quality control}
+      - {term: SOP, meaning: Standard operating procedure}
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+  - id: general
+    title: General requirements
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+  - id: rules
+    parent: general
+    title: Quantity, storage and retention
+    blocks:
+      - p: >-
+          Each sample is representative of its batch and large enough for at least two full sets of the tests in
+          its specification. Finished product samples are kept in the marketed container closure, under the
+          storage conditions on the label, for at least one year after the expiry date of the batch.
+        basis: [ANX19-4.1, ANX19-3.1, ANX19-5.2, CFR-211.170b, CFR-211.170b1]
+      - p: >-
+          Samples of starting materials, other than solvents, gases and water, are kept for at least two years
+          after the release of the finished product, or as long as their stability allows. For the US, a sample
+          of each lot of active ingredient, at least twice the quantity needed for its tests, is kept.
+        when: {eq: [rules.maker, true]}
+        basis: [ANX19-3.2, CFR-211.170a]
+      - p: >-
+          Retention samples of batches for the EU are kept in the EEA, preferably at the site where the QP
+          certifies the batch. The analytical materials and equipment needed to test the samples stay available
+          until one year after the expiry of the last batch.
+        when: {includes: [answers.markets, EU]}
+        basis: [ANX19-8.1, ANX19-4.4]
+      - p: >-
+          Every sample is logged in {{sample_store}} so it can be traced. Samples are inspected {{inspection}}, and
+          a sample is used only with QA's approval, for example to investigate a complaint ({{sop:EV-06}}).
+        basis: [ANX19-2.4, C]
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: The people who take, store or use reference and retention samples are trained in this procedure.
+        basis: [P]
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+  - id: history
+    title: History of changes
+    generate: history

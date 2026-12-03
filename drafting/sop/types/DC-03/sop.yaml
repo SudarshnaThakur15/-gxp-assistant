@@ -1,0 +1,148 @@
+# Record retention, archiving and destruction SOP (taxonomy DC-03), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/retention.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: DC-03
+title: Record retention, archiving and destruction
+archetype: G
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client keeps its GMP records for as long as they are needed: the retention schedule, archiving
+  paper and electronic records so they stay readable and retrievable, and their controlled destruction.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, retention]
+rules: [retention]
+requirements: [retention]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} keeps its GMP records for as long as they are needed,
+          protected and readable, available for inspection, and how it destroys them afterwards.
+        basis: [EU-CH4-4.10, CFR-211.180c]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}} and to every GMP record, on paper or electronic. How
+          documents are approved and superseded is covered by {{sop:DC-01}}.
+        basis: [EU-CH4-4.10, P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QP, meaning: Qualified Person}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: schedule
+    parent: general
+    title: Retention periods
+    blocks:
+      - p: >-
+          Each type of record is kept for the period below, counted from the event it names. Where a
+          marketing authorisation, a contract or a national law requires longer, the longer period
+          applies.
+        basis: [EU-CH4-4.12-business, C]
+      - table: {id: retention_schedule, from: retention_schedule, caption: Retention schedule}
+        basis: [C]
+      - p: >-
+          Batch documentation is kept for at least one year after the batch's expiry, or five years after
+          its certification by the QP, whichever is longer.
+        when: {eq: [rules.batches_eu, true]}
+        basis: [EU-CH4-4.11-batch]
+      - p: >-
+          Batch documentation of investigational products is kept for at least five years after the end
+          of the last clinical trial in which the batch was used.
+        when: {eq: [rules.imp_eu, true]}
+        basis: [EU-CH4-4.11-imp]
+      - p: >-
+          For products for the US market, every production, control and distribution record of a batch is
+          kept for at least one year after the batch's expiry date.
+        when: {eq: [rules.batches_us, true]}
+        basis: [CFR-211.180a]
+      - p: >-
+          Raw data that support a marketing authorisation, such as validation and stability data, are kept
+          while the authorisation is in force.
+        basis: [EU-CH4-4.12-ma, P]
+
+  - id: archive
+    parent: general
+    title: Archiving
+    blocks:
+      - p: >-
+          Records are archived in {{archive_system}}, indexed so that the record of each activity, and its
+          location, can be found. Archives are protected against damage, loss and unauthorised access, and
+          are available for inspection during the whole retention period. A record may be kept as the
+          original or as a true copy.
+        basis: [EU-CH4-4.10, CFR-211.180c, CFR-211.180d]
+      - p: >-
+          Electronic records are backed up regularly and checked for accessibility, readability and
+          accuracy. Before a system is changed or retired, the ability to retrieve its data is ensured and
+          tested ({{sop:QS-08}}).
+        when: {eq: [rules.computerised, true]}
+        basis: [ANX11-7.1, ANX11-7.2, ANX11-17, P]
+      - p: "Archived records are checked {{archive_check}}, using a sample of paper and electronic records."
+        basis: [P]
+
+  - id: destruction
+    parent: general
+    title: Destruction
+    blocks:
+      - p: >-
+          A record is destroyed only after its retention period has ended and no hold applies to it, such
+          as an investigation, an inspection, a complaint or a legal dispute. Destruction is approved by
+          {{destruction_approval}}, carried out securely, and recorded.
+        basis: [P]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Record owners and the people who manage the archive are trained in this procedure.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

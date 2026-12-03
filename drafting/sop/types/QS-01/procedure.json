@@ -1,0 +1,49 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "QS-01.quality-manual",
+  "version": "0.1.0",
+  "sop_type": "QS-01",
+  "title": "Quality manual and quality policy",
+  "note": "Governance (G) with a short sequence: review the manual and the policy, revise, approve by senior management, issue through document control, communicate.",
+  "lanes": [
+    {"id": "qa", "role": "R-QA",
+     "duties": "Reviews and revises the manual, issues it, and communicates the policy.",
+     "basis": ["Q10-2.2-cd", "Q10-1.8"]},
+    {"id": "mgmt", "role": "R-MGMT",
+     "duties": "Sets the quality policy and the quality objectives, and approves the manual.",
+     "basis": ["Q10-2.2", "Q10-2.3", "EU-CH2-2.4"]}
+  ],
+  "phases": [
+    {"id": "review", "title": "Review and approval"},
+    {"id": "issue", "title": "Issue and communication"}
+  ],
+  "nodes": [
+    {"id": "qm.start", "kind": "start", "label": "Review due", "lane": "qa", "phase": "review",
+     "text": "The manual and the policy are due for review, or the quality system has changed", "basis": ["Q10-2.2-cd"]},
+    {"id": "qm.review", "kind": "task", "label": "Review and revise", "lane": "qa", "phase": "review",
+     "text": "Review the manual and the policy {{policy_review}}, check that the processes and procedures listed are current, and revise the text.",
+     "records": ["Review of the manual"], "basis": ["Q10-2.2-cd", "Q10-1.8-c"]},
+    {"id": "qm.approve", "kind": "decision", "label": "Approved?", "lane": "mgmt", "phase": "review",
+     "text": "Review the revised manual, confirm the quality policy and the quality objectives, and approve the manual or return it with comments.",
+     "outcomes": [{"id": "yes", "label": "Approved"}, {"id": "no", "label": "Returned"}],
+     "records": ["Approval of the manual"], "basis": ["Q10-2.2", "Q10-2.3", "EU-CH2-2.4"]},
+    {"id": "qm.issue", "kind": "subprocess", "label": "Issue the manual", "lane": "qa", "phase": "issue",
+     "calls": ["DC-01"],
+     "text": "Issue the approved manual through document control ({{sop:DC-01}}).",
+     "basis": ["Q10-1.8", "EU-CH1-1.7"]},
+    {"id": "qm.communicate", "kind": "task", "label": "Communicate the policy", "lane": "qa", "phase": "issue",
+     "text": "Communicate the policy and the objectives to all staff, and train them on any change ({{sop:PE-01}}).",
+     "records": ["Training records"], "basis": ["Q10-2.2-cd", "Q10-2.3"]},
+    {"id": "qm.end", "kind": "end", "label": "Manual current", "lane": "qa", "phase": "issue",
+     "text": "The manual is current and the policy is known", "basis": ["Q10-2.2-cd"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "qm.start", "to": "qm.review", "kind": "sequence"},
+    {"id": "e02", "from": "qm.review", "to": "qm.approve", "kind": "sequence"},
+    {"id": "e03", "from": "qm.approve", "to": "qm.issue", "kind": "outcome", "outcome": "yes"},
+    {"id": "e04", "from": "qm.approve", "to": "qm.review", "kind": "rework", "outcome": "no", "label": "Revise"},
+    {"id": "e05", "from": "qm.issue", "to": "qm.communicate", "kind": "sequence"},
+    {"id": "e06", "from": "qm.communicate", "to": "qm.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

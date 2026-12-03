@@ -1,0 +1,100 @@
+# Analytical method validation, verification and transfer (taxonomy LB-02), knowledge pack v0.1.0.
+# Every block names its basis (requirement IDs from requirements/method-validation.yaml, or a class).
+
+id: LB-02
+title: Analytical method validation, verification and transfer
+archetype: L
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How analytical methods are shown to be fit for their purpose: developed against an analytical target
+  profile, validated or verified under a protocol, transferred between laboratories, and revalidated when
+  they change.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, method-validation]
+rules: [method-validation]
+requirements: [method-validation]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} shows that each analytical method it uses is fit for its
+          intended purpose, and keeps it so through transfers and changes.
+        basis: [Q2-objective, EU-CH6-6.15, CFR-211.165e]
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to the analytical methods used to test materials and products at {{sites}}:
+          their development, validation, verification, transfer and revalidation.
+        basis: [P]
+  - id: terms
+    title: Definitions, acronyms and related documents
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: ATP, meaning: Analytical target profile, when: {eq: [answers.develops_methods, true]}}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QC, meaning: Quality control}
+      - {term: SOP, meaning: Standard operating procedure}
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+  - id: general
+    title: General requirements
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+  - id: routes
+    parent: general
+    title: Validation, verification and transfer
+    blocks:
+      - p: >-
+          A method {{client}} develops is developed against an analytical target profile that documents the
+          performance it must achieve.
+        when: {eq: [answers.develops_methods, true]}
+        basis: [Q14-atp]
+      - p: >-
+          A new or significantly changed method is validated. A compendial or other established method that
+          {{client}} did not validate is verified as suitable under the actual conditions of use. A method moved
+          from another laboratory is transferred under a protocol. Each study follows an approved protocol that
+          states the intended purpose, the performance characteristics and their acceptance criteria.
+        basis: [Q2-protocol, EU-CH6-6.15, CFR-211.194a2, EU-CH6-6.38, CFR-211.165e]
+      - p: >-
+          Before a transfer, the transferring laboratory confirms that the method is the one in the marketing
+          authorisation or technical dossier. Deviations from a protocol are investigated before the study is
+          closed.
+        when: {includes_any: [answers.markets, [EU, GB]]}
+        basis: [EU-CH6-6.37, EU-CH6-6.40]
+      - p: >-
+          A change to a validated method goes through change control ({{sop:EV-04}}), with partial or full
+          revalidation where needed, and the records show the reason for the change and that the changed method
+          is at least as accurate and reliable.
+        basis: [Q2-revalidation, CFR-211.194b]
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Analysts are trained in a method before they use it for GMP testing.
+        basis: [P]
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+  - id: history
+    title: History of changes
+    generate: history

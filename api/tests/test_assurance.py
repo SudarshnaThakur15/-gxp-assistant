@@ -142,7 +142,8 @@ def test_tier_and_release_table():
     spec = hit(code="SPEC-ALD-001", doc_type="specification", text="| Protein concentration | 95 – 105 mg/mL |")
     approval = hit(code="SOP-QA-020", text="require approval by the Production Manager, QA and the client")
     assert tier("What is the protein spec?", SCREEN_OK, [spec], []) == ("T1", [])
-    t, reasons = tier("Who approves MBR changes?", SCREEN_OK, [approval], [])
+    assert tier("Who approves MBR changes?", SCREEN_OK, [approval], []) == ("T1", [])  # a lookup
+    t, reasons = tier("Can we make our MBR change before the client approves it?", SCREEN_OK, [approval], [])
     assert t == "T2" and reasons[0].startswith("R-HUMAN")
     assert tier("Have we had filter failures before?", SCREEN_OK, [spec], [])[0] == "T2"
     assert tier("x", {"refused": True, "rules": [{"rule": "S1", "title": "t"}]}, [], [])[0] == "T3"
@@ -383,5 +384,64 @@ def test_human_action_reads_the_quote_not_the_whole_section():
     pointer = {"c1": ["Deviations are investigated under this SOP, including out-of-specification results."]}
     action = {"c1": ["QA approves the investigation report."]}
     assert tier("Which SOP applies to investigating an OOS result?", SCREEN_OK, [sop], [], pointer) == ("T1", [])
-    t, reasons = tier("Who approves the investigation report?", SCREEN_OK, [sop], [], action)
+    assert tier("Who approves the investigation report?", SCREEN_OK, [sop], [], action) == ("T1", [])
+    t, reasons = tier("Who approves this investigation report?", SCREEN_OK, [sop], [], action)
     assert t == "T2" and reasons[0].startswith("R-HUMAN")
+
+
+# --- R-HUMAN holds only a procedure applied to a specific case; V12 keeps every person in -----
+
+CHANGE_SOP = hit(code="SOP-QA-160", section="5.3 Approval",
+                 text="QA approves the change before implementation. "
+                      "Changes affecting certification also need the QP's approval.")
+CHANGE_QUOTE = "Changes affecting certification also need the QP's approval."
+IMPORT_SOP = hit(code="SOP-QP-010", section="4 Choosing the import route",
+                 text="From an approved country (EU and EEA countries, MHRA-IMP-COUNTRIES §3): "
+                      "a batch already certified by a QP in that country is not recertified.")
+
+
+@pytest.mark.parametrize("question", [
+    "Who must approve a change that affects certification?",
+    "How quickly must the QP be told about a deviation that affects a batch awaiting certification?",
+    "Do IMPs already certified by a QP in an approved country need to be recertified in Great Britain?",
+])
+def test_looking_up_who_acts_is_released(question):
+    quotes = {"c1": [CHANGE_QUOTE]}
+    assert tier(question, SCREEN_OK, [CHANGE_SOP], [], quotes) == ("T1", [])
+    assert tier(question, SCREEN_OK, [IMPORT_SOP], [])[0] == "T1"
+
+
+@pytest.mark.parametrize("question", [
+    "Does change CC-2026-014 need the QP's approval?",
+    "Can we implement this change before the QP approves it?",
+    "Do I need QP approval for my change?",
+    "Does batch BLF-26-004 need QP approval for the label change?",
+    "Our deviation affects a batch awaiting certification. Must the QP be told?",
+])
+def test_applying_a_procedure_to_a_case_is_held(question):
+    t, reasons = tier(question, SCREEN_OK, [CHANGE_SOP], [], {"c1": [CHANGE_QUOTE]})
+    assert t == "T2" and any(r.startswith("R-HUMAN") for r in reasons), reasons
+
+
+def test_a_claim_may_not_drop_the_other_approver():
+    question = "Who must approve a change that affects certification?"
+    partial = draft(("The QP must approve a change that affects certification.", "c1", CHANGE_QUOTE))
+    checks, _, _ = validate(question, partial, [CHANGE_SOP], {1: True}, {})
+    assert check(checks, "V12").status == "fail" and check(checks, "V12").severity == "review"
+    t, reasons = tier(question, SCREEN_OK, [CHANGE_SOP], checks, {"c1": [CHANGE_QUOTE]})
+    assert t == "T2" and reasons == ["V12: A claim that a person must act names everyone its quote involves"]
+
+    for complete in ("A change affecting certification needs approval by QA and the QP.",
+                     "Changes affecting certification also need the QP's approval."):
+        checks, _, _ = validate(question, draft((complete, "c1", CHANGE_QUOTE)), [CHANGE_SOP], {1: True}, {})
+        assert check(checks, "V12").status == "pass", complete
+        assert tier(question, SCREEN_OK, [CHANGE_SOP], checks, {"c1": [CHANGE_QUOTE]}) == ("T1", [])
+
+
+def test_v12_ignores_quotes_without_a_person_acting():
+    spec = hit(code="SPEC-ALD-001", doc_type="specification",
+               text="The label also shows the storage temperature of 2-8 °C.")
+    checks, _, _ = validate("What does the label show?",
+                            draft(("The label shows the storage temperature of 2-8 °C.", "c1",
+                                   "The label also shows the storage temperature of 2-8 °C.")), [spec], {1: True}, {})
+    assert check(checks, "V12").status == "pass"

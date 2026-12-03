@@ -1,0 +1,29 @@
+{
+  "schema": "gxp.procedure/v1", "id": "FE-03.maintenance", "version": "0.1.0", "sop_type": "FE-03",
+  "title": "Preventive maintenance",
+  "note": "The periodic programme archetype (P): planned or corrective work order, GMP impact check, do the work, record, clean and hand back.",
+  "lanes": [
+    {"id": "eng", "role": "R-ENG", "duties": "Plans and carries out maintenance and records it.", "basis": ["CFR-211.67b-maint", "CFR-211.182-maint"]},
+    {"id": "prod", "role": "R-PROD", "duties": "Makes equipment available, checks it after maintenance and returns it to use.", "basis": ["CFR-211.67a"]}
+  ],
+  "phases": [{"id": "plan", "title": "Planning"}, {"id": "work", "title": "Work and return to use"}],
+  "nodes": [
+    {"id": "m.start", "kind": "start", "label": "Maintenance due", "lane": "eng", "phase": "plan", "text": "Planned maintenance falls due, or equipment needs repair", "basis": ["CFR-211.67a"]},
+    {"id": "m.plan", "kind": "task", "label": "Raise the work order", "lane": "eng", "phase": "plan", "text": "Raise the work order in {{maint_system}}, and decide with Production when the equipment can be released for the work.", "records": ["Work order"], "basis": ["CFR-211.67b-maint"]},
+    {"id": "m.impact", "kind": "decision", "label": "GMP impact?", "lane": "eng", "phase": "plan", "text": "Decide whether the work changes the equipment's qualified state or has an impact on product.", "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "No"}], "basis": ["ANX15-4.1-maint"]},
+    {"id": "m.change", "kind": "subprocess", "label": "Change control", "lane": "eng", "phase": "plan", "calls": ["EV-04"], "text": "Raise a change control for the work, with any requalification it needs ({{sop:EV-04}}).", "basis": ["ANX15-4.1-maint"]},
+    {"id": "m.do", "kind": "task", "label": "Do and record the work", "lane": "eng", "phase": "work", "text": "Carry out the work, and record it on the work order and in the equipment log.", "records": ["Completed work order", "Equipment log entry"], "basis": ["CFR-211.182-maint", "EU-CH4-4.29-maint"]},
+    {"id": "m.handback", "kind": "task", "label": "Check and return to use", "lane": "prod", "phase": "work", "text": "Check the area and the equipment, have them cleaned as their procedure requires ({{sop:FE-04}}), and return the equipment to use as {{ref:section.rules}} sets.", "records": ["Return to use"], "basis": ["CFR-211.67a", "C"]},
+    {"id": "m.end", "kind": "end", "label": "Back in use", "lane": "prod", "phase": "work", "text": "The equipment is back in use", "basis": ["CFR-211.67a"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "m.start", "to": "m.plan", "kind": "sequence"},
+    {"id": "e02", "from": "m.plan", "to": "m.impact", "kind": "sequence"},
+    {"id": "e03", "from": "m.impact", "to": "m.change", "kind": "outcome", "outcome": "yes"},
+    {"id": "e04", "from": "m.impact", "to": "m.do", "kind": "outcome", "outcome": "no"},
+    {"id": "e05", "from": "m.change", "to": "m.do", "kind": "sequence"},
+    {"id": "e06", "from": "m.do", "to": "m.handback", "kind": "sequence"},
+    {"id": "e07", "from": "m.handback", "to": "m.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

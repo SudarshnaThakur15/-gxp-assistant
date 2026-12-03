@@ -1,0 +1,97 @@
+# Equipment cleaning and cleaning validation (taxonomy FE-04), knowledge pack v0.1.0.
+id: FE-04
+title: Equipment cleaning and cleaning validation
+archetype: L
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How product contact equipment is cleaned by written methods, how each cleaning method is validated against
+  limits based on toxicological evaluation, how routine cleaning is verified and recorded, and how hold
+  times are set.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, cleaning]
+rules: [cleaning]
+requirements: [cleaning]
+procedure: procedure.json
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} cleans product contact equipment and proves that each cleaning
+          method works, so that no product, cleaning agent or microbial residue carries over to the next batch.
+        basis: [ANX15-10.1, CFR-211.67a-clean]
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to product contact equipment and utensils at {{sites}}. Limits for shared
+          facilities are set through {{sop:PR-03}}.
+        basis: [P]
+  - id: terms
+    title: Definitions, acronyms and related documents
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+  - id: general
+    title: General requirements
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+  - id: cleaning
+    parent: general
+    title: Cleaning methods and records
+    blocks:
+      - p: >-
+          Each item is cleaned at set intervals by a written method that describes the equipment, materials,
+          disassembly and reassembly in enough detail. Each clean is recorded in the equipment log. Routine
+          cleaning of a validated method is verified {{verification}}.
+        basis: [CFR-211.67a-clean, CFR-211.67b3, CFR-211.182-clean, C]
+  - id: validation
+    parent: general
+    title: Cleaning validation
+    blocks:
+      - p: >-
+          Each cleaning method for product contact equipment is validated, using the worst case of the variable
+          factors. Residue limits are based on a toxicological evaluation, justified in a risk assessment
+          ({{sop:QS-03}}), and set for cleaning agents too. Dirty and clean hold times are defined.
+        basis: [ANX15-10.1, ANX15-10.5, ANX15-10.6, ANX15-10.8]
+      - p: >-
+          The protocol sets the sampling locations and their rationale, and the sampling methods are shown to
+          recover residues from every product contact material. Visual cleanliness is one criterion, never the
+          only one, and cleaning is not repeated until residues pass. The method is performed enough times,
+          set by risk, to prove it.
+        basis: [ANX15-10.11-12, ANX15-10.2, ANX15-10.13]
+      - p: >-
+          Manual cleaning is re-confirmed at a justified frequency.
+        when: {eq: [answers.manual_cleaning, true]}
+        basis: [ANX15-10.15]
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Operators are trained in each cleaning method they use before they clean equipment unsupervised.
+        basis: [P]
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+  - id: history
+    title: History of changes
+    generate: history

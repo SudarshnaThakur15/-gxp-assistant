@@ -1,0 +1,44 @@
+# Questions for reference and retention samples (LB-05). Defaults are labelled with their class of
+# evidence and are NOT validated by a subject matter expert.
+
+questions:
+  - id: sample_store
+    layer: L4
+    group: Systems
+    text: Where are reference and retention samples stored and logged?
+    type: text
+    required: true
+    default: {value: the secure sample store and its sample log, class: C, mode: apply}
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      EV-06: Complaints
+      MA-04: Rejected material and destruction
+      AU-03: Outsourced activities and quality agreements
+    profile: sop_index
+    required: false
+
+  - id: inspection
+    layer: L6
+    group: Retention samples
+    text: Are retention samples inspected visually during storage?
+    type: choice
+    options:
+      annual: yes, once a year, with the results recorded
+      none: no, they are kept sealed unless needed for an investigation
+    policy: true
+    required: true
+    default: {value: annual, class: P, note: Common practice for detecting deterioration of the marketed pack.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long is the sample log kept?
+    type: text
+    required: true
+    default: {value: "For at least as long as the samples it records, as set in the client's record retention procedure.", class: C, mode: apply}

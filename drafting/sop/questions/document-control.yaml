@@ -1,0 +1,127 @@
+# Questions for the document control SOP (DC-01): its document system (L4), the procedures it hands
+# over to (L3) and its own questions (L6).
+#
+# No regulation prescribes the document types, numbering, approvers or review intervals below. The
+# defaults are labelled industry practice (P), are NOT validated by a subject matter expert, and
+# policy defaults are only offered: the client must accept or replace each one.
+
+questions:
+  - id: dms_system
+    layer: L4
+    group: Systems
+    text: Where are controlled documents kept and issued?
+    help: Named in the procedure steps that issue and withdraw documents.
+    type: text
+    profile: systems.documents
+    required: true
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      EV-04: Change control
+      PE-01: Training
+      DC-02: Good documentation practice
+      DC-03: Record retention, archiving and destruction
+      DC-04: Control of blank forms and templates
+    profile: sop_index
+    required: false
+
+  - id: doc_types
+    layer: L6
+    group: Document types
+    text: Which types of controlled document does the client use, who approves each, and how often is each reviewed?
+    type: table
+    columns:
+      - {key: type, label: Document type, type: text}
+      - {key: purpose, label: What it contains, type: text}
+      - {key: approved_by, label: Approved by, type: text}
+      - {key: review, label: Reviewed at least, type: text}
+    min_rows: 2
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Industry practice, not SME-validated. Replace with the client's own document hierarchy.
+      value:
+        - {type: Policy, purpose: "The quality manual and the policies that set the client's commitments.", approved_by: Head of Quality, review: Every 3 years}
+        - {type: Standard operating procedure, purpose: "How an activity is carried out and by whom.", approved_by: The owning department head and QA, review: Every 3 years}
+        - {type: Work instruction, purpose: "Detailed steps for one task, under an SOP.", approved_by: The owning department head and QA, review: Every 3 years}
+        - {type: Form or template, purpose: "The layout in which data are recorded, issued with its parent document.", approved_by: QA, review: With its parent document}
+
+  - id: numbering
+    layer: L6
+    group: Identification
+    text: How are documents numbered and versioned?
+    type: text
+    policy: true
+    required: true
+    default:
+      class: P
+      note: A common convention; use the client's own.
+      value: >-
+        Each document has a unique number made of a type prefix, a department code and a sequence
+        number, for example SOP-QA-001. Each approved version gets the next whole number; drafts are
+        never issued for use.
+
+  - id: reviewers
+    layer: L6
+    group: Review and approval
+    text: Who reviews a new or revised document before approval?
+    type: text
+    required: true
+    default:
+      class: P
+      mode: apply
+      value: the owning department, every department that must follow the document, and QA
+
+  - id: training_method
+    layer: L6
+    group: Training
+    text: How are people trained on a new or revised document?
+    type: choice
+    options:
+      read: by reading the document and confirming they understand it
+      by_risk: "by a method set for each document by its risk: reading, instruction or an assessment"
+    policy: true
+    required: true
+    default: {value: by_risk, class: P, note: Common practice; reading alone suits low-risk changes only.}
+
+  - id: effective_date
+    layer: L6
+    group: Training
+    text: How is the effective date set?
+    type: choice
+    options:
+      after_training: when QA approves the document, leaving enough time to train everyone who follows it
+      fixed_period: a fixed period after approval, set in the client's training procedure
+    policy: true
+    required: true
+    default: {value: after_training, class: P, note: Common practice.}
+
+  - id: copies
+    layer: L6
+    group: Distribution
+    text: How are documents made available where they are used?
+    type: choice
+    options:
+      electronic: >-
+        documents are read in the document system; a printed copy is for reference only and is marked
+        as uncontrolled
+      issued: >-
+        document control issues numbered controlled copies to the places where they are used and
+        retrieves them when a new version takes effect
+    policy: true
+    required: true
+    default: {value: issued, class: P, note: Common practice where documents are used on the shop floor or in the laboratory.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are document control records and superseded documents kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

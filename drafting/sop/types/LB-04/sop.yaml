@@ -1,0 +1,99 @@
+# Stability programme (taxonomy LB-04), knowledge pack v0.1.0. Every block names its basis
+# (requirement IDs from requirements/stability.yaml, or a class).
+
+id: LB-04
+title: Stability programme
+archetype: P
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How the stability of each product is monitored over its shelf life: the written protocol, the batches
+  placed on study each year and after significant changes, testing at each time point, investigation of
+  out-of-specification results and adverse trends, reporting to the authorities, and periodic review.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, stability]
+rules: [stability]
+requirements: [stability]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} monitors the stability of its products over their shelf life,
+          so that each product remains within its specifications under its labelled storage conditions and its
+          shelf life stays supported by data.
+        basis: [Q1-purpose, EU-CH6-6.26-27, CFR-211.166a]
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to the stability programme for products made or released by {{client}} at
+          {{sites}}, including studies placed at contract laboratories under a written agreement.
+        basis: [EU-CH6-6.34, P]
+  - id: terms
+    title: Definitions, acronyms and related documents
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: OOS, meaning: Out of specification}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QC, meaning: Quality control}
+      - {term: QP, meaning: Qualified Person, when: {includes_any: [answers.markets, [EU, GB]]}}
+      - {term: SOP, meaning: Standard operating procedure}
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+  - id: general
+    title: General requirements
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+  - id: programme
+    parent: general
+    title: The programme
+    blocks:
+      - p: >-
+          Each product's stability is described in a written protocol that runs to the end of its shelf life and
+          sets the batches, tests, methods, acceptance criteria, container closure, time points and storage
+          conditions. Testing uses specific, reliable methods on the product in its marketed container closure.
+        basis: [EU-CH6-6.29, EU-CH6-6.30, CFR-211.166a4, CFR-211.166a]
+      - p: >-
+          At least one batch a year of each strength and primary pack is placed on study, unless none is made,
+          and a batch is added after any significant change or significant deviation to the process or pack.
+        basis: [EU-CH6-6.32, EU-CH6-6.33]
+      - p: >-
+          Out-of-specification results and significant atypical trends are investigated ({{sop:EV-05}}). A
+          confirmed result or significant negative trend that affects batches on the market is reported to the
+          competent authorities ({{sop:EV-08}}) and its impact on those batches assessed ({{sop:EV-07}}).
+        basis: [EU-CH6-6.35]
+      - p: >-
+          Results go to key personnel, including the Qualified Person. A summary of all the data, with interim
+          conclusions, is kept and reviewed periodically, including in the product quality review
+          ({{sop:QS-04}}).
+        basis: [EU-CH6-6.34, EU-CH6-6.36]
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: The people who plan, pull, test or evaluate stability samples are trained in this procedure.
+        basis: [P]
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+  - id: history
+    title: History of changes
+    generate: history

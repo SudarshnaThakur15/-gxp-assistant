@@ -1,0 +1,95 @@
+# Telling the MAH about supply constraints (taxonomy PR-06), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/supply-constraints.yaml, or an evidence class).
+
+id: PR-06
+title: Telling the MAH about supply constraints
+archetype: C
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a manufacturer tells the marketing authorisation holder promptly about manufacturing constraints that
+  could abnormally restrict supply, so that the holder can tell the authorities.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- supply-constraints
+rules:
+- supply-constraints
+requirements:
+- supply-constraints
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} tells the marketing authorisation holder about manufacturing
+      constraints that could restrict supply, so that the holder can report the restriction to the authorities
+      in time.
+    basis:
+    - CH5-5.71
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to constraints at {{sites}} or at {{client}}'s suppliers, such as equipment failure,
+      material shortage, rejected batches or loss of capacity, that could restrict the supply of a product.
+    basis:
+    - CH5-5.71
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rules
+  parent: general
+  title: Rules
+  blocks:
+  - p: >-
+      A constraint that could abnormally restrict supply is reported to the marketing authorisation holder
+      {{notice_time}}, with what is known of its cause, the products and quantities affected and the expected
+      duration, and updates follow until supply is normal. Where {{client}} is itself the holder, it reports
+      to the competent authorities ({{sop:EV-08}}).
+    basis:
+    - CH5-5.71
+    - C
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: Production, supply chain and QA staff are trained in this procedure.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

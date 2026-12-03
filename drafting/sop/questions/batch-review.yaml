@@ -1,0 +1,64 @@
+# Questions for batch record review and disposition (RL-01): the procedures it hands over to (L3)
+# and its own questions (L6).
+#
+# Defaults are labelled with their class of evidence and are NOT validated by a subject matter expert.
+# How quickly records are reviewed is a policy choice: its default is only offered.
+
+questions:
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      DC-02: Good documentation practice
+      EV-01: Deviation management
+      EV-05: Out-of-specification and out-of-trend investigation
+      RL-02: QP certification and batch release
+      MA-04: Rejected material and destruction
+      AU-03: Outsourced activities and quality agreements
+    profile: sop_index
+    required: false
+
+  - id: contract_documents
+    layer: L6
+    group: Batch documentation
+    text: What does the contract manufacturer send the client for each batch?
+    type: text
+    required: true
+    visible_when: {eq: [rules.contract, true]}
+    default:
+      class: C
+      mode: apply
+      value: the executed batch record, the certificate of analysis and the deviations raised for the batch
+
+  - id: production_review
+    layer: L6
+    group: Review
+    text: Does Production review the batch record before QA does?
+    help: ICH Q7 6.71 allows production to review the records of non-critical steps; QA always reviews and approves.
+    type: bool
+    required: true
+    visible_when: {eq: [rules.own, true]}
+    default: {value: true, class: P, mode: apply}
+
+  - id: review_time
+    layer: L6
+    group: Review
+    text: How soon is a batch record reviewed by QA?
+    type: choice
+    options:
+      five: within five working days of receiving the complete record and test results
+      ten: within ten working days of receiving the complete record and test results
+    policy: true
+    required: true
+    default: {value: five, class: P, note: Common practice; set to fit the supply plan.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are batch review and disposition records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

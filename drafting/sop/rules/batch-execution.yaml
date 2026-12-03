@@ -1,0 +1,24 @@
+# Decision tables for batch record execution, line clearance, in-process controls and yields (PR-01).
+
+tables:
+- id: D-01.references
+  hit_policy: collect
+  rules:
+  - when:
+      includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    then:
+      cite:
+      - EU-GMP-CH5
+      - EU-GMP-CH4
+    basis: EU GMP 4.20 and 5.12 to 5.44
+  - when:
+      includes:
+      - answers.markets
+      - US
+    then:
+      cite:
+      - US-CFR-211
+    basis: 21 CFR 211.100 to 211.110

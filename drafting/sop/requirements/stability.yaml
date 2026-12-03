@@ -1,0 +1,102 @@
+# Requirements for the stability programme (LB-04). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+  - id: Q1-purpose
+    source: ICH-Q1
+    locator: "1.3"
+    quote: >-
+      The purpose of stability testing is to provide evidence on how the quality of a drug substance or drug
+      product varies with time under the influence of a variety of relevant environmental and physical
+      factors such as temperature, humidity, light, or agitation.
+    class: U
+  - id: EU-CH6-6.26-27
+    source: EU-GMP-CH6
+    locator: "6.26 and 6.27"
+    quote: >-
+      The purpose of the on-going stability programme is to monitor the product over its shelf life and to
+      determine that the product remains, and can be expected to remain, within specifications under the
+      labelled storage conditions.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.29
+    source: EU-GMP-CH6
+    locator: "6.29"
+    quote: >-
+      The on-going stability programme should be described in a written protocol following the general rules
+      of Chapter 4 and results formalised as a report.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.30
+    source: EU-GMP-CH6
+    locator: "6.30"
+    quote: The protocol for an on-going stability programme should extend to the end of the shelf life period
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.32
+    source: EU-GMP-CH6
+    locator: "6.32"
+    quote: >-
+      Unless otherwise justified, at least one batch per year of product manufactured in every strength and
+      every primary packaging type, if relevant, should be included in the stability programme (unless none
+      are produced during that year).
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.33
+    source: EU-GMP-CH6
+    locator: "6.33"
+    quote: >-
+      an on-going stability study should be conducted after any significant change or significant deviation
+      to the process or package.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.34
+    source: EU-GMP-CH6
+    locator: "6.34"
+    quote: >-
+      Results of on-going stability studies should be made available to key personnel and, in particular, to
+      the Qualified Person(s). Where on-going stability studies are carried out at a site other than the site
+      of manufacture of the bulk or finished product, there should be a written agreement between the parties
+      concerned.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.35
+    source: EU-GMP-CH6
+    locator: "6.35"
+    quote: >-
+      Out of specification or significant atypical trends should be investigated. Any confirmed out of
+      specification result, or significant negative trend, affecting product batches released on the market
+      should be reported to the relevant competent authorities.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.36
+    source: EU-GMP-CH6
+    locator: "6.36"
+    quote: >-
+      A summary of all the data generated, including any interim conclusions on the programme, should be
+      written and maintained. This summary should be subjected to periodic review.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: CFR-211.166a
+    source: US-CFR-211
+    locator: "211.166(a)"
+    quote: >-
+      There shall be a written testing program designed to assess the stability characteristics of drug
+      products. The results of such stability testing shall be used in determining appropriate storage
+      conditions and expiration dates.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.166a4
+    source: US-CFR-211
+    locator: "211.166(a)(1) to (4)"
+    quote: >-
+      (3) Reliable, meaningful, and specific test methods; (4) Testing of the drug product in the same
+      container-closure system as that in which the drug product is marketed;
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.194e
+    source: US-CFR-211
+    locator: "211.194(e)"
+    quote: Complete records shall be maintained of all stability testing performed in accordance with § 211.166.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

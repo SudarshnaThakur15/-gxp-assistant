@@ -1,0 +1,124 @@
+# Regulatory inspections and client audits (taxonomy QS-07, built with AU-04), knowledge pack v0.1.0.
+#
+# One pack for both: hosting an inspection by a competent authority and hosting an audit by a customer
+# or contract giver follow the same steps. Built from public regulatory texts only; most of the hosting
+# practice is industry practice (P). Every block names its basis (requirement IDs from
+# requirements/inspections.yaml, or an evidence class). Status stays `sme_review` until a subject
+# matter expert approves the pack; until then every draft carries `notice`.
+
+id: QS-07
+title: Regulatory inspections and client audits
+archetype: C
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How the client prepares for and hosts inspections by the competent authorities and audits by its
+  customers, keeps a log of what was asked and provided, tells management of the findings, responds on
+  time, and follows its commitments through to completion.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, inspections]
+rules: [inspections]
+requirements: [inspections]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} prepares for and hosts inspections by the competent
+          authorities and audits by its customers, and how it responds to their findings and keeps its
+          commitments.
+        basis: [Q10-3.2.4-inspections, CFR-211.180f, P]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: This procedure applies to every inspection of {{sites}} by a competent authority, announced or not.
+        basis: [P]
+      - p: >-
+          It also applies to audits of {{client}} by its customers and contract givers, which their agreements
+          with {{client}} permit ({{sop:AU-03}}).
+        when: {eq: [answers.client_audits, true]}
+        basis: [EU-CH7-7.17-audit, P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: FDA, meaning: US Food and Drug Administration, when: {includes: [answers.markets, US]}}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: readiness
+    parent: general
+    title: Readiness
+    blocks:
+      - p: >-
+          Records are kept so that they, or copies of them, can be made available to an inspector promptly at
+          the site where the work was done, including records that can be retrieved electronically from
+          another location.
+        when: {includes: [answers.markets, US]}
+        basis: [CFR-211.180c]
+      - p: >-
+          As a contract acceptor, {{client}} can be inspected by the competent authorities for the work it does
+          for its contract givers, and audited by them, and its staff know this.
+        when: {eq: [rules.acceptor, true]}
+        basis: [EU-CH7-7.13, EU-CH7-7.17-audit, REG1569-13-4]
+      - p: >-
+          Every request made during an inspection or audit, and every document provided, is logged in
+          {{request_log}}. A copy of each document provided is kept.
+        basis: [P]
+
+  - id: commitments
+    parent: general
+    title: Findings and commitments
+    blocks:
+      - p: >-
+          Responsible management is told of every inspection as soon as it is announced, and in writing of every
+          observation made. The written response is sent {{response_time}}. Each commitment made to an
+          authority or a customer is tracked to completion, and the results of inspections and audits and the
+          status of commitments are reported to management review ({{sop:QS-02}}).
+        basis: [Q7-2.18, CFR-211.180f, Q10-3.2.4-inspections]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: The people who host or take part in inspections and audits are trained in this procedure.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

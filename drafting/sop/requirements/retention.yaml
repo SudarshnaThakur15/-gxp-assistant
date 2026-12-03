@@ -1,0 +1,103 @@
+# Requirements for record retention, archiving and destruction (DC-03). One quote each, word for word
+# from the source (pack_check verifies every quote against the corpus copy). `class`: U universal, R
+# regime-specific.
+
+requirements:
+  # --- EU GMP Chapter 4 (EU and GB)
+  - id: EU-CH4-4.10
+    source: EU-GMP-CH4
+    locator: "4.10"
+    quote: >-
+      It should be clearly defined which record is related to each manufacturing activity and where this
+      record is located. Secure controls must be in place to ensure the integrity of the record
+      throughout the retention period and validated where appropriate.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.11-batch
+    source: EU-GMP-CH4
+    locator: "4.11"
+    quote: >-
+      Specific requirements apply to batch documentation which must be kept for one year after expiry of
+      the batch to which it relates or at least five years after certification of the batch by the
+      Qualified Person, whichever is the longer.
+    class: R
+    applies_when: {eq: [rules.batches_eu, true]}
+  - id: EU-CH4-4.11-imp
+    source: EU-GMP-CH4
+    locator: "4.11"
+    quote: >-
+      For investigational medicinal products, the batch documentation must be kept for at least five years
+      after the completion or formal discontinuation of the last clinical trial in which the batch was
+      used.
+    class: R
+    applies_when: {eq: [rules.imp_eu, true]}
+  - id: EU-CH4-4.12-business
+    source: EU-GMP-CH4
+    locator: "4.12"
+    quote: >-
+      For other types of documentation, the retention period will depend on the business activity which
+      the documentation supports.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.12-ma
+    source: EU-GMP-CH4
+    locator: "4.12"
+    quote: >-
+      Critical documentation, including raw data (for example relating to validation or stability), which
+      supports information in the Marketing Authorisation should be retained whilst the authorization
+      remains in force.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+
+  # --- EU GMP Annex 11 (EU and GB, computerised systems)
+  - id: ANX11-7.1
+    source: EU-GMP-ANX11
+    locator: "7.1"
+    quote: >-
+      Data should be secured by both physical and electronic means against damage. Stored data should be
+      checked for accessibility, readability and accuracy. Access to data should be ensured throughout the
+      retention period.
+    class: R
+    applies_when: {eq: [rules.computerised_eu, true]}
+  - id: ANX11-7.2
+    source: EU-GMP-ANX11
+    locator: "7.2"
+    quote: Regular back-ups of all relevant data should be done.
+    class: R
+    applies_when: {eq: [rules.computerised_eu, true]}
+  - id: ANX11-17
+    source: EU-GMP-ANX11
+    locator: "17"
+    quote: >-
+      If relevant changes are to be made to the system (e.g. computer equipment or programs), then the
+      ability to retrieve the data should be ensured and tested.
+    class: R
+    applies_when: {eq: [rules.computerised_eu, true]}
+
+  # --- 21 CFR 211.180 (US)
+  - id: CFR-211.180a
+    source: US-CFR-211
+    locator: "211.180(a)"
+    quote: >-
+      Any production, control, or distribution record that is required to be maintained in compliance
+      with this part and is specifically associated with a batch of a drug product shall be retained for
+      at least 1 year after the expiration date of the batch
+    class: R
+    applies_when: {eq: [rules.batches_us, true]}
+  - id: CFR-211.180c
+    source: US-CFR-211
+    locator: "211.180(c)"
+    quote: >-
+      All records required under this part, or copies of such records, shall be readily available for
+      authorized inspection during the retention period at the establishment where the activities
+      described in such records occurred.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.180d
+    source: US-CFR-211
+    locator: "211.180(d)"
+    quote: >-
+      Records required under this part may be retained either as original records or as true copies such
+      as photocopies, microfilm, microfiche, or other accurate reproductions of the original records.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

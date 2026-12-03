@@ -1,0 +1,144 @@
+# Good documentation practice SOP (taxonomy DC-02), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/gdp.yaml, or an evidence class). Placeholders as in QS-03. Status stays `sme_review`
+# until a subject matter expert approves the pack; until then every draft carries `notice`.
+
+id: DC-02
+title: Good documentation practice
+archetype: T
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How everyone at a client records GMP data: at the time, legibly and indelibly, attributable to the
+  person, with errors corrected so the original stays readable, on paper and in electronic records.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, gdp]
+rules: [gdp]
+requirements: [gdp]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how everyone at {{client}} records GMP data, so that every record is
+          attributable, legible, contemporaneous, original and accurate, and complete, consistent,
+          enduring and available for as long as it is kept.
+        basis: [MHRA-DI-6.4, MHRA-DI-3.10, EU-CH4-4.8]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}} and to every GMP record made there, on paper or
+          electronically. How documents are written and approved is covered by document control
+          ({{sop:DC-01}}).
+        basis: [EU-CH4-4.8, CFR-211.100b-time]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: definitions
+    parent: terms
+    title: Definitions
+    generate: definitions
+    terms:
+      - Data integrity
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: ALCOA, meaning: "Attributable, legible, contemporaneous, original and accurate"}
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: N/A, meaning: Not applicable}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: principles
+    parent: general
+    title: Principles
+    blocks:
+      - p: "Every record is:"
+        basis: [MHRA-DI-6.4, MHRA-DI-3.10]
+      - bullets:
+          - "attributable: it shows who made each entry and when"
+          - "legible: it can be read for as long as it is kept"
+          - "contemporaneous: it is made at the time of the activity"
+          - "original: it is the first record, or a certified true copy of it"
+          - "accurate: it shows what actually happened"
+          - "complete, consistent, enduring and available: nothing is missing, and it can be found and read until it may be destroyed"
+        basis: [MHRA-DI-6.4, MHRA-DI-3.10, P]
+
+  - id: entries
+    parent: general
+    title: Making entries
+    blocks:
+      - p: >-
+          Entries are made at the time each action is taken, so that every significant activity can be
+          traced. They are clear and legible, made with {{ink}}.
+        basis: [EU-CH4-4.8, EU-CH4-4.7, CFR-211.100b-time]
+      - p: "Dates and times are written {{date_format}}. Initials and signatures are traced to the person through {{signature_register}}."
+        basis: [MHRA-DI-6.4, P]
+      - p: "Spaces that are not used are dealt with so that nothing can be added later: {{blank_fields}}."
+        basis: [P]
+
+  - id: corrections
+    parent: general
+    title: Corrections and late entries
+    blocks:
+      - p: "To correct a wrong entry: {{correction_method}}. The original entry stays readable."
+        basis: [EU-CH4-4.9]
+      - p: "To make an entry late: {{late_entry}}. Entries are never back-dated."
+        basis: [MHRA-DI-6.4, P]
+
+  - id: electronic
+    parent: general
+    title: Electronic records
+    when: {eq: [rules.computerised, true]}
+    blocks:
+      - p: >-
+          Electronic records follow the same principles. Each person uses only their own account, the
+          system records who made or changed each entry and when, and data are saved at the time they
+          are entered, not transcribed later from notes.
+        basis: [MHRA-DI-6.4, MHRA-DI-3.10, P]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Everyone who makes GMP records is trained in this procedure before they make an entry.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

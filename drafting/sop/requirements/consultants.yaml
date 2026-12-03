@@ -1,0 +1,39 @@
+# Requirements for the use of consultants (PE-04). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+  - id: EU-CH2-2.23
+    source: EU-GMP-CH2
+    locator: "2.23"
+    quote: >-
+      Consultants should have adequate education, training, and experience, or any combination thereof, to
+      advise on the subject for which they are retained.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH2-2.23-records
+    source: EU-GMP-CH2
+    locator: "2.23"
+    quote: >-
+      Records should be maintained stating the name, address, qualifications, and type of service provided
+      by these consultants.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: CFR-211.34
+    source: US-CFR-211
+    locator: "211.34"
+    quote: >-
+      Consultants advising on the manufacture, processing, packing, or holding of drug products shall have
+      sufficient education, training, and experience, or any combination thereof, to advise on the subject
+      for which they are retained. Records shall be maintained stating the name, address, and qualifications
+      of any consultants and the type of service they provide.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: Q7-3.30
+    source: ICH-Q7
+    locator: "3.30 and 3.31"
+    quote: >-
+      Consultants advising on the manufacture and control of intermediates or APIs should have sufficient
+      education, training, and experience, or any combination thereof, to advise on the subject for which
+      they are retained.
+    class: U
+    applies_when: {eq: [rules.api, true]}

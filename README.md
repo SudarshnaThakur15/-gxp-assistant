@@ -1,8 +1,12 @@
-# GxP Knowledge Assistant (demo)
+# PQP Knowledge Assistant (demo)
 
-Governed retrieval over a dummy CDMO's approved documents: cited answers, a
-deterministic assurance layer, risk tiers, e-signature review and a
-tamper-evident audit trail.
+What the app does, in plain language, and a suggested demonstration: [docs/overview.md](docs/overview.md).
+
+Governed retrieval for PQP Group, a pharma quality consultancy that also imports investigational
+medicinal products and certifies them through its Qualified Person: cited answers, a
+deterministic assurance layer, risk tiers, e-signature review and a tamper-evident audit trail.
+PQP's clients are walled off from each other. The clients, their products and PQP's quality
+system documents are synthetic; PQP's own approved SOPs stay outside git (see Knowledge base).
 
 ```
 api/   Python FastAPI: retrieval, AI calls, assurance layer, audit trail (owns all DB access)
@@ -40,10 +44,14 @@ screen (segregation of duties), and the API enforces the same rules:
 
 | Role | Home | Can do | Sees |
 |---|---|---|---|
-| QA Analyst (Alex Morgan, Sam Rivera) | Ask: chats like ChatGPT, past chats on the left | Ask questions and follow-ups; send a "not found" question to a team | Only their own questions; a held answer once QA signs it |
-| QA Manager (Jordan Lee) | Review inbox | Ask, approve or reject held answers with an electronic signature; answer for Quality Assurance | Questions from the programmes they cover, including held drafts |
-| Team member (Priya Shah) | Team input | Answer questions sent to Quality Control, Production or Engineering | Only the requests addressed to their teams |
-| Auditor (Taylor Brooks) | Auditor console | Nothing: read-only, cannot ask or sign | Every question, draft and audit entry, automated test runs labelled |
+| Consultant (Maya Okafor: Bluefield; Ruth Calder: Kingsley) | Ask: chats like ChatGPT, past chats on the left | Ask questions and follow-ups; send a "not found" question to a team | Only their own questions and their own client's documents; a held answer once the QP reviewer signs it |
+| QP reviewer (Elena Marsh) | Review inbox | Ask, approve or reject held answers with an electronic signature; answer for Quality Assurance and QP Release | Questions from the engagements they cover, including held drafts |
+| Team member (Leo Brandt) | Team input | Answer questions sent to Commercial or Clinical Operations (e.g. pricing, which is deliberately not in the documents) | Only the requests addressed to their teams |
+| Auditor (Owen Price) | Auditor console | Nothing: read-only, cannot ask or sign | Every question, draft and audit entry, automated test runs labelled |
+
+All personas are fictional; none is a member of PQP's real team. The earlier NorthBridge CDMO
+tenant is inactive (`api/migrations/009_pqp_tenant.sql`): its personas leave the switcher and its
+documents are withdrawn, but its history stays in the append-only audit trail.
 
 Menus and headings follow the AiVACO assurance platform (Work · Evidence · Setup). Every answer
 shows a plain status line, its tier and the answer first; the proof sits in tabs: Answer ·
@@ -54,23 +62,34 @@ exact section), `/how-it-works`, `/q9` (ICH Q9 alignment with live routing count
 (regulations against company procedures and system controls, gaps listed), and for auditors
 `/audit`, `/assurance` (rules + live lab), `/trust`, `/proof`, `/sources` (connected systems),
 `/risk` (FMEA of the assistant itself), `/status`. The automated evaluation asks as dedicated test accounts
-(`test-analyst-a`, `test-analyst-b`), never as a real person.
+(`test-consultant-halcyra`, `test-consultant-ferrowmoor`), never as a real person.
 
 ## Knowledge base
 
 ```
-corpus/public/            4 official guidelines (EU GMP Annex 11, draft Annex 22, ICH Q9(R1), ICH Q10) + *.meta.yaml
-corpus/northbridge/       synthetic CDMO documents: shared/ SOPs, client-a/ Aldermoor, client-b/ Corvane
-eval/golden.yaml          16 test questions with expected citations, refusals and holdout split
+corpus/public/            13 regulations: EU GMP Annexes 1, 11, 13, 16, draft 22, Part IV (ATMP); ICH Q9(R1), Q10;
+                          MHRA IMP import and GMP guidance; 21 CFR 211. Each states its jurisdiction.
+corpus/pqp/company/       facts about PQP checked against pqpgroup.com (verified); licence details (unconfirmed)
+corpus/pqp/practice/      how comparable consultancies sell and run engagements (labelled industry practice)
+corpus/pqp/reference/     glossary
+corpus/pqp/shared/        PQP's quality system: AI-use policy and SOPs (synthetic stand-ins)
+corpus/pqp/halcyra/       client: US gene therapy sponsor, import and QP certification (synthetic)
+corpus/pqp/ferrowmoor/    client: UK sterile manufacturer, FDA 483 response (synthetic)
+corpus/pqp/internal/      PQP's real approved SOPs: gitignored, restricted, never ingested by default
+eval/golden.yaml          24 test questions with expected citations, refusals and holdout split
 ```
 
-Every Markdown document carries its metadata (code, version, status, client, …) in a YAML
-header. Sources and licences for the public guidelines are in `corpus/SOURCES.md`.
+Every document carries its metadata (code, version, status, client, …) in a YAML header or a
+`*.meta.yaml` beside it, and every PQP document states how far it can be trusted (`confidence`):
+`verified` needs a source URL, `unconfirmed` and `industry_practice` carry a label that every
+answer citing them must show, `synthetic` carries a banner. Sources and licences are in
+`corpus/SOURCES.md`.
 
-A third source type shows how real client documents arrive: `northbridge/dms-export/` holds
-unmodified Word files plus a `dms_export.csv` (shaped like a Veeva/MasterControl export) and a
-`mapping.yaml` that maps its columns onto our fields. A record with missing metadata (here,
-SOP-WH-090 has no status) is **rejected at ingestion and logged**, never guessed at.
+PQP's real documents (`corpus/pqp/internal/`) are protected at every step: the folder is
+gitignored and a test fails if anything in it is tracked; documents there must be
+`confidentiality: restricted`; the parser refuses them and ingestion leaves them out unless run
+with `--include-restricted` (use that only against a database the hosted demo does not use, as
+retrieved passages are sent to the AI provider).
 
 ```bash
 cd api
@@ -127,10 +146,10 @@ entries without a `review` entry, and each decision is a new audit entry.
 
 ```bash
 cd api
-uv run python -m app.review_cli set-password qa-manager    # hidden prompt
-uv run python -m app.review_cli queue qa-manager
-uv run python -m app.review_cli sign 72 --as qa-manager --approve
-uv run python -m app.review_cli status 72 --as qa-analyst-a
+uv run python -m app.review_cli set-password qp-reviewer    # hidden prompt
+uv run python -m app.review_cli queue qp-reviewer
+uv run python -m app.review_cli sign 72 --as qp-reviewer --approve
+uv run python -m app.review_cli status 72 --as consultant-halcyra
 ```
 
 API: `GET /reviews?persona=` (queue, signers only), `POST /reviews/{seq}`

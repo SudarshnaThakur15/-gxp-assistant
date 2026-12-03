@@ -1,0 +1,147 @@
+# Canonical roles. Packs refer only to these; each client maps them to its own titles (question
+# `roles`). One client title may hold several roles. `basis` names the requirement that defines the
+# role where one exists; the rest are industry practice (P).
+
+roles:
+  R-INIT:
+    name: Initiator
+    description: >-
+      Any trained person who raises a quality record: identifies a need for quality risk management,
+      discovers a deviation, or proposes a change.
+    basis: [P]
+  R-DM:
+    name: Decision maker
+    description: >-
+      Person(s) with the competence and authority to make appropriate and timely quality risk
+      management decisions.
+    basis: [Q9R1-7-decision-maker, Q9R1-4.1-decision-makers]
+  R-QRMLEAD:
+    name: QRM lead
+    description: Leads a quality risk management activity and, for higher formality, facilitates it.
+    basis: [Q9R1-4.2-leader]
+  R-QRMTEAM:
+    name: Risk assessment team
+    description: Experts from the areas concerned, with people who know the risk management process.
+    basis: [Q9R1-4.1-team]
+  R-QA:
+    name: Quality assurance
+    description: Staff of the quality unit.
+    basis: [P]
+  R-AREA:
+    name: Area manager
+    description: Manager of the area or function where an event occurred, accountable for containment there.
+    basis: [P]
+  R-INV:
+    name: Investigator
+    description: >-
+      A person with the training and knowledge of the process concerned who leads an investigation and
+      its root cause analysis.
+    basis: [P]
+  R-QP:
+    name: Qualified Person
+    description: The Qualified Person who certifies batches before release (EU GMP Annex 16).
+    basis: [P]
+  R-CAPAOWNER:
+    name: CAPA owner
+    description: The person accountable for planning a CAPA, completing its actions and checking their effectiveness.
+    basis: [P]
+  R-CHGOWNER:
+    name: Change owner
+    description: The person accountable for a change, from its proposal to the evaluation of its effectiveness.
+    basis: [P]
+  R-ASSESSOR:
+    name: Impact assessors
+    description: Experts from each area a change may affect, who assess its impact on their area.
+    basis: [Q10-3.2.3-experts]
+  R-RA:
+    name: Regulatory affairs
+    description: Decides whether a change needs a regulatory notification or approval, and prepares submissions.
+    basis: [Q10-3.2.3-filing]
+  R-CCB:
+    name: Change control board
+    description: A cross-functional group, chaired by QA, that approves the changes whose category needs it.
+    basis: [P]
+  R-AUTHOR:
+    name: Author
+    description: Drafts and revises a document; usually a subject matter expert from the department that owns it.
+    basis: [P]
+  R-REVIEWER:
+    name: Reviewers
+    description: People from the departments that own, follow or are affected by a document.
+    basis: [P]
+  R-DOCCTRL:
+    name: Document control
+    description: Numbers, issues, distributes and withdraws controlled documents, and keeps the document inventory.
+    basis: [P]
+  R-DOER:
+    name: Person carrying out the activity
+    description: Anyone who carries out a GMP activity and records it.
+    basis: [P]
+  R-VERIFIER:
+    name: Verifier
+    description: A second trained person who checks an entry where a record requires it.
+    basis: [P]
+  R-TRAINER:
+    name: Trainer
+    description: A person who knows the subject and is approved to train others in it.
+    basis: [P]
+  R-MGMT:
+    name: Senior management
+    description: The most senior managers of the company, accountable for the quality system and its resources.
+    basis: [P]
+  R-DIOWNER:
+    name: Data governance owner
+    description: The person who runs the data governance programme on behalf of senior management.
+    basis: [P]
+  R-SYSOWNER:
+    name: Process or system owner
+    description: The person responsible for a process or computerised system and the data it creates.
+    basis: [P]
+  R-CMPHANDLER:
+    name: Complaint handler
+    description: Receives complaints and records them with all their original details.
+    basis: [P]
+  R-RECALL:
+    name: Recall team
+    description: The people who decide on and direct a recall, with a deputy for each, reachable at any time.
+    basis: [P]
+  R-DIST:
+    name: Distribution
+    description: Notifies consignees from the distribution records and receives returned stock.
+    basis: [P]
+  R-AUDITOR:
+    name: Self-inspector
+    description: A trained, designated person who inspects areas independent of their own work.
+    basis: [P]
+  R-PROD:
+    name: Production
+    description: Staff of the production department, who make each batch and review its record first.
+    basis: [P]
+  R-QC:
+    name: Quality Control
+    description: The quality control laboratory and its head, independent of production.
+    basis: [P]
+  R-ENG:
+    name: Engineering
+    description: The people who install, calibrate and maintain equipment, facilities and utilities.
+    basis: [P]
+  R-VAL:
+    name: Validation
+    description: The people who plan and carry out qualification and validation.
+    basis: [P]
+  R-RP:
+    name: Responsible Person (GDP)
+    description: The person named on a wholesale distribution authorisation as responsible for GDP (EU GDP 2.2).
+    basis: [P]
+  R-OUTOWNER:
+    name: Business owner
+    description: The person responsible for an outsourced activity and the day-to-day contact with the contract acceptor.
+    basis: [P]
+  R-PURCH:
+    name: Purchasing
+    description: Requests the approval of new suppliers and buys only from approved ones.
+    basis: [P]
+  R-ARCHIVIST:
+    name: Archivist
+    description: Manages the archive of GMP records, paper and electronic.
+    basis: [P]

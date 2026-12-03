@@ -1,0 +1,149 @@
+# Quality manual and quality policy (taxonomy QS-01), knowledge pack v0.1.0.
+#
+# A policy document rather than an SOP: the draft is the client's quality manual (its quality policy,
+# the scope of its quality system, its processes mapped to its own procedures, management
+# responsibilities and objectives), with a short procedure for keeping it current. Every block names its
+# basis (requirement IDs from requirements/quality-manual.yaml, or an evidence class). Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries `notice`.
+
+id: QS-01
+title: Quality manual and quality policy
+archetype: G
+version: "0.1.0"
+status: sme_review
+summary: >-
+  The client's quality manual: its quality policy, the scope of its pharmaceutical quality system, the
+  quality system processes and the procedures that carry them out, management responsibilities, quality
+  objectives, and how the manual and the policy are kept current and communicated.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, quality-manual]
+rules: [quality-manual]
+requirements: [quality-manual]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This manual describes {{client}}'s pharmaceutical quality system: its quality policy, its scope, the
+          processes that make it up and the procedures that carry them out, and the responsibilities of
+          management.
+        basis: [Q10-1.8, EU-CH1-1.7, GDP-1.2]
+
+  - id: policy
+    title: Quality policy
+    blocks:
+      - p: "{{quality_policy}}"
+        basis: [Q10-2.2, EU-CH2-2.4, C]
+      - p: >-
+          The policy is set by senior management, communicated to every member of staff, and checked for
+          understanding through training ({{sop:PE-01}}).
+        basis: [Q10-2.2-cd]
+
+  - id: scope
+    title: Scope of the quality system
+    blocks:
+      - p: "The quality system covers {{sites}} and these activities:"
+        basis: [Q10-1.8-ab]
+      - bullets: {from: org_types}
+        basis: [Q10-1.8-ab, C]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: GDP, meaning: Good distribution practice, when: {eq: [rules.gdp, true]}}
+      - {term: GMP, meaning: Good manufacturing practice, when: {eq: [rules.gmp, true]}}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QP, meaning: Qualified Person, when: {eq: [rules.eu_gb, true]}}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: The quality system
+
+  - id: processes
+    parent: general
+    title: Quality system processes
+    blocks:
+      - p: >-
+          The processes of the quality system and the procedures that carry them out are listed below. Each
+          process hands work to the others as its procedure describes: events lead to CAPA and change control,
+          and every process reports to management review.
+        basis: [Q10-1.8-c]
+      - table:
+          id: processes
+          caption: Quality system processes and their procedures
+          header: [Process, Procedure]
+          rows:
+            - cells: [Management review, "{{sop:QS-02}}"]
+            - cells: [Quality risk management, "{{sop:QS-03}}"]
+            - cells: [Document control, "{{sop:DC-01}}"]
+            - cells: [Data governance and data integrity, "{{sop:QS-08}}"]
+            - cells: [Organisation and responsibilities, "{{sop:PE-02}}"]
+            - cells: [Training, "{{sop:PE-01}}"]
+            - cells: [Deviations and investigations, "{{sop:EV-01}}"]
+            - cells: [Corrective and preventive action, "{{sop:EV-03}}"]
+            - cells: [Change control, "{{sop:EV-04}}"]
+            - cells: [Complaints, "{{sop:EV-06}}"]
+            - cells: [Quality defects and recall, "{{sop:EV-07}}"]
+            - cells: [Self-inspection, "{{sop:AU-01}}"]
+            - cells: [Suppliers, "{{sop:AU-02}}"]
+            - cells: [Outsourced activities, "{{sop:AU-03}}"]
+            - cells: [Batch record review and disposition, "{{sop:RL-01}}"]
+              when: {eq: [rules.maker, true]}
+            - cells: [Product quality review, "{{sop:QS-04}}"]
+              when: {eq: [rules.maker, true]}
+            - cells: [QP certification and batch release, "{{sop:RL-02}}"]
+              when: {eq: [rules.eu_gb, true]}
+        basis: [Q10-1.8-c, EU-CH1-1.7, GDP-1.2]
+
+  - id: management
+    parent: general
+    title: Management responsibilities
+    blocks:
+      - p: >-
+          Senior management has the ultimate responsibility for an effective quality system: it defines,
+          communicates and puts in place roles, responsibilities and authorities ({{sop:PE-02}}), provides the
+          resources, and reviews the system's performance at management review ({{sop:QS-02}}).
+        basis: [Q10-1.8-d, Q10-2.1a, EU-CH2-2.4, EU-CH1-1.7]
+      - p: >-
+          The responsibilities and procedures of the quality unit are in writing, and they are followed.
+        when: {includes: [answers.markets, US]}
+        basis: [CFR-211.22d]
+
+  - id: objectives
+    parent: general
+    title: Quality objectives
+    blocks:
+      - p: >-
+          Quality objectives that put the policy into practice are {{objectives}}. They are communicated to the
+          people who work towards them.
+        basis: [Q10-2.3, Q10-2.3e]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: procedure
+    title: Keeping the manual current
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

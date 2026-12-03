@@ -1,0 +1,24 @@
+# Decision tables for the document control SOP (DC-01). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH4, EU-GMP-CH1]}
+        basis: EU GMP 4.1 to 4.6 and 4.32, and 1.8 (v); MHRA applies the EU GMP Guide in Great Britain
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211], set: {us: true}}
+        basis: 21 CFR 211.22(c) and (d), 211.25(a) and 211.100(a)
+
+  - id: D-07.computerised
+    hit_policy: first
+    rules:
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.computerised_systems, true]}]}
+        then: {cite: [EU-GMP-ANX11], set: {computerised: true, computerised_eu: true}}
+        basis: Annex 11 section 14 (electronic signatures)
+      - when: {eq: [answers.computerised_systems, true]}
+        then: {set: {computerised: true, computerised_eu: false}}
+        basis: Computerised systems in use; Annex 11 is cited only for EU and GB
+      - when: {}
+        then: {set: {computerised: false, computerised_eu: false}}

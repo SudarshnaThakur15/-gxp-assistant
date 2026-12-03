@@ -1,0 +1,78 @@
+# Questions for the record retention SOP (DC-03): where records are archived (L4), the procedures it
+# hands over to (L3) and its own questions (L6).
+#
+# The retention periods offered include the regulatory minimums (EU GMP 4.11 and 4.12, 21 CFR 211.180)
+# where they apply; the other periods are industry practice (P), are NOT validated by a subject matter
+# expert, and are only offered: the client must accept or replace them.
+
+questions:
+  - id: archive_system
+    layer: L4
+    group: Systems
+    text: Where are records archived?
+    type: text
+    profile: systems.archive
+    required: true
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      DC-01: Document control
+      QS-08: Data governance and data integrity
+    profile: sop_index
+    required: false
+
+  - id: retention_schedule
+    layer: L6
+    group: Retention periods
+    text: How long is each type of record kept?
+    help: Check each period against the marketing authorisations, contracts and national laws that apply.
+    type: table
+    columns:
+      - {key: record, label: Record, type: text}
+      - {key: period, label: Kept for, type: text}
+    min_rows: 2
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Includes the GMP minimums where they apply; other periods are industry practice, not SME-validated.
+      value:
+        - {record: Batch records for commercial products, period: "At least 1 year after the batch's expiry date, and at least 5 years after its certification by the QP, whichever is longer"}
+        - {record: Batch records for investigational products, period: "At least 5 years after the end of the last clinical trial in which the batch was used"}
+        - {record: "Validation and stability raw data that support a marketing authorisation", period: For as long as the authorisation is in force}
+        - {record: "Deviations, CAPAs, changes and complaints", period: "At least as long as the batch records they concern, and at least 6 years"}
+        - {record: Training records, period: "For the period of employment and 6 years after"}
+        - {record: "Superseded procedures and specifications", period: "At least as long as the longest-kept record made under them"}
+
+  - id: destruction_approval
+    layer: L6
+    group: Destruction
+    text: Who approves the destruction of records?
+    type: choice
+    options: {qa: QA, record_owner_and_qa: the record owner and QA}
+    policy: true
+    required: true
+    default: {value: record_owner_and_qa, class: P, note: Common practice.}
+
+  - id: archive_check
+    layer: L6
+    group: Archive
+    text: How often are archived records checked?
+    type: choice
+    options: {annual: every year, two_years: every two years}
+    policy: true
+    required: true
+    default: {value: annual, class: P, note: Common practice; a sample of paper and electronic records.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are archive and destruction records kept?
+    type: text
+    required: true
+    default: {value: "permanently", class: P, mode: apply}

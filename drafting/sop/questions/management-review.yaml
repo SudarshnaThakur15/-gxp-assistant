@@ -1,0 +1,77 @@
+# Questions for the management review SOP (QS-02): where its records are kept (L4), the procedures it
+# hands over to (L3) and its own questions (L6).
+#
+# No regulation prescribes the frequency or attendance below. The defaults are labelled industry
+# practice (P), are NOT validated by a subject matter expert, and policy defaults are only offered.
+
+questions:
+  - id: mr_system
+    layer: L4
+    group: Systems
+    text: Where are management review records kept?
+    type: text
+    profile: systems.management_review
+    required: true
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      EV-03: Corrective and preventive action (CAPA)
+      QS-04: Product quality review
+      QS-05: Quality metrics and trending
+      QS-06: Escalation of significant quality events
+    profile: sop_index
+    required: false
+
+  - id: mr_frequency
+    layer: L6
+    group: Schedule
+    text: How often is the management review held?
+    type: choice
+    options: {quarterly: every quarter, twice_yearly: twice a year, annual: once a year}
+    policy: true
+    required: true
+    default: {value: twice_yearly, class: P, note: Common practice; more often where the quality system is changing.}
+
+  - id: attendees
+    layer: L6
+    group: Schedule
+    text: Who takes part in the management review?
+    type: text
+    required: true
+    default:
+      class: P
+      mode: apply
+      value: senior management, the Head of Quality and the heads of the functions that report into the review
+
+  - id: inputs
+    layer: L6
+    group: Inputs
+    text: What does each management review cover?
+    help: The default list follows ICH Q10 3.2.4 and 4.1.
+    type: multi
+    options:
+      objectives: the achievement of quality objectives
+      events: complaints, deviations, CAPAs and changes, with their trends
+      outsourced: feedback on outsourced activities and suppliers
+      self_assessment: risk assessments, trends and self-inspections
+      external: regulatory inspections, their findings and commitments, and customer audits
+      product_reviews: the conclusions of product quality reviews
+      previous_actions: progress on the actions from previous reviews
+      external_factors: new regulations and guidance, and changes in the business
+    option_when:
+      product_reviews: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+    required: true
+    default_rule: rules.inputs_default
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are management review records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

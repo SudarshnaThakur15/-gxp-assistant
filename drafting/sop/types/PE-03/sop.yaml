@@ -1,0 +1,117 @@
+# Hygiene, gowning and health (taxonomy PE-03), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/hygiene.yaml, or an evidence class).
+
+id: PE-03
+title: Hygiene, gowning and health
+archetype: T
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How the people who work in production and control areas are kept from contaminating products: health checks
+  and reporting illness, hygiene rules, protective clothing and gowning, and restricted access.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- hygiene
+rules:
+- hygiene
+requirements:
+- hygiene
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} keeps its people from becoming a source of contamination: health,
+      hygiene, clothing and access.
+    basis:
+    - CH2-2.15
+    - CFR-211.28
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to everyone who enters production, storage or control areas at {{sites}}: employees,
+      temporary staff, contractors and visitors.
+    basis:
+    - CH2-2.18-19
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rules
+  parent: general
+  title: Rules
+  blocks:
+  - p: >-
+      Everyone has a medical examination when recruited, and reports any illness or open wound that could affect
+      products before entering production areas. A person with an infectious disease or an open lesion on exposed
+      skin is kept away from direct contact with products until a competent person clears their return.
+    basis:
+    - CH2-2.16
+    - CH2-2.17
+    - CFR-211.28d
+  - p: >-
+      Everyone entering manufacturing areas wears the clean protective clothing set for the area, washes their
+      hands, and does not touch exposed product or product-contact surfaces. Eating, drinking, chewing, smoking
+      and keeping food, drink or personal medication are forbidden in production and storage areas. Only authorised
+      people enter restricted areas.
+    basis:
+    - CH2-2.18-19
+    - CH2-2.20-21
+    - CFR-211.28
+    - CFR-211.28c
+    - CH2-2.15
+  - p: >-
+      People who enter grade A and B areas are qualified in aseptic gowning, by visual and microbial assessment,
+      before they work there unsupervised, and reassessed at least once a year ({{sop:FE-06}}).
+    when:
+      eq:
+      - answers.sterile
+      - true
+    basis:
+    - ANX1-7.4
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: >-
+      Everyone who enters production, storage or control areas is trained in this procedure before entry and
+      at least once a year.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

@@ -1,0 +1,64 @@
+# Questions for sponsor oversight of GMP vendors (CT-03): where approved vendors are listed (L4),
+# the procedures it hands over to (L3) and its own questions (L6).
+#
+# Defaults are labelled with their class of evidence and are NOT validated by a subject matter expert.
+# How often vendors are reviewed is a policy choice: its default is only offered.
+
+questions:
+  - id: vendor_list
+    layer: L4
+    group: Systems
+    text: Where is the list of approved vendors kept?
+    type: text
+    profile: systems.approved_suppliers
+    required: true
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      AU-02: Supplier qualification and monitoring
+      AU-03: Outsourced activities and quality agreements
+      QS-03: Quality risk management
+      EV-01: Deviation management
+      EV-04: Change control
+      CT-01: Investigational product labelling, release, shipping, returns and destruction
+    profile: sop_index
+    required: false
+
+  - id: vendor_activities
+    layer: L6
+    group: Vendors
+    text: Which GMP activities on investigational products are given to vendors?
+    type: multi
+    options:
+      manufacture: manufacture
+      packaging: packaging and labelling
+      testing: testing
+      release: QP certification and release
+      storage: storage and distribution to trial sites
+    required: true
+    default_rule: rules.vendor_default
+
+  - id: review_frequency
+    layer: L6
+    group: Oversight
+    text: How often is each vendor's performance reviewed?
+    type: choice
+    options:
+      annual: once a year
+      trial: at each trial milestone and at least once a year
+    policy: true
+    required: true
+    default: {value: annual, class: P, note: Common practice; set by the risk of each vendor.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are vendor qualification and oversight records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure, and for at least as long as the trial master file.", class: C, mode: apply}

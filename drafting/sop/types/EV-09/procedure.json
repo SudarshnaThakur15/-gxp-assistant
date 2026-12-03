@@ -1,0 +1,167 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "EV-09.returns",
+ "version": "0.1.0",
+ "sop_type": "EV-09",
+ "title": "Returned goods",
+ "note": "The status flow archetype (S): receive and hold as returned, assess, return to stock or destroy.",
+ "lanes": [
+  {
+   "id": "wh",
+   "role": "R-DIST",
+   "duties": "Receives returns, identifies them and holds them apart.",
+   "basis": [
+    "CFR-211.204"
+   ]
+  },
+  {
+   "id": "qa",
+   "role": "R-QA",
+   "duties": "Assesses each return and decides what happens to it.",
+   "basis": [
+    "CH5-5.70"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "receive",
+   "title": "Receipt"
+  },
+  {
+   "id": "decide",
+   "title": "Assessment and disposition"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rt.start",
+   "kind": "start",
+   "label": "Product returned",
+   "lane": "wh",
+   "phase": "receive",
+   "text": "A product is returned from the market",
+   "basis": [
+    "CFR-211.204"
+   ]
+  },
+  {
+   "id": "rt.hold",
+   "kind": "task",
+   "label": "Identify and hold",
+   "lane": "wh",
+   "phase": "receive",
+   "text": "Label the product as returned, record it, and hold it apart from saleable stock.",
+   "records": [
+    "Return record"
+   ],
+   "basis": [
+    "CFR-211.204",
+    "GDP-6.3"
+   ]
+  },
+  {
+   "id": "rt.assess",
+   "kind": "decision",
+   "label": "Quality beyond doubt?",
+   "lane": "qa",
+   "phase": "decide",
+   "text": "Assess the product, its storage requirements, its condition and history, and the time since dispatch, and decide whether its quality is beyond doubt.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "No"
+    }
+   ],
+   "records": [
+    "Return assessment"
+   ],
+   "basis": [
+    "CH5-5.70-assess",
+    "GDP-6.3",
+    "CH5-5.70"
+   ]
+  },
+  {
+   "id": "rt.restock",
+   "kind": "task",
+   "label": "Return to stock",
+   "lane": "wh",
+   "phase": "decide",
+   "text": "Return the product to saleable stock and record it ({{sop:MA-02}}).",
+   "basis": [
+    "CH5-5.70"
+   ]
+  },
+  {
+   "id": "rt.destroy",
+   "kind": "subprocess",
+   "label": "Destroy",
+   "lane": "qa",
+   "phase": "decide",
+   "calls": [
+    "MA-04"
+   ],
+   "text": "Reject the product and have it destroyed ({{sop:MA-04}}).",
+   "basis": [
+    "CH5-5.70"
+   ]
+  },
+  {
+   "id": "rt.end",
+   "kind": "end",
+   "label": "Return closed",
+   "lane": "qa",
+   "phase": "decide",
+   "text": "The return is closed",
+   "basis": [
+    "CH5-5.70"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "rt.start",
+   "to": "rt.hold",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "rt.hold",
+   "to": "rt.assess",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "rt.assess",
+   "to": "rt.restock",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e04",
+   "from": "rt.assess",
+   "to": "rt.destroy",
+   "kind": "outcome",
+   "outcome": "no"
+  },
+  {
+   "id": "e05",
+   "from": "rt.restock",
+   "to": "rt.end",
+   "kind": "sequence"
+  },
+  {
+   "id": "e06",
+   "from": "rt.destroy",
+   "to": "rt.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

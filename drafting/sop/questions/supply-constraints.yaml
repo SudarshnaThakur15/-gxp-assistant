@@ -1,0 +1,40 @@
+# Questions for telling the mah about supply constraints (PR-06). Defaults are labelled with their class of evidence and
+# are NOT validated by a subject matter expert; policy defaults are only offered.
+
+questions:
+- id: sop_refs
+  layer: L3
+  group: Related procedures
+  text: Which of the client's procedures does this SOP hand work over to?
+  help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+  type: sop_refs
+  sop_types:
+    EV-08: Regulatory reporting of quality events
+    AU-03: Outsourced activities and quality agreements
+    QS-06: Escalation of significant quality events to management
+  profile: sop_index
+  required: false
+- id: notice_time
+  layer: L6
+  group: Timing
+  text: How soon is the marketing authorisation holder told?
+  type: choice
+  options:
+    two: within 2 working days of the constraint being identified
+    agreement: within the time the quality agreement with each holder sets, and no later than 5 working days
+  policy: true
+  required: true
+  default:
+    value: two
+    class: P
+    note: Common practice; the holder needs time to report to the authorities.
+- id: retention
+  layer: L6
+  group: Records
+  text: How long are the records of this procedure kept?
+  type: text
+  required: true
+  default:
+    value: As set in the client's record retention procedure.
+    class: C
+    mode: apply

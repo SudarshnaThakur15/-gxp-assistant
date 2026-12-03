@@ -1,0 +1,39 @@
+# Decision tables for the record retention SOP (DC-03). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH4]}
+        basis: EU GMP 4.10 to 4.12; MHRA applies the EU GMP Guide in Great Britain
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211], set: {us: true}}
+        basis: 21 CFR 211.180
+
+  - id: D-RET.batches
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {batches_eu: false, batches_us: false, imp_eu: false}}
+        basis: Defaults; the rows below replace them where they apply (a later row wins)
+      - when: {all: [{includes_any: [answers.org_types, [manufacturer, contract_manufacturer, importer]]}, {includes_any: [answers.markets, [EU, GB]]}]}
+        then: {set: {batches_eu: true}}
+        basis: EU GMP 4.11 (batch documentation kept by the manufacturer or importer)
+      - when: {all: [{includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}, {includes: [answers.markets, US]}]}
+        then: {set: {batches_us: true}}
+        basis: 21 CFR 211.180(a)
+      - when: {all: [{includes_any: [answers.org_types, [virtual_sponsor, importer]]}, {includes_any: [answers.markets, [EU, GB]]}]}
+        then: {set: {imp_eu: true}}
+        basis: EU GMP 4.11 (investigational medicinal products)
+
+  - id: D-07.computerised
+    hit_policy: first
+    rules:
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.computerised_systems, true]}]}
+        then: {cite: [EU-GMP-ANX11], set: {computerised: true, computerised_eu: true}}
+        basis: Annex 11 sections 7 and 17
+      - when: {eq: [answers.computerised_systems, true]}
+        then: {set: {computerised: true, computerised_eu: false}}
+      - when: {}
+        then: {set: {computerised: false, computerised_eu: false}}

@@ -1,0 +1,54 @@
+# Requirements for laboratory instrument qualification and calibration (LB-03). One quote each, word for
+# word from the source (pack_check verifies every quote against the corpus copy). `class`: R.
+
+requirements:
+  - id: EU-CH6-6.7-iii
+    source: EU-GMP-CH6
+    locator: "6.7 (iii)"
+    quote: Procedures for and records of the calibration/qualification of instruments and maintenance of equipment;
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-stages
+    source: EU-GMP-ANX15
+    locator: "3.1"
+    quote: >-
+      Qualification activities should consider all stages from initial development of the user
+      requirements specification through to the end of use of the equipment, facility, utility or system.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX15-periodic
+    source: EU-GMP-ANX15
+    locator: "4.1"
+    quote: >-
+      Equipment, facilities, utilities and systems should be evaluated at an appropriate frequency to
+      confirm that they remain in a state of control.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: CFR-211.160b4
+    source: US-CFR-211
+    locator: "211.160(b)(4)"
+    quote: >-
+      The calibration of instruments, apparatus, gauges, and recording devices at suitable intervals in
+      accordance with an established written program containing specific directions, schedules, limits for
+      accuracy and precision, and provisions for remedial action in the event accuracy and/or precision
+      limits are not met. Instruments, apparatus, gauges, and recording devices not meeting established
+      specifications shall not be used.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.68a
+    source: US-CFR-211
+    locator: "211.68(a)"
+    quote: >-
+      it shall be routinely calibrated, inspected, or checked according to a written program designed to
+      assure proper performance. Written records of those calibration checks and inspections shall be
+      maintained.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.194d
+    source: US-CFR-211
+    locator: "211.194(d)"
+    quote: >-
+      Complete records shall be maintained of the periodic calibration of laboratory instruments, apparatus,
+      gauges, and recording devices required by § 211.160(b)(4).
+    class: R
+    applies_when: {includes: [answers.markets, US]}

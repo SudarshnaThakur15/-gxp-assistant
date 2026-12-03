@@ -1,0 +1,33 @@
+# Decision tables for the supplier qualification SOP (AU-02). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q10]}
+        basis: ICH Q10 2.7 applies in every regime covered
+
+  - id: D-SUP.materials
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {materials_eu: false, materials_us: false}}
+        basis: Defaults; the rows below replace them where they apply (a later row wins)
+      - when: {all: [{includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}, {includes_any: [answers.markets, [EU, GB]]}]}
+        then: {cite: [EU-GMP-CH5], set: {materials_eu: true}}
+        basis: EU GMP 5.27 to 5.29 and 5.45 (suppliers of starting and packaging materials)
+      - when: {all: [{includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}, {includes: [answers.markets, US]}]}
+        then: {cite: [US-CFR-211], set: {materials_us: true}}
+        basis: 21 CFR 211.84(d)(2) (reliance on a supplier's analyses)
+
+  - id: D-07.computerised
+    hit_policy: first
+    rules:
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.computerised_systems, true]}]}
+        then: {cite: [EU-GMP-ANX11], set: {computerised: true, computerised_eu: true}}
+        basis: Annex 11 section 3 (suppliers and service providers)
+      - when: {eq: [answers.computerised_systems, true]}
+        then: {set: {computerised: true, computerised_eu: false}}
+      - when: {}
+        then: {set: {computerised: false, computerised_eu: false}}

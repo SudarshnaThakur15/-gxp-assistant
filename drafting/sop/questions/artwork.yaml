@@ -1,0 +1,27 @@
+# Questions for artwork change (PK-02). Defaults are labelled with their class of evidence and
+# are NOT validated by a subject matter expert; policy defaults are only offered.
+
+questions:
+- id: sop_refs
+  layer: L3
+  group: Related procedures
+  text: Which of the client's procedures does this SOP hand work over to?
+  help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+  type: sop_refs
+  sop_types:
+    EV-04: Change control
+    MA-04: Rejected material and destruction
+    AU-02: Supplier qualification and monitoring
+    DC-01: Document control
+  profile: sop_index
+  required: false
+- id: retention
+  layer: L6
+  group: Records
+  text: How long are the records of this procedure kept?
+  type: text
+  required: true
+  default:
+    value: As set in the client's record retention procedure.
+    class: C
+    mode: apply

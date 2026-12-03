@@ -1,0 +1,77 @@
+# Questions for quality metrics and trending (QS-05): where metrics are kept (L4), the procedures it
+# hands over to (L3) and its own questions (L6).
+#
+# Defaults are labelled with their class of evidence and are NOT validated by a subject matter expert.
+# The review frequency and the trend rules are policy choices: their defaults are only offered.
+
+questions:
+  - id: metrics_system
+    layer: L4
+    group: Systems
+    text: Where are the quality metrics calculated and kept?
+    type: text
+    required: true
+    default: {value: the quality metrics workbook maintained by QA, class: C, mode: apply}
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      QS-02: Management review
+      QS-04: Product quality review
+      EV-03: Corrective and preventive action (CAPA)
+    profile: sop_index
+    required: false
+
+  - id: metrics
+    layer: L6
+    group: Metrics
+    text: Which quality metrics does the client track?
+    type: multi
+    options:
+      deviations: deviations raised, by classification, and those open beyond their due date
+      capa: CAPA closed on time, and CAPA found effective
+      complaints: complaints received, by type, and their rate
+      changes: changes closed on time
+      audits: findings from self-inspections, audits and regulatory inspections, by grade
+      training: training completed on time
+      rejections: batches rejected or reworked
+      oos: out-of-specification and out-of-trend results
+      right_first_time: batch records right first time
+    required: true
+    default_rule: rules.metrics_default
+
+  - id: review_frequency
+    layer: L6
+    group: Review
+    text: How often are the metrics reviewed?
+    type: choice
+    options:
+      monthly: every month, and at each management review
+      quarterly: every quarter, and at each management review
+    policy: true
+    required: true
+    default: {value: monthly, class: P, note: Common practice.}
+
+  - id: trend_rule
+    layer: L6
+    group: Review
+    text: When is a change in a metric treated as an adverse trend?
+    type: choice
+    options:
+      simple: when it crosses its alert level, or worsens three periods in a row
+      statistical: when it falls outside the control limits of its control chart, or shows a run of points on one side of the mean
+    policy: true
+    required: true
+    default: {value: simple, class: P, note: Common practice for a small data set; control charts need enough data points.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are metrics reports kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

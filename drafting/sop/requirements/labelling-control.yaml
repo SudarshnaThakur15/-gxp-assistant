@@ -1,0 +1,145 @@
+# Requirements for label issuance, reconciliation and line clearance (PK-01). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+- id: CH5-5.46
+  source: EU-GMP-CH5
+  locator: "5.46"
+  quote: >-
+    Particular attention should be paid to printed materials. They should be stored in adequately secure conditions
+    such as to exclude unauthorised access.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.46-issue
+  source: EU-GMP-CH5
+  locator: "5.46"
+  quote: >-
+    Packaging materials should be issued for use only by authorised personnel following an approved and documented
+    procedure.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.50
+  source: EU-GMP-CH5
+  locator: "5.50"
+  quote: The line-clearance should be performed according to an appropriate check-list.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.51
+  source: EU-GMP-CH5
+  locator: "5.51"
+  quote: >-
+    The name and batch number of the product being handled should be displayed at each packaging station or
+    line.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.55
+  source: EU-GMP-CH5
+  locator: "5.55"
+  quote: >-
+    The correct performance of any printing operation (for example code numbers, expiry dates) to be done separately
+    or in the course of the packaging should be checked and recorded.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.57
+  source: EU-GMP-CH5
+  locator: "5.57"
+  quote: >-
+    Checks should be made to ensure that any electronic code readers, label counters or similar devices are
+    operating correctly.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.59
+  source: EU-GMP-CH5
+  locator: "5.59"
+  quote: 'On-line control of the product during packaging should include at least checking the following:'
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.61
+  source: EU-GMP-CH5
+  locator: "5.61"
+  quote: >-
+    Any significant or unusual discrepancy observed during reconciliation of the amount of bulk product and
+    printed packaging materials and the number of units produced should be investigated and satisfactorily
+    accounted for before release.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.62
+  source: EU-GMP-CH5
+  locator: "5.62"
+  quote: >-
+    Upon completion of a packaging operation, any unused batch-coded packaging materials should be destroyed
+    and the destruction recorded.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CFR-211.125ab
+  source: US-CFR-211
+  locator: 211.125(a) and (b)
+  quote: >-
+    Strict control shall be exercised over labeling issued for use in drug product labeling operations. (b)
+    Labeling materials issued for a batch shall be carefully examined for identity and conformity to the labeling
+    specified in the master or batch production records.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US
+- id: CFR-211.125c
+  source: US-CFR-211
+  locator: 211.125(c)
+  quote: >-
+    Procedures shall be used to reconcile the quantities of labeling issued, used, and returned, and shall
+    require evaluation of discrepancies found between the quantity of drug product finished and the quantity
+    of labeling issued when such discrepancies are outside narrow preset limits based on historical operating
+    data.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US
+- id: CFR-211.130e
+  source: US-CFR-211
+  locator: 211.130(e)
+  quote: >-
+    Inspection of the packaging and labeling facilities immediately before use to assure that all drug products
+    have been removed from previous operations.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US

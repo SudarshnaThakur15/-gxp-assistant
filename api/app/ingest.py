@@ -1,6 +1,7 @@
 """Ingest the corpus into Postgres: validate, parse, chunk, embed, store, audit.
 
     uv run python -m app.ingest
+    uv run python -m app.ingest --include-restricted   # also PQP's own documents (corpus/pqp/internal)
 
 - Idempotent: a document is reprocessed only when its fingerprint changes
   (file + parser rules + parse-affecting metadata + embedding model). Within a
@@ -14,20 +15,27 @@ Every run, document, metadata change, withdrawal, rejection and failure is audit
 
 import hashlib
 import json
+import os
+import re
 import sys
 
 import psycopg
 
 from app.audit import append_event
-from app.corpus import Source, load_and_validate
+from app.corpus import Source, load_and_validate, without_restricted
 from app.db import connect
 from app.embedding import EMBEDDING_MODEL, embed_passages, to_pgvector
-from app.parse import PARSERS, Section, parse
+from app.parse import PARSERS, RESTRICTED_SWITCH, Section, parse
 
 ACTOR = "system:ingest"
 LOCK_ID = 7_314_002          # pg advisory lock key for ingestion
 MAX_WORDS = 260              # bge-small handles 512 tokens; leave room for the context line
 OVERLAP_WORDS = 40
+SHORT_LIST_WORDS = 40       # a subsection this short is a list, not a passage of its own
+MAX_OVERLAP_WORDS = 120      # how far back a window may reach to start on a sentence
+CHUNKER = "sentence-overlap/2"  # bump when chunking rules change: it forces re-ingestion
+LIST_ITEM = re.compile(r"\s*(?:[-*•◦▪]|\d+(?:\.\d+)*[.)]\s|\d+(?:\.\d+)+\s|\(?[ivx]+[.)]\s|\(?[a-z][.)]\s)")
+SENTENCE_INSIDE = re.compile(r"[.;:!?]\s+(?=[A-Z(•\d])")
 EMBED_BATCH = 32             # bounded memory: never embed a whole large document at once
 MIN_WORDS = 30               # less than this from a whole file = scanned image or empty export
 META_COLUMNS = ["title", "status", "doc_type", "effective_date", "review_date", "owner", "tenant_id",
@@ -47,22 +55,54 @@ def split_words(line: str) -> list[str]:
     return [" ".join(words[i:i + MAX_WORDS]) for i in range(0, max(len(words) - OVERLAP_WORDS, 1), step)]
 
 
+def _words(lines: list[str]) -> int:
+    return len(" ".join(lines).split())
+
+
+def _starts_sentence(line: str, previous: str | None) -> bool:
+    return (previous is None or previous.rstrip().endswith((".", ";", ":", "!", "?"))
+            or bool(LIST_ITEM.match(line)))
+
+
+def overlap_tail(current: list[str]) -> list[str]:
+    """The lines that open the next window: about OVERLAP_WORDS, starting where a sentence starts.
+
+    PDF lines are visual lines, so a window that starts on a line break can start mid-sentence
+    ("management process using ...") and lose the subject of its first sentence. The tail reaches
+    back to the line holding the sentence start (at most MAX_OVERLAP_WORDS) and is cut at that start."""
+    tail: list[str] = []
+    for i in range(len(current) - 1, -1, -1):
+        candidate = [current[i]] + tail
+        if tail and _words(candidate) > MAX_OVERLAP_WORDS:
+            break  # no sentence start within reach: keep the plain line-aligned overlap
+        tail = candidate
+        if _words(tail) < OVERLAP_WORDS:
+            continue
+        if _starts_sentence(current[i], current[i - 1] if i else None):
+            return tail
+        if starts := list(SENTENCE_INSIDE.finditer(current[i])):  # "... product. The impact of ..."
+            return [current[i][starts[-1].end():]] + tail[1:]
+    if not tail or _words(tail) <= OVERLAP_WORDS:
+        return tail  # the whole window is shorter than the overlap
+    plain_tail: list[str] = []  # no sentence start within reach: the plain line-aligned overlap
+    for line in reversed(current):
+        if _words([line] + plain_tail) > OVERLAP_WORDS:
+            break
+        plain_tail.insert(0, line)
+    return plain_tail
+
+
 def chunk_section(section: Section) -> list[str]:
-    """Whole section if short; otherwise line-aligned windows with a small overlap."""
+    """Whole section if short; otherwise line-aligned windows with a small overlap that starts a sentence."""
     if len(section.text.split()) <= MAX_WORDS:
         return [section.text]
     lines = [part for line in section.text.splitlines()
              for part in (split_words(line) if len(line.split()) > MAX_WORDS else [line])]
     chunks, current = [], []
     for line in lines:
-        if current and len(" ".join(current + [line]).split()) > MAX_WORDS:
+        if current and _words(current + [line]) > MAX_WORDS:
             chunks.append("\n".join(current))
-            tail: list[str] = []
-            for previous in reversed(current):
-                if len(" ".join([previous] + tail).split()) > OVERLAP_WORDS:
-                    break
-                tail.insert(0, previous)
-            current = tail
+            current = overlap_tail(current)
         current.append(line)
     if current:
         chunks.append("\n".join(current))
@@ -70,7 +110,7 @@ def chunk_section(section: Section) -> list[str]:
 
 
 def fingerprint(source: Source, content_hash: str) -> str:
-    inputs = {"file": content_hash, "parser": PARSERS[source.format], "model": EMBEDDING_MODEL,
+    inputs = {"file": content_hash, "parser": PARSERS[source.format], "chunker": CHUNKER, "model": EMBEDDING_MODEL,
               **{k: str(source.meta.get(k)) for k in PARSE_INPUTS}}
     return hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
 
@@ -98,10 +138,35 @@ def embed_text(row: dict, section: Section, text: str) -> str:
     return f"[{row['code']} v{row['version']} | {row['title']} | §{section.path}]\n{text}"
 
 
+def fold_lead_ins(sections: list[Section]) -> list[Section]:
+    """A section whose numbered subsections are all short lists keeps them in its own passage, after the
+    sentence that introduces them ("The following countries are approved ..."). On their own, lists such as
+    "Iceland, Liechtenstein, Norway" carry no meaning to search by, and identical lists under different
+    parents (approved for marketing authorisation, for QP certification) could not be told apart.
+    A long result is windowed by chunk_section as usual; the lists stay at its end, by their lead-in."""
+    out, i = [], 0
+    while i < len(sections):
+        s = sections[i]
+        children = []
+        if s.number:
+            j = i + 1
+            while j < len(sections) and (sections[j].number or "").startswith(s.number + "."):
+                children.append(sections[j])
+                j += 1
+        if children and all(len(c.text.split()) <= SHORT_LIST_WORDS for c in children):
+            text = "\n\n".join([s.text.rstrip()] + [f"{c.path}\n{c.text.strip()}" for c in children])
+            out.append(Section(s.number, s.heading, text, s.page))
+            i += 1 + len(children)
+        else:
+            out.append(s)
+            i += 1
+    return out
+
+
 def build_chunks(conn: psycopg.Connection, row: dict, sections: list[Section],
                  old_id: int | None) -> tuple[list[tuple], int]:
     """(section, text, vector) per chunk; unchanged chunks reuse their stored vector."""
-    pieces = [(s, t, embed_text(row, s, t)) for s in sections for t in chunk_section(s)]
+    pieces = [(s, t, embed_text(row, s, t)) for s in fold_lead_ins(sections) for t in chunk_section(s)]
     known: dict[str, str] = {}
     if old_id is not None:  # one query for all of this document's existing chunks
         for section_path, text, vector in conn.execute(
@@ -183,6 +248,14 @@ def main() -> None:
         for e in errors:
             print(f"  ✗ {e}")
         sys.exit(1)
+    # Restricted documents stay out unless asked for; one ingested earlier is then withdrawn below.
+    include_restricted = "--include-restricted" in sys.argv[1:]
+    accepted, held_back = without_restricted(accepted, include_restricted)
+    if include_restricted:
+        os.environ[RESTRICTED_SWITCH] = "1"  # the only place restricted documents may be parsed
+    if held_back:
+        print(f"{held_back} restricted document(s) left out (pass --include-restricted, "
+              "only against a database the hosted demo does not use)")
 
     summary = {"ingested": [], "metadata_updated": [], "unchanged": 0, "withdrawn": [], "rejected": [], "failed": []}
     # autocommit: each `conn.transaction()` block commits on its own (one transaction per document)

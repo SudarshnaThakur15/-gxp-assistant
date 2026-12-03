@@ -1,0 +1,24 @@
+# Decision tables for the good documentation practice SOP (DC-02). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH4]}
+        basis: EU GMP 4.7 to 4.9; MHRA applies the EU GMP Guide in Great Britain
+      - when: {includes: [answers.markets, GB]}
+        then: {cite: [MHRA-GXP-DI]}
+        basis: MHRA GXP data integrity guidance, 3.10 and 6.4 (ALCOA+)
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211], set: {us: true}}
+        basis: 21 CFR 211.100(b) (documented at the time of performance)
+
+  - id: D-07.computerised
+    hit_policy: first
+    rules:
+      - when: {eq: [answers.computerised_systems, true]}
+        then: {set: {computerised: true}}
+        basis: Electronic records follow the same principles
+      - when: {}
+        then: {set: {computerised: false}}

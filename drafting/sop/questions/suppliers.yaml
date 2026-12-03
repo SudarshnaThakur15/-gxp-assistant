@@ -1,0 +1,82 @@
+# Questions for the supplier qualification SOP (AU-02): where the approved supplier list is kept (L4),
+# the procedures it hands over to (L3) and its own questions (L6).
+#
+# No regulation prescribes the categories, qualification steps or intervals below. The defaults are
+# labelled industry practice (P), are NOT validated by a subject matter expert, and policy defaults
+# are only offered: the client must accept or replace each one.
+
+questions:
+  - id: asl_system
+    layer: L4
+    group: Systems
+    text: Where is the approved supplier list kept?
+    type: text
+    profile: systems.approved_suppliers
+    required: true
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      QS-03: Quality risk management
+      AU-03: Outsourced activities and quality agreements
+      EV-04: Change control
+    profile: sop_index
+    required: false
+
+  - id: supplier_categories
+    layer: L6
+    group: Categories
+    text: Which supplier categories does the client use, and what does each need?
+    type: table
+    columns:
+      - {key: category, label: Category, type: text}
+      - {key: examples, label: Examples, type: text}
+      - {key: qualification, label: Qualification, type: text}
+      - {key: requalify, label: Re-evaluated, type: text}
+    min_rows: 2
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Industry practice, not SME-validated. Replace with the client's own categories.
+      value:
+        - {category: Critical, examples: "Active substances, excipients with a critical function, primary packaging, service providers who handle the product", qualification: "Questionnaire, audit, quality agreement, and testing of the first deliveries", requalify: "Every 3 years, with an audit"}
+        - {category: Major, examples: "Other excipients, printed packaging, GMP services such as calibration and computerised system support", qualification: "Questionnaire and a quality agreement or specification; an audit where the risk assessment calls for one", requalify: Every 3 years}
+        - {category: Minor, examples: "Materials and services with no direct effect on product quality", qualification: Questionnaire or review of the supplier's documentation, requalify: Every 5 years}
+
+  - id: approver
+    layer: L6
+    group: Approval
+    text: Who approves a supplier?
+    type: choice
+    options: {qa: quality assurance, hoq: the Head of Quality}
+    policy: true
+    required: true
+    default: {value: qa, class: P, note: Common practice.}
+
+  - id: monitoring
+    layer: L6
+    group: Monitoring
+    text: What is monitored for each approved supplier?
+    type: multi
+    options:
+      rejections: rejected deliveries
+      complaints: complaints and quality defects traced to the supplier
+      deviations: deviations caused by its materials or services
+      delivery: deliveries on time and complete
+      audits: audit findings and their follow-up
+      changes: changes it notifies
+    required: true
+    default: {value: [rejections, complaints, deviations, audits, changes], class: P, mode: apply}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are supplier qualification records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

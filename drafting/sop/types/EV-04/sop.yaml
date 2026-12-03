@@ -1,0 +1,159 @@
+# Change control SOP (taxonomy EV-04), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/change.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: EV-04
+title: Change control
+archetype: W
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client proposes, assesses, approves, implements and evaluates planned changes, with the impact
+  on quality, validation and regulatory filings assessed before anything is implemented.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, change]
+rules: [change]
+requirements: [change]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} evaluates, approves and implements planned changes, so
+          that every change is assessed before it is made and has no unintended effect on product
+          quality.
+        basis: [Q10-3.2.3-system, EU-CH1-1.4-xii, ANX15-11.2]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}}. It covers planned changes to materials, product
+          components, processes, equipment, premises, methods of production or testing, batch sizes,
+          documents, computerised systems and anything else that may affect product quality,
+          reproducibility or the registered details, during the whole lifecycle.
+        basis: [ANX15-11.2, Q10-3.2.3-system, CFR-211.100a]
+      - p: "Changes to computerised systems, including their configuration, are made only through this procedure."
+        when: {eq: [rules.computerised, true]}
+        basis: [ANX11-10]
+      - p: "Outside the scope: {{out_of_scope}}."
+        basis: [P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: types
+    parent: general
+    title: Types of change
+    blocks:
+      - p: "The procedure allows {{change_types|list}}."
+        basis: [C]
+      - p: >-
+          A temporary change states the period or the number of batches it covers, and how the original
+          state is restored at the end.
+        when: {includes: [answers.change_types, temporary]}
+        basis: [P]
+      - p: >-
+          An emergency change is made only to protect patients, product or people. QA approves it before
+          it is made, and the full change record, impact assessment and approvals are completed straight
+          afterwards.
+        when: {includes: [answers.change_types, emergency]}
+        basis: [P]
+
+  - id: categories
+    parent: general
+    title: Categories and approval
+    blocks:
+      - p: >-
+          Each change is categorised by its potential impact, using quality risk management. The
+          category sets the depth of the impact assessment and who approves the change. The effort and
+          formality of the evaluation are proportionate to the risk.
+        basis: [Q10-3.2.3-qrm, ANX15-11.5]
+      - table: {id: change_categories, from: change_categories, caption: Change categories}
+        basis: [C]
+
+  - id: assessment
+    parent: general
+    title: Impact assessment
+    blocks:
+      - p: >-
+          Experts from each area concerned assess the impact of a change before it is approved, so that
+          it is technically justified and has no unintended consequences. The areas are:
+        basis: [Q10-3.2.3-experts, ANX15-11.4]
+      - bullets: {from: impact_areas}
+        basis: [ANX15-11.4, P]
+      - p: >-
+          The assessment sets the criteria for judging the change a success, and plans any validation,
+          verification or requalification it needs.
+        basis: [Q10-3.2.3-criteria, ANX15-11.4]
+      - p: >-
+          Every change is assessed for whether it needs a regulatory notification or approval. A change
+          that needs one is implemented only once the authority has approved it, where approval is
+          required.
+        basis: [Q10-3.2.3-filing, EU-CH1-1.4-xii]
+
+  - id: effectiveness
+    parent: general
+    title: Evaluation after implementation
+    blocks:
+      - p: >-
+          Every change is evaluated {{effectiveness_review}}, to confirm that its objectives were
+          achieved and that it had no unintended effect on product quality. A change that did not
+          achieve them leads to corrective action ({{sop:EV-03}}).
+        basis: [Q10-3.2.3-after, EU-CH1-1.4-xiii, ANX15-11.7]
+      - p: "Changes and their effectiveness are reviewed in {{review_forum|list}}."
+        basis: [Q10-3.2.4-effectiveness, EU-CH1-1.10-v]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: >-
+          Change owners and impact assessors are trained in this procedure before they take part in a
+          change. People affected by a change are trained before it takes effect ({{sop:PE-01}}).
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

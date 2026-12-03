@@ -1,0 +1,70 @@
+# Questions for the quality defects and recall SOP (EV-07): where distribution records are kept (L4),
+# the procedures it hands over to (L3) and its own questions (L6).
+#
+# No regulation prescribes the recall team or the mock recall frequency below. The defaults are
+# labelled industry practice (P), are NOT validated by a subject matter expert, and policy defaults
+# are only offered: the client must accept or replace each one before a draft can be generated.
+
+questions:
+  - id: distribution_system
+    layer: L4
+    group: Systems
+    text: Where are the batch distribution records kept?
+    help: The recall team needs them at any time of day.
+    type: text
+    profile: systems.distribution
+    required: true
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      QS-03: Quality risk management
+      EV-03: Corrective and preventive action (CAPA)
+      EV-06: Complaints
+      EV-08: Regulatory reporting of quality events
+      MA-04: Rejected material and destruction
+      CT-02: Emergency unblinding and recall of investigational products
+    profile: sop_index
+    required: false
+
+  - id: recall_contacts
+    layer: L6
+    group: Recall team
+    text: How is the recall team reached, including outside working hours?
+    type: text
+    required: true
+    default:
+      class: P
+      mode: apply
+      value: the out-of-hours contact list kept by QA, which names each member of the recall team and a deputy
+
+  - id: contract_support
+    layer: L6
+    group: Recall team
+    text: How does the client support a recall decided by its contract giver?
+    type: text
+    required: true
+    visible_when: {includes: [answers.org_types, contract_manufacturer]}
+    default: {value: as its quality agreement requires, class: C, mode: apply}
+
+  - id: mock_recall
+    layer: L6
+    group: Mock recall
+    text: How often are the recall arrangements tested?
+    type: choice
+    options: {annual: every year, two_years: every two years}
+    policy: true
+    required: true
+    default: {value: annual, class: P, note: Common practice; alternate between working hours and outside them.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are recall records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

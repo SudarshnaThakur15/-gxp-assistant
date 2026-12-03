@@ -1,0 +1,120 @@
+# Aseptic process simulation and sterile operations (taxonomy PR-04), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/aps.yaml, or an evidence class).
+
+id: PR-04
+title: Aseptic process simulation and sterile operations
+archetype: L
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How each aseptic process is verified by aseptic process simulation: initial runs, routine runs twice a year
+  per line and shift, the interventions simulated, incubation and reading, zero-growth target, failure investigation
+  and operator qualification.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- aps
+rules:
+- aps
+requirements:
+- aps
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} verifies its aseptic processes by simulating them with nutrient
+      media, so that it can show they keep the product sterile.
+    basis:
+    - ANX1-9.32
+    - CFR-211.113b
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to every aseptic process, filling line and shift at {{sites}}, and to every operator
+      who works in grade A and B areas.
+    when:
+      eq:
+      - answers.sterile
+      - true
+    basis:
+    - P
+  - p: >-
+      {{client}} does not make sterile products today, so aseptic process simulation applies only if it starts
+      to.
+    when:
+      not:
+        eq:
+        - answers.sterile
+        - true
+    basis:
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rules
+  parent: general
+  title: Rules
+  blocks:
+  - p: >-
+      Each new aseptic process is validated with at least three consecutive successful simulations covering
+      every shift, and repeated after any significant change. Each process, line and shift is simulated again
+      about every six months, and every operator takes part in a successful simulation at least once a year
+      ({{sop:PE-03}}).
+    basis:
+    - ANX1-9.38
+    - ANX1-9.38-freq
+    - CFR-211.113b
+  - p: >-
+      Each simulation imitates the routine process with its interventions, is fully documented with a reconciliation
+      of the units filled and incubated, and targets zero growth. A contaminated unit fails the simulation
+      and is investigated ({{sop:EV-01}}), with the impact on batches made since the last successful simulation
+      assessed ({{sop:RL-02}}).
+    basis:
+    - ANX1-9.47
+    - ANX1-9.46
+    - ANX1-9.32
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: >-
+      Operators, microbiologists and QA staff involved in aseptic process simulation are trained in this procedure.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

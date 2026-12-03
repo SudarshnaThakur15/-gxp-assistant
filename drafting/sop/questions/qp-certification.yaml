@@ -1,0 +1,107 @@
+# Questions for QP certification and batch release (RL-02): where certification is recorded (L4),
+# the procedures it hands over to (L3) and its own questions (L6).
+#
+# Defaults are labelled with their class of evidence and are NOT validated by a subject matter expert.
+# The safeguard against premature release is a policy choice: its default is only offered.
+
+questions:
+  - id: qp_register
+    layer: L4
+    group: Systems
+    text: Where does the QP record the certification of each batch?
+    help: Annex 16 1.6 and 1.10 call it a register or equivalent document, kept up to date as operations are carried out.
+    type: text
+    profile: systems.qp_register
+    required: true
+    visible_when: {eq: [rules.qp_site, true]}
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      RL-01: Batch record review and disposition
+      QS-03: Quality risk management
+      EV-01: Deviation management
+      EV-04: Change control
+      EV-06: Complaints
+      EV-07: Quality defects and recall
+      AU-02: Supplier qualification and monitoring
+      AU-03: Outsourced activities and quality agreements
+      PE-01: Training and qualification
+      LB-04: Stability programme
+      MA-04: Rejected material and destruction
+    profile: sop_index
+    required: false
+
+  - id: certifier
+    layer: L6
+    group: Certification
+    text: Whose Qualified Person certifies the client's batches?
+    help: The manufacturer or importer named in the marketing authorisation; the client releases the batch only after that certification.
+    type: text
+    required: true
+    visible_when: {eq: [rules.external, true]}
+    default:
+      class: C
+      mode: apply
+      value: the Qualified Person of the manufacturer or importer named in the marketing authorisation
+
+  - id: shared_qp
+    layer: L6
+    group: Certification
+    text: Do QPs at other sites confirm steps of the batches the client's QP certifies?
+    help: For example a contract testing laboratory or a packaging site with its own QP. The sharing must be agreed in writing (Annex 16 1.4).
+    type: bool
+    required: true
+    visible_when: {eq: [rules.qp_site, true]}
+    default: {value: false, class: C, mode: apply}
+
+  - id: transfer_site
+    layer: L6
+    group: Release
+    text: Where is a certified batch transferred to saleable stock?
+    type: choice
+    options:
+      same: at the site where it is certified
+      other: at another site, such as a distributor's warehouse
+    required: true
+    visible_when: {eq: [rules.qp_site, true]}
+    default: {value: same, class: C, mode: apply}
+
+  - id: third_country_sampling
+    layer: L6
+    group: Imported batches
+    text: Are samples of imported batches taken at the manufacturing site outside the EU or Great Britain?
+    help: Allowed only with a documented technical justification based on quality risk management (Annex 16 1.5.6).
+    type: bool
+    required: true
+    visible_when: {eq: [rules.import, true]}
+    default: {value: false, class: C, mode: apply}
+
+  - id: safeguard
+    layer: L6
+    group: Release
+    text: How are uncertified batches kept out of saleable stock?
+    type: choice
+    options:
+      physical: by segregation and status labels
+      system: by their status in a validated computerised system
+      both: by segregation and status labels, and by their status in a validated computerised system
+    policy: true
+    required: true
+    visible_when: {eq: [rules.eu_gb, true]}
+    default: {value: both, class: P, note: Common practice for a site with an ERP or warehouse system.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are release records and the certification register kept?
+    type: text
+    required: true
+    default:
+      class: C
+      mode: apply
+      value: As set in the client's record retention procedure.

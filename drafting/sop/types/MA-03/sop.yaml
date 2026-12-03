@@ -1,0 +1,101 @@
+# Dispensing (taxonomy MA-03), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/dispensing.yaml, or an evidence class).
+
+id: MA-03
+title: Dispensing
+archetype: T
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How released starting materials are dispensed by designated people into clean, labelled containers, checked
+  by a second person, and kept together for each batch.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- dispensing
+rules:
+- dispensing
+requirements:
+- dispensing
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} dispenses starting materials, so that the right material, in
+      the right amount, goes to each batch.
+    basis:
+    - CH5-5.37
+    - CFR-211.101b
+- id: scope
+  title: Scope
+  blocks:
+  - p: This procedure applies to the dispensing of starting materials for manufacture at {{sites}}.
+    basis:
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rules
+  parent: general
+  title: Dispensing rules
+  blocks:
+  - p: >-
+      Only designated, trained people dispense, and only released materials within their retest period are
+      used. Balances are calibrated ({{sop:FE-02}}). Dispensing of dry materials is done with precautions against
+      dust.
+    basis:
+    - CH5-5.37
+    - CH5-5.34-d
+    - CH5-5.11
+  - p: >-
+      Each dispensed material is weighed or measured into a clean container labelled with its name, batch number,
+      quantity and the batch it is for, and a second person checks and records each material and weight. The
+      materials for one batch are kept together and labelled as such.
+    basis:
+    - CH5-5.38
+    - CH5-5.39
+    - CFR-211.101b
+    - CFR-211.101c
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: Dispensing operators and checkers are trained in this procedure and designated in writing.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

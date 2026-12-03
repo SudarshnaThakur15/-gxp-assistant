@@ -12,8 +12,8 @@ import psycopg
 from app.assurance import team_answer_problems
 from app.audit import append_event
 
-TEAMS = {"quality-assurance": "Quality Assurance", "quality-control": "Quality Control",
-         "production": "Production", "engineering": "Engineering"}
+TEAMS = {"quality-assurance": "Quality Assurance", "qp-release": "QP Release",
+         "clinical-operations": "Clinical Operations", "commercial": "Commercial"}
 MIN_TEXT, MAX_TEXT = 3, 1000
 
 VIEWER_SQL = "SELECT id, role, tenant_id, client_ids, teams, can_sign FROM users WHERE id = %s"

@@ -1,0 +1,178 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "PR-04.aps",
+ "version": "0.1.0",
+ "sop_type": "PR-04",
+ "title": "Aseptic process simulation and sterile operations",
+ "note": "The lifecycle archetype (L) with periodic runs: plan the simulation, run it with interventions, incubate and read, pass or fail (investigate, assess batches, repeat).",
+ "lanes": [
+  {
+   "id": "prod",
+   "role": "R-PROD",
+   "duties": "Plans and runs the simulation with its interventions.",
+   "basis": [
+    "ANX1-9.32"
+   ]
+  },
+  {
+   "id": "qc",
+   "role": "R-QC",
+   "duties": "Incubates and reads the units and reconciles them.",
+   "basis": [
+    "ANX1-9.47"
+   ]
+  },
+  {
+   "id": "qa",
+   "role": "R-QA",
+   "duties": "Approves the protocol and the result, and leads failure investigations.",
+   "basis": [
+    "ANX1-9.46"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "run",
+   "title": "Simulation"
+  },
+  {
+   "id": "result",
+   "title": "Result"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ap.start",
+   "kind": "start",
+   "label": "Simulation due",
+   "lane": "prod",
+   "phase": "run",
+   "text": "A simulation is due: a new process, a significant change, or the six-monthly run",
+   "basis": [
+    "ANX1-9.38",
+    "ANX1-9.38-freq"
+   ]
+  },
+  {
+   "id": "ap.run",
+   "kind": "task",
+   "label": "Run the simulation",
+   "lane": "prod",
+   "phase": "run",
+   "text": "Run the simulation under the approved protocol with nutrient media, imitating the routine process and its interventions, and record each intervention and person.",
+   "records": [
+    "APS batch record"
+   ],
+   "basis": [
+    "ANX1-9.32",
+    "ANX1-9.47",
+    "CFR-211.113b"
+   ]
+  },
+  {
+   "id": "ap.read",
+   "kind": "task",
+   "label": "Incubate and read",
+   "lane": "qc",
+   "phase": "run",
+   "text": "Incubate the filled units, inspect them for growth, and reconcile the units filled, incubated and not incubated.",
+   "records": [
+    "Incubation and reading record"
+   ],
+   "basis": [
+    "ANX1-9.47"
+   ]
+  },
+  {
+   "id": "ap.result",
+   "kind": "decision",
+   "label": "Zero growth?",
+   "lane": "qa",
+   "phase": "result",
+   "text": "Review the results and decide whether the simulation passed with zero growth.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Pass"
+    },
+    {
+     "id": "no",
+     "label": "Fail"
+    }
+   ],
+   "basis": [
+    "ANX1-9.46"
+   ]
+  },
+  {
+   "id": "ap.fail",
+   "kind": "subprocess",
+   "label": "Investigate the failure",
+   "lane": "qa",
+   "phase": "result",
+   "calls": [
+    "EV-01"
+   ],
+   "text": "Investigate the most probable cause, correct it, assess the batches made since the last successful simulation, and repeat the simulation ({{sop:EV-01}}).",
+   "records": [
+    "Failure investigation"
+   ],
+   "basis": [
+    "ANX1-9.46"
+   ]
+  },
+  {
+   "id": "ap.end",
+   "kind": "end",
+   "label": "Process verified",
+   "lane": "qa",
+   "phase": "result",
+   "text": "The aseptic process is verified until its next simulation",
+   "basis": [
+    "ANX1-9.32"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "ap.start",
+   "to": "ap.run",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "ap.run",
+   "to": "ap.read",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "ap.read",
+   "to": "ap.result",
+   "kind": "sequence"
+  },
+  {
+   "id": "e04",
+   "from": "ap.result",
+   "to": "ap.end",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e05",
+   "from": "ap.result",
+   "to": "ap.fail",
+   "kind": "outcome",
+   "outcome": "no"
+  },
+  {
+   "id": "e06",
+   "from": "ap.fail",
+   "to": "ap.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

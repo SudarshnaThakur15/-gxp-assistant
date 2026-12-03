@@ -1,0 +1,103 @@
+# Storage, stock rotation and status labelling (taxonomy MA-02), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/storage.yaml, or an evidence class).
+
+id: MA-02
+title: Storage, stock rotation and status labelling
+archetype: T
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How materials and products are stored under their required conditions, labelled with their status, segregated
+  by batch and rotated so that the oldest or first-expiring stock is used first.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- storage
+rules:
+- storage
+requirements:
+- storage
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} stores materials and products so that their quality is kept,
+      their status is always clear, and stock is used in the right order.
+    basis:
+    - CH5-5.7
+    - CFR-211.142
+    - CH4-4.24
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to the storage of starting materials, packaging materials, intermediates and finished
+      products at {{sites}}.
+    basis:
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rules
+  parent: general
+  title: Storage rules
+  blocks:
+  - p: >-
+      Each material and product is stored under the conditions set for it, in an orderly way that keeps batches
+      apart, and handled so that it cannot be contaminated. Storage conditions are monitored, and an excursion
+      is handled as a deviation ({{sop:EV-01}}).
+    basis:
+    - CH5-5.7
+    - CFR-211.142
+    - CFR-211.80b
+  - p: >-
+      Every container carries a clear label in the agreed format with its name, batch number, status and, where
+      appropriate, its expiry or retest date. Stock is rotated {{rotation}}.
+    basis:
+    - CH5-5.13
+    - CH5-5.32
+    - CH4-4.24
+    - C
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: Warehouse staff are trained in this procedure.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

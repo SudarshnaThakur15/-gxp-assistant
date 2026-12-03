@@ -1,0 +1,19 @@
+code: EU-DIR-2001-83
+title: "Directive 2001/83/EC on the Community code relating to medicinal products for human use"
+version: "consolidated text of 1 January 2025 (02001L0083-20250101)"
+status: effective
+doc_type: regulation  # EU legislation (a directive, applied through national law)
+effective_date: 2025-01-01  # date of this consolidated text
+review_date: null
+owner: European Union
+tenant: public
+client: null
+confidentiality: public
+# A consolidated text is a documentation tool; the Official Journal texts are authentic. Includes the
+# falsified medicines provisions added by Directive 2011/62/EU. A directive binds Member States and
+# applies to companies through national law; Northern Ireland has its own arrangements under the
+# Windsor Framework (confirm before relying on it).
+regulatory_status: in_force
+jurisdiction: [EU]
+source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02001L0083-20250101
+retrieved: 2026-11-30

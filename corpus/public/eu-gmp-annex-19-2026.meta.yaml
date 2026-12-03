@@ -1,0 +1,17 @@
+code: EU-GMP-ANX19
+title: "EudraLex Volume 4, Annex 19: Reference and Retention Samples (revised)"
+version: "C(2026) 4135 final, 23 June 2026"
+status: effective
+doc_type: guideline
+effective_date: 2026-09-24
+review_date: null
+owner: European Commission
+tenant: public
+client: null
+confidentiality: public
+# The revision applies in the EU from 24 September 2026. Great Britain applied the 2006 Annex 19 and has
+# not been confirmed to adopt this revision: confirm the MHRA position before relying on it for GB.
+regulatory_status: in_force
+jurisdiction: [EU]
+source_url: https://health.ec.europa.eu/document/download/831d392e-bcc4-4552-8011-2b724b8655de_en?filename=c2026-4135_en_act_en.pdf
+retrieved: 2026-11-30

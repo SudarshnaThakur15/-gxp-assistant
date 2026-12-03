@@ -1,0 +1,46 @@
+# Questions for investigational product labelling, shipping, returns and destruction (CT-01): where
+# shipments are recorded (L4), the procedures it hands over to (L3) and its own questions (L6).
+#
+# Defaults are labelled with their class of evidence and are NOT validated by a subject matter expert.
+
+questions:
+  - id: distribution_system
+    layer: L4
+    group: Systems
+    text: Where are shipments of investigational product to trial sites recorded?
+    type: text
+    profile: systems.distribution
+    required: true
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      RL-03: Release and import certification of investigational products
+      CT-02: Emergency unblinding and recall of investigational products
+      EV-01: Deviation management
+      EV-04: Change control
+    profile: sop_index
+    required: false
+
+  - id: destruction_route
+    layer: L6
+    group: Destruction
+    text: How is investigational product destroyed?
+    type: text
+    required: true
+    default:
+      class: P
+      mode: apply
+      value: by incineration through a licensed waste contractor, or at the trial site where the sponsor authorises it
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are labelling, shipment, return and destruction records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure, and for at least as long as the trial master file.", class: C, mode: apply}

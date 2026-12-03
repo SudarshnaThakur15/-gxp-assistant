@@ -1,0 +1,33 @@
+# Decision tables for the complaints SOP (EV-06). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q10]}
+        basis: ICH Q10 3.2.2 (complaints feed CAPA)
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH8]}
+        basis: EU GMP 8.1 to 8.19; MHRA applies the EU GMP Guide in Great Britain
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211], set: {us: true}}
+        basis: 21 CFR 211.198
+
+  - id: D-05.qp
+    hit_policy: first
+    rules:
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.qp_certification, true]}]}
+        then: {set: {qp_site: true}}
+        basis: EU GMP 8.1 (the QP who certified the batch is kept aware)
+      - when: {}
+        then: {set: {qp_site: false}}
+
+  - id: D-CMP.trend-default
+    hit_policy: first
+    rules:
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+        then: {set: {trend_default: [management_review, pqr]}}
+        basis: Complaints feed the product quality review and management review (ICH Q10 3.2.4)
+      - when: {}
+        then: {set: {trend_default: [management_review]}}

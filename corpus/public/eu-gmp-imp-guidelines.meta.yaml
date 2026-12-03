@@ -1,0 +1,19 @@
+code: EU-GMP-IMP
+title: "Detailed Commission guidelines on good manufacturing practice for investigational medicinal products for human use, pursuant to the second subparagraph of Article 63(1) of Regulation (EU) No 536/2014"
+version: "C(2017) 8179 final, 8 December 2017"
+status: effective
+doc_type: guideline
+effective_date: 2022-01-31  # applies with Regulation (EU) No 536/2014
+review_date: null
+owner: European Commission
+tenant: public
+client: null
+confidentiality: public
+# Complements Delegated Regulation (EU) 2017/1569. Listed in EudraLex Volume 4 as the new Annex 13;
+# Great Britain still applies the 2010 Annex 13. Investigational ATMPs follow EU GMP Part IV instead.
+regulatory_status: in_force
+jurisdiction: [EU, NI]
+required_qualifier: "These guidelines apply in the EU and Northern Ireland. In Great Britain, GMP for investigational medicinal products follows Annex 13 (2010)."
+source_url: https://health.ec.europa.eu/system/files/2017-12/guideline_adopted_1_en_act_part1_v3_0.pdf
+retrieved: 2026-11-30
+line_numbers: true  # every line is numbered in the margin; quote checks remove the numbers

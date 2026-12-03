@@ -1,0 +1,85 @@
+# Requirements for safety features and serialisation (PK-03). One quote each, word for word from the
+# source (pack_check verifies every quote against the corpus copy). `class`: R regime-specific.
+#
+# The safety features apply to medicinal products placed on the EU market. They do not apply in Great
+# Britain, and were disapplied in Northern Ireland from 1 January 2025 (to be confirmed). US product
+# identifiers (the Drug Supply Chain Security Act) are not in the corpus.
+
+requirements:
+  # --- the manufacturer placing the safety features
+  - id: REG161-14
+    source: EU-REG-2016-161
+    locator: "Article 14"
+    quote: >-
+      The manufacturer placing the safety features shall verify that the two-dimensional barcode carrying
+      the unique identifier complies with Articles 5 and 6, is readable and contains the correct
+      information.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.maker, true]}]}
+  - id: REG161-15
+    source: EU-REG-2016-161
+    locator: "Article 15"
+    quote: >-
+      The manufacturer placing the safety features shall keep records of every operation he performs with
+      or on the unique identifier on a pack of medicinal product for at least one year after the expiry
+      date of the pack or five years after the pack has been released for sale or distribution
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.maker, true]}]}
+  - id: REG161-16
+    source: EU-REG-2016-161
+    locator: "Article 16(1)"
+    quote: >-
+      the manufacturer shall verify the following: (a) the integrity of the anti-tampering device; (b) the
+      authenticity of the unique identifier and decommission it if replaced.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.maker, true]}]}
+  - id: REG161-18
+    source: EU-REG-2016-161
+    locator: "Article 18"
+    quote: >-
+      Where a manufacturer has reason to believe that the packaging of the medicinal product has been
+      tampered with, or the verification of the safety features shows that the product may not be
+      authentic, the manufacturer shall not release the product for sale or distribution and shall
+      immediately inform the relevant competent authorities.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.maker, true]}]}
+
+  # --- the marketing authorisation holder
+  - id: REG161-33
+    source: EU-REG-2016-161
+    locator: "Article 33(1)"
+    quote: >-
+      shall ensure that the information referred to in paragraph 2 is uploaded to the repositories system
+      before the medicinal product is released for sale or distribution by the manufacturer, and that it is
+      kept up to date thereafter.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.wholesaler_only, false]}]}
+
+  # --- wholesalers
+  - id: REG161-20
+    source: EU-REG-2016-161
+    locator: "Article 20"
+    quote: >-
+      A wholesaler shall verify the authenticity of the unique identifier of at least the following
+      medicinal products in his physical possession: (a) medicinal products returned to him by persons
+      authorised or entitled to supply medicinal products to the public or by another wholesaler;
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.gdp, true]}]}
+  - id: REG161-22
+    source: EU-REG-2016-161
+    locator: "Article 22"
+    quote: >-
+      A wholesaler shall verify the authenticity of and decommission the unique identifier of the following
+      medicinal products: (a) products which he intends to distribute outside of the Union;
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.gdp, true]}]}
+  - id: REG161-24
+    source: EU-REG-2016-161
+    locator: "Article 24"
+    quote: >-
+      A wholesaler shall not supply or export a medicinal product where he has reason to believe that its
+      packaging has been tampered with, or where the verification of the safety features of the medicinal
+      product indicates that the product may not be authentic. He shall immediately inform the relevant
+      competent authorities.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.gdp, true]}]}

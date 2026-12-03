@@ -1,0 +1,100 @@
+# Questions for the self-inspection SOP (AU-01): the procedures it hands over to (L3) and its own
+# questions (L6).
+#
+# No regulation prescribes the frequency, finding grades or report deadline below. The defaults are
+# labelled industry practice (P), are NOT validated by a subject matter expert, and policy defaults
+# are only offered: the client must accept or replace each one.
+
+questions:
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      EV-03: Corrective and preventive action (CAPA)
+      QS-02: Management review
+      QS-03: Quality risk management
+    profile: sop_index
+    required: false
+
+  - id: areas
+    layer: L6
+    group: Programme
+    text: Which areas does the self-inspection programme cover?
+    help: EU GMP 9.1 lists the areas for GMP and EU GDP 8.2 asks for all aspects of GDP; the default follows everything the client does.
+    type: multi
+    options:
+      personnel: personnel matters and training
+      premises: premises
+      equipment: equipment
+      documentation: documentation
+      production: production
+      quality_control: quality control
+      quality_review: product quality reviews and the actions they raise
+      batch_release: QP certification and batch release
+      distribution: distribution of the products
+      transport: transport of the products
+      complaints_recalls: complaints, returns and recalls
+      suppliers: suppliers and outsourced activities
+      data_integrity: data integrity of paper and electronic records
+      computerised: computerised systems
+      self_inspection: the self-inspection programme itself
+    option_when:
+      computerised: {eq: [answers.computerised_systems, true]}
+      batch_release: {eq: [answers.qp_certification, true]}
+      transport: {includes: [answers.org_types, distributor]}
+      quality_review: {eq: [rules.pqr, true]}
+    required: true
+    default_rule: rules.areas_default
+
+  - id: frequency
+    layer: L6
+    group: Programme
+    text: How often is each area inspected?
+    type: choice
+    options:
+      risk_based: at a frequency set by the risk of each area, and every area at least once every two years
+      annual: every area once a year
+    policy: true
+    required: true
+    default: {value: risk_based, class: P, note: Common practice; the programme is approved each year.}
+
+  - id: finding_grades
+    layer: L6
+    group: Findings
+    text: How are findings graded, and how soon must each be answered?
+    type: table
+    columns:
+      - {key: grade, label: Grade, type: text}
+      - {key: meaning, label: Meaning, type: text}
+      - {key: response, label: Response due, type: text}
+    min_rows: 2
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Industry practice, not SME-validated.
+      value:
+        - {grade: Critical, meaning: "A failure that has caused, or may cause, a product harmful to patients.", response: "Immediate action; CAPA plan within 5 working days"}
+        - {grade: Major, meaning: "A significant failure to meet GMP or the client's own procedures.", response: CAPA plan within 20 working days}
+        - {grade: Minor, meaning: "A departure from good practice with little effect on quality.", response: CAPA plan within 30 working days}
+
+  - id: report_within
+    layer: L6
+    group: Findings
+    text: How soon after an inspection is its report issued?
+    type: choice
+    options: {d10: within 10 working days, d15: within 15 working days, d20: within 20 working days}
+    policy: true
+    required: true
+    default: {value: d15, class: P, note: Common practice.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are self-inspection records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

@@ -1,0 +1,32 @@
+# Decision tables for the product quality review (QS-04). Hit policy and outputs as in qrm.yaml.
+# Tables run in order: the first sets the flags the others read.
+
+tables:
+  - id: D-PQ.role
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {eu_gb: false, shared: true, api: false}}
+        basis: Defaults; the rows below replace them where they apply (a later row wins)
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {set: {eu_gb: true}}
+        basis: EU GMP 1.10 and 1.11; MHRA applies the EU GMP Guide in Great Britain
+      - when: {all: [{includes: [answers.org_types, manufacturer]}, {not: {includes_any: [answers.org_types, [contract_manufacturer, virtual_sponsor]]}}]}
+        then: {set: {shared: false}}
+        basis: A manufacturer reviewing its own products; a contract manufacturer or a virtual company shares the review with the other party (EU GMP 1.11)
+      - when: {all: [{includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}, {includes: [answers.products, api]}]}
+        then: {set: {api: true}}
+        basis: ICH Q7 2.5 for a manufacturer of active substances
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {eq: [rules.eu_gb, true]}
+        then: {cite: [EU-GMP-CH1]}
+        basis: EU GMP 1.10 and 1.11
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211]}
+        basis: 21 CFR 211.180(e)
+      - when: {eq: [rules.api, true]}
+        then: {cite: [ICH-Q7]}
+        basis: ICH Q7 2.50 and 2.51

@@ -1,0 +1,112 @@
+# Suspected falsified products (taxonomy EV-10), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/falsified.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`. The US Drug Supply Chain Security Act and the GB Human Medicines Regulations are not in
+# the corpus: see the note in requirements/falsified.yaml.
+
+id: EV-10
+title: Suspected falsified products
+archetype: C
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a product suspected of being falsified is stopped, segregated, reported at once to the competent
+  authority and the marketing authorisation holder, investigated and disposed of, and how the risk of
+  falsified products entering the supply chain is kept low.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, falsified]
+rules: [falsified]
+requirements: [falsified]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} recognises and handles a product that is, or is suspected of
+          being, falsified, so that it does not reach patients and the competent authorities are told at once.
+        basis: [EU-CH8-8.6, GDP-6.4-inform, DIR-46g]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}}: to products found at receipt, in stock, in a complaint, or offered
+          to {{client}}, that are or may be falsified, including packs whose safety features show they may not
+          be authentic or have been tampered with. Complaints are handled under {{sop:EV-06}}.
+        basis: [P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: GDP, meaning: Good distribution practice, when: {eq: [rules.gdp, true]}}
+      - {term: GMP, meaning: Good manufacturing practice, when: {eq: [rules.gmp, true]}}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: prevention
+    parent: general
+    title: Keeping falsified products out
+    blocks:
+      - p: >-
+          {{client}} uses all the means available to keep falsified products out of the supply chain. When
+          suppliers are qualified and offers are assessed ({{sop:AU-02}}), particular attention is paid to
+          offers of products more likely to be falsified, large offers of products usually available only in
+          limited quantities, and out-of-range prices.
+        when: {eq: [rules.gdp, true]}
+        basis: [GDP-5.1, GDP-5.2-offers]
+      - p: >-
+          Every complaint and suspected quality defect is checked for signs of falsification ({{sop:EV-06}}).
+        when: {eq: [rules.gmp, true]}
+        basis: [EU-CH8-8.6]
+      - p: >-
+          A product suspected of falsification is kept apart from saleable stock in {{quarantine_area}}, and
+          every action taken on it is documented.
+        basis: [GDP-3.2-suspected, GDP-6.4-segregate, P]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: >-
+          Staff who receive, store, check or dispatch products are trained in this procedure, including how to
+          identify products and keep falsified products out of the supply chain.
+        basis: [GDP-2.4-training, P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

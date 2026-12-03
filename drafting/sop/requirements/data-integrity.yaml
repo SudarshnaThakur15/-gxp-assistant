@@ -1,0 +1,157 @@
+# Requirements for data governance and data integrity (QS-08). One quote each, word for word from the
+# source (pack_check verifies every quote against the corpus copy). `class`: U universal, R
+# regime-specific.
+
+requirements:
+  # --- MHRA GXP data integrity guidance (GB)
+  - id: MHRA-DI-3.1
+    source: MHRA-GXP-DI
+    locator: "3.1"
+    quote: The organisation needs to take responsibility for the systems used and the data they generate.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: MHRA-DI-3.3
+    source: MHRA-GXP-DI
+    locator: "3.3"
+    quote: The data governance policy (or equivalent) should be endorsed at the highest levels of the organisation.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: MHRA-DI-3.4
+    source: MHRA-GXP-DI
+    locator: "3.4"
+    quote: >-
+      Organisations are expected to implement, design and operate a documented system that provides an
+      acceptable state of control based on the data integrity risk with supporting rationale.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: MHRA-DI-3.4-dira
+    source: MHRA-GXP-DI
+    locator: "3.4"
+    quote: >-
+      An example of a suitable approach is to perform a data integrity risk assessment (DIRA) where the
+      processes that produce data or where data is obtained are mapped out and each of the formats and
+      their controls are identified and the data criticality and inherent risks documented.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: MHRA-DI-3.5
+    source: MHRA-GXP-DI
+    locator: "3.5"
+    quote: >-
+      Systems should maintain appropriate levels of control whilst wider data governance measures
+      should ensure that periodic audits can detect opportunities for data integrity failures within
+      the organisation's systems.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: MHRA-DI-3.6
+    source: MHRA-GXP-DI
+    locator: "3.6"
+    quote: >-
+      The effort and resource applied to assure the integrity of the data should be commensurate with
+      the risk and impact of a data integrity failure to the patient or environment.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: MHRA-DI-3.7
+    source: MHRA-GXP-DI
+    locator: "3.7"
+    quote: >-
+      Organisations should be aware that reverting from automated or computerised systems to
+      paper-based manual systems or vice-versa will not in itself remove the need for appropriate data
+      integrity controls.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: MHRA-DI-3.8
+    source: MHRA-GXP-DI
+    locator: "3.8"
+    quote: >-
+      Where data integrity weaknesses are identified, companies should ensure that appropriate corrective
+      and preventive actions are implemented across all relevant activities and systems and not in
+      isolation.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: MHRA-DI-3.9
+    source: MHRA-GXP-DI
+    locator: "3.9"
+    quote: >-
+      Appropriate notification to regulatory authorities should be made where significant data
+      integrity incidents have been identified.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: MHRA-DI-3.10
+    source: MHRA-GXP-DI
+    locator: "3.10"
+    quote: >-
+      data governance measures should ensure that data is complete, consistent, enduring and available
+      throughout the data lifecycle.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: MHRA-DI-6.4
+    source: MHRA-GXP-DI
+    locator: "6.4"
+    quote: >-
+      The data should be collected and maintained in a secure manner, so that they are attributable,
+      legible, contemporaneously recorded, original (or a true copy) and accurate.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: MHRA-DI-6.13
+    source: MHRA-GXP-DI
+    locator: "6.13"
+    quote: >-
+      An audit trail facilitates the reconstruction of the history of such events relating to the
+      record regardless of its medium, including the "who, what, when and why" of the action.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, GB]}, {eq: [rules.computerised, true]}]}
+
+  # --- EU GMP Chapter 4 (EU and GB)
+  - id: EU-CH4-4.1-integrity
+    source: EU-GMP-CH4
+    locator: "4.1"
+    quote: Appropriate controls should be in place to ensure the integrity of the record throughout the retention period.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.1-hybrid
+    source: EU-GMP-CH4
+    locator: "4.1"
+    quote: >-
+      Relationships and control measures for master documents, official copies, data handling and
+      records need to be stated for both hybrid and homogenous systems.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+
+  # --- EU GMP Annex 11 (EU and GB, computerised systems)
+  - id: ANX11-9
+    source: EU-GMP-ANX11
+    locator: "9"
+    quote: >-
+      For change or deletion of GMP-relevant data the reason should be documented. Audit trails need to
+      be available and convertible to a generally intelligible form and regularly reviewed.
+    class: R
+    applies_when: {eq: [rules.computerised_eu, true]}
+  - id: ANX11-12.1
+    source: EU-GMP-ANX11
+    locator: "12.1"
+    quote: Physical and/or logical controls should be in place to restrict access to computerised system to authorised persons.
+    class: R
+    applies_when: {eq: [rules.computerised_eu, true]}
+  - id: ANX11-12.3
+    source: EU-GMP-ANX11
+    locator: "12.3"
+    quote: Creation, change, and cancellation of access authorisations should be recorded.
+    class: R
+    applies_when: {eq: [rules.computerised_eu, true]}
+
+  # --- 21 CFR Part 211 (US)
+  - id: CFR-211.68b-auth
+    source: US-CFR-211
+    locator: "211.68(b)"
+    quote: >-
+      Appropriate controls shall be exercised over computer or related systems to assure that changes in
+      master production and control records or other records are instituted only by authorized
+      personnel.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, US]}, {eq: [rules.computerised, true]}]}
+  - id: CFR-211.68b-backup
+    source: US-CFR-211
+    locator: "211.68(b)"
+    quote: A backup file of data entered into the computer or related system shall be maintained
+    class: R
+    applies_when: {all: [{includes: [answers.markets, US]}, {eq: [rules.computerised, true]}]}

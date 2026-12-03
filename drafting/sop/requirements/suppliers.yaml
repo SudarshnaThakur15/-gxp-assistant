@@ -1,0 +1,131 @@
+# Requirements for supplier qualification and monitoring (AU-02). One quote each, word for word from
+# the source (pack_check verifies every quote against the corpus copy). `class`: U universal, R
+# regime-specific.
+
+requirements:
+  # --- ICH Q10 (every regime covered)
+  - id: Q10-2.7a
+    source: ICH-Q10
+    locator: "2.7 (a)"
+    quote: >-
+      Assessing prior to outsourcing operations or selecting material suppliers, the suitability and
+      competence of the other party to carry out the activity or provide the material using a defined
+      supply chain (e.g., audits, material evaluations, qualification);
+    class: U
+  - id: Q10-2.7c
+    source: ICH-Q10
+    locator: "2.7 (c)"
+    quote: >-
+      Monitoring and review of the performance of the contract acceptor or the quality of the material
+      from the provider, and the identification and implementation of any needed improvements;
+    class: U
+  - id: Q10-2.7d
+    source: ICH-Q10
+    locator: "2.7 (d)"
+    quote: Monitoring incoming ingredients and materials to ensure they are from approved sources using the agreed supply chain.
+    class: U
+
+  # --- EU GMP Chapter 5 (EU and GB manufacturers)
+  - id: EU-CH5-5.27-documented
+    source: EU-GMP-CH5
+    locator: "5.27"
+    quote: >-
+      The selection, qualification, approval and maintenance of suppliers of starting materials, together
+      with their purchase and acceptance, should be documented as part of the pharmaceutical quality
+      system.
+    class: R
+    applies_when: {eq: [rules.materials_eu, true]}
+  - id: EU-CH5-5.27-risk
+    source: EU-GMP-CH5
+    locator: "5.27"
+    quote: >-
+      The level of supervision should be proportionate to the risks posed by the individual materials,
+      taking account of their source, manufacturing process, supply chain complexity and the final use to
+      which the material is put in the medicinal product.
+    class: R
+    applies_when: {eq: [rules.materials_eu, true]}
+  - id: EU-CH5-5.27-evidence
+    source: EU-GMP-CH5
+    locator: "5.27"
+    quote: The supporting evidence for each supplier / material approval should be maintained.
+    class: R
+    applies_when: {eq: [rules.materials_eu, true]}
+  - id: EU-CH5-5.27-staff
+    source: EU-GMP-CH5
+    locator: "5.27"
+    quote: >-
+      Staff involved in these activities should have a current knowledge of the suppliers, the supply
+      chain and the associated risks involved.
+    class: R
+    applies_when: {eq: [rules.materials_eu, true]}
+  - id: EU-CH5-5.27-direct
+    source: EU-GMP-CH5
+    locator: "5.27"
+    quote: Where possible, starting materials should be purchased directly from the manufacturer of the starting material.
+    class: R
+    applies_when: {eq: [rules.materials_eu, true]}
+  - id: EU-CH5-5.28
+    source: EU-GMP-CH5
+    locator: "5.28"
+    quote: >-
+      Appropriate aspects of the production, testing and control, including handling, labelling, packaging
+      and distribution requirements, complaints, recalls and rejection procedures should be documented in
+      a formal quality agreement or specification.
+    class: R
+    applies_when: {eq: [rules.materials_eu, true]}
+  - id: EU-CH5-5.29-trace
+    source: EU-GMP-CH5
+    locator: "5.29"
+    quote: >-
+      Supply chain traceability should be established and the associated risks, from active substance
+      starting materials to the finished medicinal product, should be formally assessed and periodically
+      verified.
+    class: R
+    applies_when: {eq: [rules.materials_eu, true]}
+  - id: EU-CH5-5.29-audit
+    source: EU-GMP-CH5
+    locator: "5.29"
+    quote: >-
+      Audits should be carried out at the manufacturers and distributors of active substances to confirm
+      that they comply with the relevant good manufacturing practice and good distribution practice
+      requirements.
+    class: R
+    applies_when: {eq: [rules.materials_eu, true]}
+  - id: EU-CH5-5.45
+    source: EU-GMP-CH5
+    locator: "5.45"
+    quote: >-
+      The selection, qualification, approval and maintenance of suppliers of primary and printed packaging
+      materials shall be accorded attention similar to that given to starting materials.
+    class: R
+    applies_when: {eq: [rules.materials_eu, true]}
+
+  # --- EU GMP Annex 11 (EU and GB, computerised systems)
+  - id: ANX11-3.1
+    source: EU-GMP-ANX11
+    locator: "3.1"
+    quote: >-
+      formal agreements must exist between the manufacturer and any third parties, and these agreements
+      should include clear statements of the responsibilities of the third party.
+    class: R
+    applies_when: {eq: [rules.computerised_eu, true]}
+  - id: ANX11-3.2
+    source: EU-GMP-ANX11
+    locator: "3.2"
+    quote: >-
+      The competence and reliability of a supplier are key factors when selecting a product or service
+      provider. The need for an audit should be based on a risk assessment.
+    class: R
+    applies_when: {eq: [rules.computerised_eu, true]}
+
+  # --- 21 CFR 211.84 (US manufacturers)
+  - id: CFR-211.84d2
+    source: US-CFR-211
+    locator: "211.84(d)(2)"
+    quote: >-
+      a report of analysis may be accepted from the supplier of a component, provided that at least one
+      specific identity test is conducted on such component by the manufacturer, and provided that the
+      manufacturer establishes the reliability of the supplier's analyses through appropriate validation
+      of the supplier's test results at appropriate intervals.
+    class: R
+    applies_when: {eq: [rules.materials_us, true]}

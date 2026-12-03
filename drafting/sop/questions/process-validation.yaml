@@ -1,0 +1,44 @@
+questions:
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      FE-01: Validation master plan, qualification and requalification
+      QS-04: Product quality review
+      QS-05: Quality metrics and trending
+      EV-04: Change control
+      EV-01: Deviation management
+    profile: sop_index
+    required: false
+  - id: approach
+    layer: L6
+    group: Approach
+    text: Which approach does the client use to validate processes?
+    type: choice
+    options:
+      traditional: "traditional: a set number of consecutive batches under routine conditions, normally at least three, followed by ongoing process verification"
+      continuous: "continuous process verification for products developed by quality by design, with traditional validation for others"
+    policy: true
+    required: true
+    default: {value: traditional, class: P, note: The usual approach; Annex 15 accepts others.}
+  - id: opv_review
+    layer: L6
+    group: Ongoing verification
+    text: How often is ongoing process verification reviewed?
+    type: choice
+    options:
+      pqr: at each product quality review, at least once a year
+      quarterly: every quarter for each product, and at each product quality review
+    policy: true
+    required: true
+    default: {value: pqr, class: P, note: Common practice.}
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are process validation records kept?
+    type: text
+    required: true
+    default: {value: "For as long as the product is made, and then as set in the client's record retention procedure.", class: C, mode: apply}

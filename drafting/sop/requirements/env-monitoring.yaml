@@ -1,0 +1,80 @@
+# Requirements for environmental monitoring (FE-06). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+# FDA's guidance on sterile drug products produced by aseptic processing (2004) is not in the corpus.
+
+requirements:
+- id: ANX1-9.1
+  source: EU-GMP-ANX1
+  locator: "9.1"
+  quote: >-
+    The site's environmental and process monitoring programme forms part of the overall CCS and is used to
+    monitor the controls designed to minimize the risk of microbial and particle contamination.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - eq:
+      - answers.sterile
+      - true
+- id: ANX1-9.3
+  source: EU-GMP-ANX1
+  locator: "9.3"
+  quote: >-
+    The information from these systems should be used for routine batch certification/release and for periodic
+    assessment during process review or investigation.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - eq:
+      - answers.sterile
+      - true
+- id: ANX1-9.4
+  source: EU-GMP-ANX1
+  locator: "9.4"
+  quote: An environmental monitoring programme should be established and documented.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - eq:
+      - answers.sterile
+      - true
+- id: ANX1-9.10
+  source: EU-GMP-ANX1
+  locator: "9.10"
+  quote: >-
+    Alert levels for grade A (total particle only) grade B, grade C and grade D should be set such that adverse
+    trends
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - eq:
+      - answers.sterile
+      - true
+- id: CFR-211.42-iv
+  source: US-CFR-211
+  locator: 211.42(c)(10)(iv)
+  quote: A system for monitoring environmental conditions;
+  class: R
+  applies_when:
+    all:
+    - includes:
+      - answers.markets
+      - US
+    - eq:
+      - answers.sterile
+      - true

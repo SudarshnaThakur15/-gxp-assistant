@@ -1,0 +1,176 @@
+# Requirements for investigational product labelling, shipping, returns and destruction (CT-01). One
+# quote each, word for word from the source (pack_check verifies every quote against the corpus copy).
+# `class`: U universal, R regime-specific.
+#
+# Not in the corpus: Annex VI of Regulation (EU) No 536/2014 (the particulars on an EU label) and the
+# amended UK Clinical Trials Regulations (the GB label from 28 April 2026). The SOP refers to them by
+# name; their particulars are not quoted. Annex 13's own labelling section no longer applies in GB.
+
+requirements:
+  # --- labelling
+  - id: IMP-6.6-labelling
+    source: EU-GMP-IMP
+    locator: "6.6"
+    quote: >-
+      Labelling of investigation medicinal products shall comply with the requirements of Article 66, 67,
+      68 and 69 of Regulation (EU) No 536/2014. A list of information which shall appear on the labelling
+      is set out in Annex VI to the said Regulation. The labelling operation should be performed at an
+      authorised manufacturing site that complies with the requirements of Article 61(1) of Regulation (EU)
+      No 536/2014.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: IMP-6.6-expiry
+    source: EU-GMP-IMP
+    locator: "6.6"
+    quote: >-
+      If it becomes necessary to change the expiry date, an additional label should be affixed to the
+      investigational medicinal product. This additional label should state the new expiry date and repeat
+      the batch number and clinical trial reference number.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: MHRA-CT-labelling
+    source: MHRA-CT-GMP
+    locator: "3"
+    quote: >-
+      The details with regards to labelling from the 28 April 2026 are now defined within the Clinical
+      Trials Regulations (as amended by the Medicines for Human Use (Clinical Trials) (Amendment)
+      Regulations 2025).
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: E6-3.15.2-a-label
+    source: ICH-E6R3
+    locator: "3.15.2 (a)"
+    quote: >-
+      is coded and labelled in a manner that protects the blinding, if applicable. In addition, the
+      labelling should comply with applicable regulatory requirement(s).
+    class: U
+    applies_when: {eq: [rules.sponsor, true]}
+  - id: CFR-312.6a
+    source: US-CFR-312
+    locator: "312.6(a)"
+    quote: >-
+      The immediate package of an investigational new drug intended for human use shall bear a label with
+      the statement "Caution: New Drug—Limited by Federal (or United States) law to investigational use."
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+
+  # --- shipment records
+  - id: E6-3.15.3-ii
+    source: ICH-E6R3
+    locator: "3.15.3 (ii)"
+    quote: >-
+      Maintain records that document the identity, shipment, receipt, return and destruction or alternative
+      disposition of the investigational product(s) (see Appendix C);
+    class: U
+    applies_when: {eq: [rules.sponsor, true]}
+  - id: CFR-312.57a
+    source: US-CFR-312
+    locator: "312.57(a)"
+    quote: >-
+      A sponsor shall maintain adequate records showing the receipt, shipment, or other disposition of the
+      investigational drug. These records are required to include, as appropriate, the name of the
+      investigator to whom the drug is shipped, and the date, quantity, and batch or code mark of each such
+      shipment.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, US]}, {eq: [rules.sponsor, true]}]}
+
+  # --- returns
+  - id: ANX13-51
+    source: EU-GMP-ANX13
+    locator: "51"
+    quote: >-
+      Investigational medicinal products should be returned on agreed conditions defined by the sponsor,
+      specified in approved written procedures.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: ANX13-52
+    source: EU-GMP-ANX13
+    locator: "52"
+    quote: >-
+      Returned investigational medicinal products should be clearly identified and stored in an
+      appropriately controlled, dedicated area. Inventory records of the returned medicinal products should
+      be kept.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: IMP-11.2
+    source: EU-GMP-IMP
+    locator: "11.2"
+    quote: >-
+      Returned investigational medicinal products should be clearly identified and stored in an
+      appropriately controlled, dedicated area. Inventory records of returned products should be kept.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: CFR-312.59
+    source: US-CFR-312
+    locator: "312.59"
+    quote: >-
+      The sponsor shall assure the return of all unused supplies of the investigational drug from each
+      individual investigator whose participation in the investigation is discontinued or terminated. The
+      sponsor may authorize alternative disposition of unused supplies of the investigational drug provided
+      this alternative disposition does not expose humans to risks from the drug.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, US]}, {eq: [rules.sponsor, true]}]}
+  - id: E6-3.15.3-iv
+    source: ICH-E6R3
+    locator: "3.15.3 (iv)"
+    quote: >-
+      Maintain a process for the disposition of unused investigational product(s) and for the documentation
+      of this disposition;
+    class: U
+    applies_when: {eq: [rules.sponsor, true]}
+
+  # --- reconciliation and destruction
+  - id: ANX13-53
+    source: EU-GMP-ANX13
+    locator: "53"
+    quote: >-
+      The Sponsor is responsible for the destruction of unused and/or returned investigational medicinal
+      products. Investigational medicinal products should therefore not be destroyed without prior written
+      authorisation by the Sponsor.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: ANX13-54
+    source: EU-GMP-ANX13
+    locator: "54"
+    quote: >-
+      The delivered, used and recovered quantities of product should be recorded, reconciled and verified by
+      or on behalf of the sponsor for each trial site and each trial period. Destruction of unused
+      investigational medicinal products should be carried out for a given trial site or a given trial
+      period only after any discrepancies have been investigated and satisfactorily explained and the
+      reconciliation has been accepted.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: ANX13-55
+    source: EU-GMP-ANX13
+    locator: "55"
+    quote: >-
+      When destruction of investigational medicinal products takes place a dated certificate of, or receipt
+      for destruction, should be provided to the sponsor. These documents should clearly identify, or allow
+      traceability to, the batches and/or patient numbers involved and the actual quantities destroyed.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: IMP-11.3-authorise
+    source: EU-GMP-IMP
+    locator: "11.3"
+    quote: >-
+      The manufacturer or sponsor's representative should destroy investigational medicinal products only
+      with prior written authorisation by the sponsor.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: IMP-11.3-reconcile
+    source: EU-GMP-IMP
+    locator: "11.3"
+    quote: >-
+      Destruction of unused investigational medicinal products should be carried out only after
+      reconciliation of delivered, used and recovered products and after investigation and satisfactory
+      explanation of any discrepancies upon which the reconciliation has been accepted.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: IMP-11.3-records
+    source: EU-GMP-IMP
+    locator: "11.3"
+    quote: >-
+      Records of destruction operations should be retained, including a dated certificate of destruction or
+      a receipt for destruction to the sponsor.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}

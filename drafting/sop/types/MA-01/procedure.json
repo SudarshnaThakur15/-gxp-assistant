@@ -1,0 +1,195 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "MA-01.materials-receipt",
+ "version": "0.1.0",
+ "sop_type": "MA-01",
+ "title": "Receipt, quarantine, sampling and release of materials",
+ "note": "The status flow archetype (S): receive and check, quarantine, sample and test, release or reject.",
+ "lanes": [
+  {
+   "id": "wh",
+   "role": "R-DIST",
+   "duties": "Checks each delivery, quarantines and labels it, and records the receipt.",
+   "basis": [
+    "CH5-5.30",
+    "CFR-211.82"
+   ]
+  },
+  {
+   "id": "qc",
+   "role": "R-QC",
+   "duties": "Samples and tests each batch, and releases or rejects it.",
+   "basis": [
+    "CH5-5.34",
+    "CFR-211.87"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "receive",
+   "title": "Receipt"
+  },
+  {
+   "id": "release",
+   "title": "Testing and release"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "mr.start",
+   "kind": "start",
+   "label": "Delivery arrives",
+   "lane": "wh",
+   "phase": "receive",
+   "text": "A delivery of material arrives",
+   "basis": [
+    "CH4-4.22"
+   ]
+  },
+  {
+   "id": "mr.check",
+   "kind": "task",
+   "label": "Check the delivery",
+   "lane": "wh",
+   "phase": "receive",
+   "text": "Check the delivery against the order and the approved supplier, and check containers, seals and labels. Report any damage to quality control.",
+   "records": [
+    "Receipt record"
+   ],
+   "basis": [
+    "CH5-5.30",
+    "CH5-5.4",
+    "CFR-211.82",
+    "CH5-5.3"
+   ]
+  },
+  {
+   "id": "mr.quarantine",
+   "kind": "task",
+   "label": "Quarantine and label",
+   "lane": "wh",
+   "phase": "receive",
+   "text": "Give each batch a receipt number, label its containers as in quarantine, and record it in {{erp}}.",
+   "basis": [
+    "CH5-5.5",
+    "CH5-5.47",
+    "CH5-5.31",
+    "CFR-211.82b"
+   ]
+  },
+  {
+   "id": "mr.test",
+   "kind": "decision",
+   "label": "Meets specification?",
+   "lane": "qc",
+   "phase": "release",
+   "text": "Sample and test each batch ({{sop:LB-01}}), at least for identity, and decide whether it meets its specification.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "No"
+    }
+   ],
+   "records": [
+    "Test results"
+   ],
+   "basis": [
+    "CH5-5.35",
+    "CFR-211.122a",
+    "CFR-211.80a"
+   ]
+  },
+  {
+   "id": "mr.release",
+   "kind": "task",
+   "label": "Release",
+   "lane": "qc",
+   "phase": "release",
+   "text": "Release the batch in {{erp}}, set its retest date, and relabel its containers.",
+   "records": [
+    "Release record"
+   ],
+   "basis": [
+    "CH5-5.34",
+    "CFR-211.87"
+   ]
+  },
+  {
+   "id": "mr.reject",
+   "kind": "subprocess",
+   "label": "Reject",
+   "lane": "qc",
+   "phase": "release",
+   "calls": [
+    "MA-04"
+   ],
+   "text": "Reject the batch and hand it over for disposal ({{sop:MA-04}}).",
+   "basis": [
+    "CFR-211.87"
+   ]
+  },
+  {
+   "id": "mr.end",
+   "kind": "end",
+   "label": "Status decided",
+   "lane": "qc",
+   "phase": "release",
+   "text": "The batch is released or rejected",
+   "basis": [
+    "CH5-5.34"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "mr.start",
+   "to": "mr.check",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "mr.check",
+   "to": "mr.quarantine",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "mr.quarantine",
+   "to": "mr.test",
+   "kind": "sequence"
+  },
+  {
+   "id": "e04",
+   "from": "mr.test",
+   "to": "mr.release",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e05",
+   "from": "mr.test",
+   "to": "mr.reject",
+   "kind": "outcome",
+   "outcome": "no"
+  },
+  {
+   "id": "e06",
+   "from": "mr.release",
+   "to": "mr.end",
+   "kind": "sequence"
+  },
+  {
+   "id": "e07",
+   "from": "mr.reject",
+   "to": "mr.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

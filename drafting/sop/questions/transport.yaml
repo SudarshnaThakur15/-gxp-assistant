@@ -1,0 +1,42 @@
+# Questions for transport and temperature control (DS-02). Defaults are labelled with their class of evidence and
+# are NOT validated by a subject matter expert; policy defaults are only offered.
+
+questions:
+- id: sop_refs
+  layer: L3
+  group: Related procedures
+  text: Which of the client's procedures does this SOP hand work over to?
+  help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+  type: sop_refs
+  sop_types:
+    EV-11: Temperature excursions in storage and transport
+    AU-03: Outsourced activities and quality agreements
+    FE-02: Calibration
+  profile: sop_index
+  required: false
+- id: logger
+  layer: L6
+  group: Monitoring
+  text: How is temperature monitored in transit?
+  type: choice
+  options:
+    logger: by a calibrated data logger in each temperature-controlled consignment, read on arrival
+    vehicle: >-
+      by the calibrated monitoring system of each temperature-controlled vehicle, with the record sent with
+      the delivery
+  policy: true
+  required: true
+  default:
+    value: logger
+    class: P
+    note: Common practice.
+- id: retention
+  layer: L6
+  group: Records
+  text: How long are the records of this procedure kept?
+  type: text
+  required: true
+  default:
+    value: As set in the client's record retention procedure.
+    class: C
+    mode: apply

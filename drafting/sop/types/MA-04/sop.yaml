@@ -1,0 +1,101 @@
+# Rejected material and destruction (taxonomy MA-04), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/rejected.yaml, or an evidence class).
+
+id: MA-04
+title: Rejected material and destruction
+archetype: S
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How rejected, obsolete and unwanted materials and products are labelled, kept apart in a restricted area,
+  and returned, reprocessed or destroyed with approval and a record.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- rejected
+rules:
+- rejected
+requirements:
+- rejected
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} keeps rejected and obsolete materials and products out of use
+      and disposes of them with approval and a record.
+    basis:
+    - CH5-5.66
+    - CFR-211.89
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to rejected starting materials, packaging materials, intermediates and products,
+      and to obsolete printed packaging materials, at {{sites}}.
+    basis:
+    - CH5-5.48
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rules
+  parent: general
+  title: Rules
+  blocks:
+  - p: >-
+      Rejected material is clearly labelled as rejected and kept in a restricted area, apart from usable stock,
+      so that it cannot be used. Its return to the supplier, reprocessing ({{sop:PR-05}}) or destruction is
+      approved and recorded.
+    basis:
+    - CH5-5.66
+    - CFR-211.89
+    - CFR-211.122b
+  - p: >-
+      Obsolete printed and primary packaging material is destroyed and its destruction recorded. Destruction
+      is carried out by {{destruction_by}}.
+    basis:
+    - CH5-5.48
+    - C
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: Warehouse and quality staff who handle rejected material are trained in this procedure.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

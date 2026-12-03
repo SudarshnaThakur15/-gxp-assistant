@@ -1,0 +1,28 @@
+{
+  "schema": "gxp.procedure/v1", "id": "PR-02.process-validation", "version": "0.1.0", "sop_type": "PR-02",
+  "title": "Process validation and ongoing process verification",
+  "note": "Lifecycle (L): protocol, validation batches, report and approval, then ongoing process verification feeding the product quality review.",
+  "lanes": [
+    {"id": "val", "role": "R-VAL", "duties": "Writes the protocol, coordinates the validation batches, evaluates the data and writes the report.", "basis": ["ANX15-5.21"]},
+    {"id": "prod", "role": "R-PROD", "duties": "Makes the validation batches under routine conditions as the protocol sets.", "basis": ["ANX15-5.20"]},
+    {"id": "qa", "role": "R-QA", "duties": "Approves protocols and reports, and reviews ongoing process verification.", "basis": ["ANX15-5.31"]}
+  ],
+  "phases": [{"id": "validate", "title": "Process validation"}, {"id": "verify", "title": "Ongoing process verification"}],
+  "nodes": [
+    {"id": "pv.start", "kind": "start", "label": "Process to validate", "lane": "val", "phase": "validate", "text": "A new process, a transferred process or a significant change needs validating", "basis": ["ANX15-5.7"]},
+    {"id": "pv.protocol", "kind": "task", "label": "Write the protocol", "lane": "val", "phase": "validate", "text": "Write the protocol with the critical parameters, quality attributes, acceptance criteria and number of batches, and have QA approve it.", "records": ["Process validation protocol"], "basis": ["ANX15-5.21", "ANX15-5.14"]},
+    {"id": "pv.batches", "kind": "task", "label": "Make the batches", "lane": "prod", "phase": "validate", "text": "Make the validation batches under routine conditions as the protocol sets, recording any deviation ({{sop:EV-01}}).", "records": ["Batch records"], "basis": ["ANX15-5.20", "CFR-211.100a-pv"]},
+    {"id": "pv.report", "kind": "decision", "label": "Process validated?", "lane": "qa", "phase": "validate", "text": "Review the report of the results against the acceptance criteria and decide whether the process is validated.", "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "No"}], "records": ["Process validation report"], "basis": ["ANX15-5.7", "CFR-211.110a"]},
+    {"id": "pv.opv", "kind": "task", "label": "Verify ongoing", "lane": "val", "phase": "verify", "text": "Monitor product quality and process trends under the ongoing verification protocol, and report them for review.", "records": ["Ongoing process verification report"], "basis": ["ANX15-5.29", "ANX15-5.31", "ANX15-5.32"]},
+    {"id": "pv.end", "kind": "end", "label": "Process in control", "lane": "val", "phase": "verify", "text": "The process remains validated and in a state of control", "basis": ["ANX15-5.29"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "pv.start", "to": "pv.protocol", "kind": "sequence"},
+    {"id": "e02", "from": "pv.protocol", "to": "pv.batches", "kind": "sequence"},
+    {"id": "e03", "from": "pv.batches", "to": "pv.report", "kind": "sequence"},
+    {"id": "e04", "from": "pv.report", "to": "pv.opv", "kind": "outcome", "outcome": "yes"},
+    {"id": "e05", "from": "pv.report", "to": "pv.protocol", "kind": "rework", "outcome": "no", "label": "Investigate and repeat"},
+    {"id": "e06", "from": "pv.opv", "to": "pv.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

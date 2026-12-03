@@ -1,0 +1,60 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "DC-04.forms",
+  "version": "0.1.0",
+  "sop_type": "DC-04",
+  "title": "Control of blank forms and templates",
+  "note": "The task archetype (T): request, issue a numbered controlled copy, use, return, reconcile, investigate anything missing, file.",
+  "lanes": [
+    {"id": "user", "role": "R-DOER",
+     "duties": "Requests the forms needed, records data on them at the time of the activity, and returns every copy, including voided ones.",
+     "basis": ["MHRA-DI-6.7-forms", "P"]},
+    {"id": "doc", "role": "R-DOCCTRL",
+     "duties": "Issues numbered controlled copies from the approved masters, logs them and reconciles them on return.",
+     "basis": ["MHRA-DI-6.7-forms", "EU-CH4-4.2-reproduction"]},
+    {"id": "qa", "role": "R-QA",
+     "duties": "Has any form that cannot be accounted for investigated.",
+     "basis": ["MHRA-DI-5.1-proformas"]}
+  ],
+  "phases": [
+    {"id": "issue", "title": "Issue and use"},
+    {"id": "reconcile", "title": "Return and reconciliation"}
+  ],
+  "nodes": [
+    {"id": "fm.start", "kind": "start", "label": "Form needed", "lane": "user", "phase": "issue",
+     "text": "A blank form, worksheet, logbook or notebook is needed for GMP work", "basis": ["P"]},
+    {"id": "fm.request", "kind": "task", "label": "Request the form", "lane": "user", "phase": "issue",
+     "text": "Request the form from Document Control, stating the batch, test or study it is for.",
+     "basis": ["MHRA-DI-5.1-proformas"]},
+    {"id": "fm.issue", "kind": "task", "label": "Issue a controlled copy", "lane": "doc", "phase": "issue",
+     "text": "Issue a controlled copy of the current approved master, check it against the master, give it a unique number, and record it in {{forms_log}} with the person, the date and the purpose.",
+     "records": ["Form issue log entry"], "basis": ["MHRA-DI-6.7-forms", "EU-CH4-4.2-reproduction", "CFR-211.188a"]},
+    {"id": "fm.use", "kind": "task", "label": "Record and return", "lane": "user", "phase": "issue",
+     "text": "Record the data on the form at the time of the activity, following good documentation practice ({{sop:DC-02}}). Void a spoiled copy instead of discarding it, and return every copy issued.",
+     "basis": ["MHRA-DI-5.1-proformas", "P"]},
+    {"id": "fm.reconcile", "kind": "decision", "label": "All accounted for?", "lane": "doc", "phase": "reconcile",
+     "text": "Reconcile the copies returned, including voided ones, against {{forms_log}}, and decide whether every copy issued is accounted for.",
+     "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "No"}],
+     "records": ["Reconciliation"], "basis": ["MHRA-DI-6.7-forms", "MHRA-DI-5.1-proformas"]},
+    {"id": "fm.investigate", "kind": "subprocess", "label": "Investigate the gap", "lane": "qa", "phase": "reconcile",
+     "calls": ["EV-12"],
+     "text": "Investigate any copy or page that cannot be accounted for as a possible data integrity incident ({{sop:EV-12}}).",
+     "records": ["Investigation of the missing copy"], "basis": ["MHRA-DI-5.1-proformas"]},
+    {"id": "fm.file", "kind": "task", "label": "File the record", "lane": "doc", "phase": "reconcile",
+     "text": "File the completed form as a record with its reconciliation.",
+     "basis": ["P"]},
+    {"id": "fm.end", "kind": "end", "label": "Form accounted for", "lane": "doc", "phase": "reconcile",
+     "text": "Every copy issued is accounted for and filed", "basis": ["MHRA-DI-6.7-forms"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "fm.start", "to": "fm.request", "kind": "sequence"},
+    {"id": "e02", "from": "fm.request", "to": "fm.issue", "kind": "sequence"},
+    {"id": "e03", "from": "fm.issue", "to": "fm.use", "kind": "sequence"},
+    {"id": "e04", "from": "fm.use", "to": "fm.reconcile", "kind": "sequence"},
+    {"id": "e05", "from": "fm.reconcile", "to": "fm.file", "kind": "outcome", "outcome": "yes"},
+    {"id": "e06", "from": "fm.reconcile", "to": "fm.investigate", "kind": "outcome", "outcome": "no"},
+    {"id": "e07", "from": "fm.investigate", "to": "fm.file", "kind": "sequence"},
+    {"id": "e08", "from": "fm.file", "to": "fm.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

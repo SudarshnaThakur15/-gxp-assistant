@@ -1,0 +1,179 @@
+# Data governance and data integrity SOP (taxonomy QS-08), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/data-integrity.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: QS-08
+title: Data governance and data integrity
+archetype: G
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client governs its GMP data: policy endorsed at the top, data integrity risk assessment of each
+  process and system, controls in proportion to the risk, audit trail and access review, audits and the
+  handling of data integrity incidents.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, data-integrity]
+rules: [data-integrity]
+requirements: [data-integrity]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} governs its GMP data, so that data are complete,
+          consistent and accurate in every form, and stay so for as long as they are kept.
+        basis: [MHRA-DI-3.1, MHRA-DI-3.10, EU-CH4-4.1-integrity]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}} and to every process and system that creates, processes,
+          reviews, stores or archives GMP data, on paper, electronically or in hybrid form. Moving a
+          process from computerised to paper records, or the reverse, does not remove the need for
+          controls.
+        basis: [MHRA-DI-3.7, EU-CH4-4.1-hybrid]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: definitions
+    parent: terms
+    title: Definitions
+    generate: definitions
+    terms:
+      - Data integrity
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: ALCOA, meaning: "Attributable, legible, contemporaneous, original and accurate"}
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: DIRA, meaning: Data integrity risk assessment}
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: governance
+    parent: general
+    title: Governance
+    blocks:
+      - p: >-
+          {{client}} takes responsibility for the systems it uses and the data they generate. Its data
+          governance policy is endorsed by {{endorsed_by}}, and the effort spent on data integrity is in
+          proportion to the risk that a failure would pose to patients.
+        basis: [MHRA-DI-3.1, MHRA-DI-3.3, MHRA-DI-3.6]
+      - p: >-
+          Managers do not set targets or reward behaviour that could encourage anyone to compromise
+          data, and anyone may report a data integrity concern without blame.
+        basis: [P]
+
+  - id: principles
+    parent: general
+    title: Principles
+    blocks:
+      - p: "GMP data are:"
+        basis: [MHRA-DI-6.4, MHRA-DI-3.10]
+      - bullets:
+          - "attributable to the person who created or changed them"
+          - "legible and permanent"
+          - "recorded at the time of the activity"
+          - "original, or a certified true copy"
+          - "accurate"
+          - "complete, consistent, enduring and available for as long as they are kept"
+        basis: [MHRA-DI-6.4, MHRA-DI-3.10]
+      - p: Paper records follow good documentation practice ({{sop:DC-02}}).
+        basis: [MHRA-DI-3.7, P]
+
+  - id: risk
+    parent: general
+    title: Data integrity risk assessment
+    blocks:
+      - p: >-
+          The controls for each process and system are based on a documented data integrity risk
+          assessment (DIRA), made {{dira_review}}. The assessment maps how data are created, processed,
+          reviewed, stored and archived, identifies the format and the controls at each step, and
+          records how critical the data are and the risks to them. It uses quality risk management
+          ({{sop:QS-03}}).
+        basis: [MHRA-DI-3.4, MHRA-DI-3.4-dira, MHRA-DI-3.6]
+
+  - id: computerised
+    parent: general
+    title: Computerised systems
+    when: {eq: [rules.computerised, true]}
+    blocks:
+      - p: >-
+          Access to each computerised system is restricted to authorised people, each with their own
+          account. Every creation, change and cancellation of access is recorded, and access rights are
+          reviewed {{access_review}}. The validation and operation of systems follow {{sop:FE-08}}.
+        basis: [ANX11-12.1, ANX11-12.3, CFR-211.68b-auth]
+      - p: >-
+          Audit trails record who created, changed or deleted GMP data, when and why, and the reason for
+          every change or deletion is documented. They are reviewed as follows:
+        basis: [ANX11-9, MHRA-DI-6.13]
+      - table: {id: audit_trail_review, from: audit_trail_review, caption: Audit trail review}
+        basis: [ANX11-9, C]
+      - p: GMP data are backed up, and their restoration is tested, so that they stay available for the whole retention period.
+        basis: [CFR-211.68b-backup, EU-CH4-4.1-integrity]
+
+  - id: monitoring
+    parent: general
+    title: Monitoring and incidents
+    blocks:
+      - p: >-
+          Data integrity controls are audited through self-inspection ({{sop:AU-01}}), so that
+          weaknesses are found and corrected.
+        basis: [MHRA-DI-3.5]
+      - p: >-
+          A suspected data integrity incident is handled as {{sop:EV-12}} describes. Where weaknesses are
+          found, corrective and preventive actions cover every activity and system affected, not only
+          the one where they were found ({{sop:EV-03}}). Significant incidents are notified to the
+          regulatory authorities.
+        basis: [MHRA-DI-3.8, MHRA-DI-3.9]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: >-
+          Everyone who creates, reviews or manages GMP data is trained in this procedure and in good
+          documentation practice. System owners and reviewers of audit trails are also trained in the
+          systems they are responsible for.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

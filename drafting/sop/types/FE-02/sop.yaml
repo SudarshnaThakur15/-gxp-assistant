@@ -1,0 +1,83 @@
+# Calibration (taxonomy FE-02), knowledge pack v0.1.0.
+id: FE-02
+title: Calibration
+archetype: P
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How instruments on production equipment, facilities and utilities are classified, calibrated on a written
+  schedule with traceable standards and limits, labelled, taken out of use when they fail, and how the
+  impact of a failure on product is assessed.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, calibration]
+rules: [calibration]
+requirements: [calibration]
+procedure: procedure.json
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} keeps the instruments on its equipment, facilities and utilities
+          calibrated, so that the measurements GMP decisions rely on are accurate.
+        basis: [EU-CH4-4.29-cal, CFR-211.68a-cal]
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to instruments, gauges and recording devices on production equipment,
+          facilities and utilities at {{sites}}. Laboratory instruments follow {{sop:LB-03}}.
+        basis: [P]
+  - id: terms
+    title: Definitions, acronyms and related documents
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+  - id: general
+    title: General requirements
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+  - id: programme
+    parent: general
+    title: The calibration programme
+    blocks:
+      - p: >-
+          Instruments are classified as {{criticality}}. Each GMP instrument is listed in {{cal_register}} with its
+          range, tolerance, calibration interval and procedure, and is calibrated against standards traceable to
+          national or international standards. Each calibration is recorded, and the instrument is labelled with
+          its status and next due date.
+        basis: [EU-CH4-4.29-cal, CFR-211.68a-cal, C]
+      - p: >-
+          An instrument found outside its tolerance, or overdue, is labelled out of use, and the impact on
+          product made since its last passing calibration is assessed as a deviation ({{sop:EV-01}}).
+        basis: [CFR-211.68a-cal, P]
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: The people who calibrate instruments are trained in this procedure and in the calibration methods.
+        basis: [P]
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+  - id: history
+    title: History of changes
+    generate: history

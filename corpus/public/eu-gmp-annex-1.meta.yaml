@@ -1,0 +1,15 @@
+code: EU-GMP-ANX1
+title: "EudraLex Volume 4, Annex 1: Manufacture of Sterile Medicinal Products"
+version: "2022"
+status: effective
+doc_type: guideline
+effective_date: 2023-08-25  # point 8.123 (lyophilisation) applies from 2024-08-25
+review_date: null
+owner: European Commission
+tenant: public
+client: null
+confidentiality: public
+regulatory_status: in_force
+jurisdiction: [EU, GB]
+source_url: https://health.ec.europa.eu/system/files/2022-08/20220825_gmp-an1_en_0.pdf
+retrieved: 2026-11-20

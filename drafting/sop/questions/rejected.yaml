@@ -1,0 +1,36 @@
+# Questions for rejected material and destruction (MA-04). Defaults are labelled with their class of evidence and
+# are NOT validated by a subject matter expert; policy defaults are only offered.
+
+questions:
+- id: sop_refs
+  layer: L3
+  group: Related procedures
+  text: Which of the client's procedures does this SOP hand work over to?
+  help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+  type: sop_refs
+  sop_types:
+    PR-05: Reprocessing
+    AU-02: Supplier qualification and monitoring
+    EV-01: Deviation management
+  profile: sop_index
+  required: false
+- id: destruction_by
+  layer: L6
+  group: Destruction
+  text: Who destroys rejected material?
+  type: text
+  required: true
+  default:
+    value: a licensed waste contractor, who provides a certificate of destruction
+    class: C
+    mode: apply
+- id: retention
+  layer: L6
+  group: Records
+  text: How long are the records of this procedure kept?
+  type: text
+  required: true
+  default:
+    value: As set in the client's record retention procedure.
+    class: C
+    mode: apply

@@ -1,0 +1,116 @@
+# Management review SOP (taxonomy QS-02), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/management-review.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: QS-02
+title: Management review
+archetype: P
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How senior management periodically reviews the quality system: the inputs prepared, the review
+  itself, the decisions on improvements and resources, and the follow-up of actions.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, management-review]
+rules: [management-review]
+requirements: [management-review]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how the senior management of {{client}} reviews the quality system
+          at regular intervals, to make sure it remains suitable and effective and to find opportunities
+          to improve products, processes and the system itself.
+        basis: [Q10-2.6a, EU-CH1-1.6, Q10-4.1]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to the quality system of {{sites}}. Senior management is responsible for
+          an effective, adequately resourced quality system with defined roles, responsibilities and
+          authorities.
+        basis: [EU-CH1-1.5, Q10-2.6a]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: schedule
+    parent: general
+    title: Frequency and attendance
+    blocks:
+      - p: "The management review is held {{mr_frequency}}, with {{attendees}}."
+        basis: [Q10-4.1, EU-CH1-1.6, C]
+
+  - id: inputs
+    parent: general
+    title: Inputs
+    blocks:
+      - p: "Each review covers:"
+        basis: [Q10-4.1, Q10-4.1-indicators, Q10-2.6b]
+      - bullets: {from: inputs}
+        basis: [Q10-4.1, Q10-4.1-indicators, Q10-4.2, Q10-3.2.4-followup]
+
+  - id: outputs
+    parent: general
+    title: Outputs
+    blocks:
+      - p: >-
+          The review decides on improvements to the quality system and its processes, on resources and
+          training, and on any change to the quality policy or objectives. Each action has an owner and a
+          due date. The results are documented and communicated, and issues that need it are escalated to
+          senior management ({{sop:QS-06}}).
+        basis: [Q10-4.3-resources, Q10-4.3-communicate]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Everyone who prepares inputs for the review or takes part in it is trained in this procedure.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

@@ -1,0 +1,26 @@
+# Decision tables for safety features and serialisation (PK-03). Hit policy and outputs as in
+# qrm.yaml. Tables run in order: the first sets the flags the others read.
+
+tables:
+  - id: D-SF.role
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {maker: false, gdp: false, wholesaler_only: false, mah: true}}
+        basis: Defaults; the rows below replace them where they apply (a later row wins)
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer, importer]]}
+        then: {set: {maker: true, mah: false}}
+        basis: Regulation (EU) 2016/161 Articles 14 to 18 (the manufacturer placing the safety features)
+      - when: {includes: [answers.org_types, distributor]}
+        then: {set: {gdp: true, mah: false}}
+        basis: Regulation (EU) 2016/161 Articles 20 to 24 (wholesalers)
+      - when: {all: [{includes: [answers.org_types, distributor]}, {not: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer, importer, virtual_sponsor]]}}]}
+        then: {set: {wholesaler_only: true}}
+        basis: A company that only distributes does not place or upload the safety features
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {includes: [answers.markets, EU]}
+        then: {cite: [EU-REG-2016-161]}
+        basis: Delegated Regulation (EU) 2016/161

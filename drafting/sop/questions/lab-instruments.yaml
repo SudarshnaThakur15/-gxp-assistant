@@ -1,0 +1,46 @@
+# Questions for laboratory instrument qualification and calibration (LB-03). Defaults are labelled with
+# their class of evidence and are NOT validated by a subject matter expert; the out-of-tolerance rule is
+# a policy choice and its default is only offered.
+
+questions:
+  - id: instrument_register
+    layer: L4
+    group: Systems
+    text: Where are the laboratory instruments and their calibration status recorded?
+    type: text
+    required: true
+    default: {value: the laboratory equipment register and its calibration schedule, class: C, mode: apply}
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      FE-01: Validation master plan, qualification and requalification
+      FE-08: Computerised systems
+      EV-01: Deviation management
+      EV-04: Change control
+    profile: sop_index
+    required: false
+
+  - id: oot_impact
+    layer: L6
+    group: Calibration failures
+    text: How far back is the impact of a failed calibration assessed?
+    type: choice
+    options:
+      last: every result obtained with the instrument since its last passing calibration
+      risk: the results since the last passing calibration or check, as far back as a documented risk assessment shows to be needed
+    policy: true
+    required: true
+    default: {value: last, class: P, note: Common practice.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are qualification and calibration records kept?
+    type: text
+    required: true
+    default: {value: "For the life of the instrument, and then as set in the client's record retention procedure.", class: C, mode: apply}

@@ -18,8 +18,11 @@ from app.corpus import REPO_ROOT, Source, load_and_validate
 from app.parse import parse
 
 GOLDEN = REPO_ROOT / "eval" / "golden.yaml"
-PERSONA_CLIENTS = {"qa-analyst-a": {"client-a"}, "qa-analyst-b": {"client-b"},
-                   "qa-manager": {"client-a", "client-b"}}
+PERSONA_CLIENTS = {  # the clients each persona may see (api/migrations/009_pqp_tenant.sql)
+    "test-consultant-halcyra": {"halcyra"}, "test-consultant-ferrowmoor": {"ferrowmoor"},
+    "consultant-halcyra": {"halcyra"}, "consultant-ferrowmoor": {"ferrowmoor"},
+    "qp-reviewer": {"halcyra", "ferrowmoor"},
+}
 CITATION = re.compile(r"^(?P<code>[A-Z0-9-]+)@(?P<version>.+?) §(?P<section>\d+(?:\.\d+)*)$")
 
 

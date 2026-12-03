@@ -1,0 +1,31 @@
+# Decision tables for logbooks (DC-05).
+
+tables:
+- id: D-01.references
+  hit_policy: collect
+  rules:
+  - when:
+      includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    then:
+      cite:
+      - EU-GMP-CH4
+    basis: EU GMP 4.31
+  - when:
+      includes:
+      - answers.markets
+      - GB
+    then:
+      cite:
+      - MHRA-GXP-DI
+    basis: MHRA GXP data integrity guidance 6.7
+  - when:
+      includes:
+      - answers.markets
+      - US
+    then:
+      cite:
+      - US-CFR-211
+    basis: 21 CFR 211.182

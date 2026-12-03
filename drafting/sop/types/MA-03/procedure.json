@@ -1,0 +1,179 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "MA-03.dispensing",
+ "version": "0.1.0",
+ "sop_type": "MA-03",
+ "title": "Dispensing",
+ "note": "The task archetype (T): check the order and material status, clear and clean the booth, weigh and label, second-person check, keep the batch together.",
+ "lanes": [
+  {
+   "id": "op",
+   "role": "R-DOER",
+   "duties": "Dispenses the materials and labels the containers.",
+   "basis": [
+    "CH5-5.37"
+   ]
+  },
+  {
+   "id": "chk",
+   "role": "R-VERIFIER",
+   "duties": "Checks each dispensed material and its weight independently and records the check.",
+   "basis": [
+    "CH5-5.38",
+    "CFR-211.101c"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "dispense",
+   "title": "Dispensing"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "ds.start",
+   "kind": "start",
+   "label": "Dispensing order",
+   "lane": "op",
+   "phase": "dispense",
+   "text": "A dispensing order is issued for a batch",
+   "basis": [
+    "CH5-5.37"
+   ]
+  },
+  {
+   "id": "ds.prepare",
+   "kind": "task",
+   "label": "Check and prepare",
+   "lane": "op",
+   "phase": "dispense",
+   "text": "Check that each material is released and within its retest period, that the booth is clean and clear of other materials, and that the balance is calibrated.",
+   "basis": [
+    "CH5-5.34-d",
+    "CH5-5.11"
+   ]
+  },
+  {
+   "id": "ds.weigh",
+   "kind": "task",
+   "label": "Weigh and label",
+   "lane": "op",
+   "phase": "dispense",
+   "text": "Weigh or measure each material into a clean container, and label it with its name, batch number, quantity and the batch it is for.",
+   "records": [
+    "Dispensing record"
+   ],
+   "basis": [
+    "CH5-5.37",
+    "CFR-211.101b"
+   ]
+  },
+  {
+   "id": "ds.check",
+   "kind": "decision",
+   "label": "Check correct?",
+   "lane": "chk",
+   "phase": "dispense",
+   "text": "Check each dispensed material, its label and its weight independently, and record the check.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "No"
+    }
+   ],
+   "records": [
+    "Second-person check"
+   ],
+   "basis": [
+    "CH5-5.38",
+    "CFR-211.101c"
+   ]
+  },
+  {
+   "id": "ds.correct",
+   "kind": "task",
+   "label": "Correct and record",
+   "lane": "op",
+   "phase": "dispense",
+   "text": "Correct the error, record it, and report it as a deviation where it is not corrected before use.",
+   "basis": [
+    "CH5-5.38"
+   ]
+  },
+  {
+   "id": "ds.keep",
+   "kind": "task",
+   "label": "Keep the batch together",
+   "lane": "op",
+   "phase": "dispense",
+   "text": "Keep the batch's materials together, labelled as dispensed for that batch, until they go to production.",
+   "basis": [
+    "CH5-5.39"
+   ]
+  },
+  {
+   "id": "ds.end",
+   "kind": "end",
+   "label": "Materials dispensed",
+   "lane": "op",
+   "phase": "dispense",
+   "text": "The materials for the batch are dispensed and checked",
+   "basis": [
+    "CH5-5.39"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "ds.start",
+   "to": "ds.prepare",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "ds.prepare",
+   "to": "ds.weigh",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "ds.weigh",
+   "to": "ds.check",
+   "kind": "sequence"
+  },
+  {
+   "id": "e04",
+   "from": "ds.check",
+   "to": "ds.keep",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e05",
+   "from": "ds.check",
+   "to": "ds.correct",
+   "kind": "outcome",
+   "outcome": "no"
+  },
+  {
+   "id": "e06",
+   "from": "ds.correct",
+   "to": "ds.weigh",
+   "kind": "rework",
+   "label": "Weigh again"
+  },
+  {
+   "id": "e07",
+   "from": "ds.keep",
+   "to": "ds.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

@@ -1,0 +1,218 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "PR-05.reprocessing",
+ "version": "0.1.0",
+ "sop_type": "PR-05",
+ "title": "Reprocessing",
+ "note": "The case archetype (C): propose with a risk evaluation, approve or reject, reprocess by the authorised procedure, additional testing, disposition.",
+ "lanes": [
+  {
+   "id": "prod",
+   "role": "R-PROD",
+   "duties": "Proposes the reprocessing with its risk evaluation, and carries it out as authorised.",
+   "basis": [
+    "CH5-5.67"
+   ]
+  },
+  {
+   "id": "qa",
+   "role": "R-QA",
+   "duties": "Reviews and approves or refuses the reprocessing.",
+   "basis": [
+    "CFR-211.115b"
+   ]
+  },
+  {
+   "id": "qc",
+   "role": "R-QC",
+   "duties": "Decides and performs any additional testing.",
+   "basis": [
+    "CH5-5.69"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "decide",
+   "title": "Decision"
+  },
+  {
+   "id": "do",
+   "title": "Reprocessing and testing"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rp.start",
+   "kind": "start",
+   "label": "Batch does not conform",
+   "lane": "prod",
+   "phase": "decide",
+   "text": "A batch does not conform, or earlier batches are to be recovered",
+   "basis": [
+    "CFR-211.115a"
+   ]
+  },
+  {
+   "id": "rp.propose",
+   "kind": "task",
+   "label": "Propose with risk evaluation",
+   "lane": "prod",
+   "phase": "decide",
+   "text": "Propose the reprocessing, with a documented evaluation of its risks to quality ({{sop:QS-03}}) and the procedure to follow.",
+   "records": [
+    "Reprocessing proposal and risk evaluation"
+   ],
+   "basis": [
+    "CH5-5.67",
+    "CH5-5.68"
+   ]
+  },
+  {
+   "id": "rp.approve",
+   "kind": "decision",
+   "label": "Approve?",
+   "lane": "qa",
+   "phase": "decide",
+   "text": "Review the proposal and decide whether to approve the reprocessing.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Approve"
+    },
+    {
+     "id": "no",
+     "label": "Refuse"
+    }
+   ],
+   "records": [
+    "Approval decision"
+   ],
+   "basis": [
+    "CFR-211.115b",
+    "CH5-5.67"
+   ]
+  },
+  {
+   "id": "rp.reject",
+   "kind": "subprocess",
+   "label": "Dispose of the batch",
+   "lane": "qa",
+   "phase": "decide",
+   "calls": [
+    "MA-04"
+   ],
+   "text": "Reject the batch and dispose of it ({{sop:MA-04}}).",
+   "basis": [
+    "CH5-5.67"
+   ]
+  },
+  {
+   "id": "rp.do",
+   "kind": "task",
+   "label": "Reprocess and record",
+   "lane": "prod",
+   "phase": "do",
+   "text": "Reprocess the batch by the authorised procedure, and record every step.",
+   "records": [
+    "Reprocessing record"
+   ],
+   "basis": [
+    "CH5-5.67",
+    "CFR-211.115a"
+   ]
+  },
+  {
+   "id": "rp.test",
+   "kind": "task",
+   "label": "Additional testing",
+   "lane": "qc",
+   "phase": "do",
+   "text": "Decide and carry out the additional testing the reprocessed batch needs.",
+   "records": [
+    "Test results"
+   ],
+   "basis": [
+    "CH5-5.69"
+   ]
+  },
+  {
+   "id": "rp.dispose",
+   "kind": "subprocess",
+   "label": "Decide the batch",
+   "lane": "qa",
+   "phase": "do",
+   "calls": [
+    "RL-01"
+   ],
+   "text": "Decide the disposition of the batch ({{sop:RL-01}}).",
+   "basis": [
+    "CFR-211.115a"
+   ]
+  },
+  {
+   "id": "rp.end",
+   "kind": "end",
+   "label": "Reprocessing closed",
+   "lane": "qa",
+   "phase": "do",
+   "text": "The reprocessing is closed",
+   "basis": [
+    "CH5-5.67"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "rp.start",
+   "to": "rp.propose",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "rp.propose",
+   "to": "rp.approve",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "rp.approve",
+   "to": "rp.do",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e04",
+   "from": "rp.approve",
+   "to": "rp.reject",
+   "kind": "outcome",
+   "outcome": "no"
+  },
+  {
+   "id": "e05",
+   "from": "rp.reject",
+   "to": "rp.end",
+   "kind": "sequence"
+  },
+  {
+   "id": "e06",
+   "from": "rp.do",
+   "to": "rp.test",
+   "kind": "sequence"
+  },
+  {
+   "id": "e07",
+   "from": "rp.test",
+   "to": "rp.dispose",
+   "kind": "sequence"
+  },
+  {
+   "id": "e08",
+   "from": "rp.dispose",
+   "to": "rp.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

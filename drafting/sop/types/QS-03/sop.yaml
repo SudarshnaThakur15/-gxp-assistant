@@ -1,0 +1,235 @@
+# Quality risk management SOP (taxonomy QS-03), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/qrm.yaml, or an evidence class). Text uses {{answer}} gaps with filters, and
+# {{client}}, {{role:R-...}}, {{ref:section.<id>}}, {{ref:table.<id>}} and {{sop:<type>}}.
+# Status stays `sme_review` until a subject matter expert approves the pack; until then every draft
+# carries `notice`.
+
+id: QS-03
+title: Quality risk management
+archetype: G
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client identifies, assesses, controls, communicates and reviews quality risks (ICH Q9(R1)),
+  with its own scales, acceptance criteria and levels of formality.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, risk-policies, qrm]
+rules: [qrm]
+requirements: [qrm]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} identifies, assesses, controls, communicates and
+          reviews risks to the quality of its products.
+        basis: [EU-CH1-1.12, Q10-1.6.2]
+      - p: >-
+          The evaluation of risk is based on scientific knowledge and ultimately linked to the
+          protection of the patient. The effort, formality and documentation of each activity are
+          proportionate to the level of risk.
+        basis: [Q9R1-3-patient, Q9R1-3-commensurate, EU-CH1-1.13-ii]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: "This procedure applies to {{sites}}. Quality risk management is used in:"
+        basis: [Q9R1-6-integrate]
+      - bullets: {from: applications}
+        basis: [Q9R1-6-integrate]
+      - p: >-
+          It also covers risks to the availability of products that arise from quality or
+          manufacturing issues.
+        when: {eq: [answers.include_availability, true]}
+        basis: [Q9R1-6.1-availability]
+      - p: >-
+          For sterile manufacture, quality risk management applies across the contamination control
+          strategy and every activity covered by EU GMP Annex 1.
+        when: {eq: [rules.sterile_manufacture, true]}
+        basis: [ANX1-scope-qrm, ANX1-2.2]
+      - p: >-
+          Risk management is applied throughout the lifecycle of computerised systems, taking into
+          account patient safety, data integrity and product quality.
+        when: {eq: [rules.computerised, true]}
+        basis: [ANX11-1]
+      - p: >-
+          The assessment of an unexpected deviation before a Qualified Person certifies a batch follows
+          this procedure.
+        when: {eq: [rules.qp_site, true]}
+        basis: [ANX16-3.1]
+      - p: >-
+          Quality risk management is never used to justify a practice that regulations or guidance
+          would otherwise deem unacceptable.
+        basis: [Q9R1-1-not-justify]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: definitions
+    parent: terms
+    title: Definitions
+    generate: definitions
+    terms:
+      - Decision maker(s)
+      - Harm
+      - Hazard
+      - Quality risk management
+      - Risk
+      - Risk acceptance
+      - Risk assessment
+      - Risk-based decision-making
+      - Risk communication
+      - Risk control
+      - Risk evaluation
+      - Risk reduction
+      - Risk review
+      - Severity
+      - {term: Detectability, when: {eq: [answers.use_detectability, true]}}
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: FMEA, meaning: Failure mode effects analysis, when: {includes: [answers.tools, fmea]}}
+      - {term: FMECA, meaning: "Failure mode, effects and criticality analysis", when: {includes: [answers.tools, fmeca]}}
+      - {term: FTA, meaning: Fault tree analysis, when: {includes: [answers.tools, fta]}}
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: HACCP, meaning: Hazard analysis and critical control points, when: {includes: [answers.tools, haccp]}}
+      - {term: HAZOP, meaning: Hazard operability analysis, when: {includes: [answers.tools, hazop]}}
+      - {term: PHA, meaning: Preliminary hazard analysis, when: {includes: [answers.tools, pha]}}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QP, meaning: Qualified Person, when: {eq: [rules.qp_site, true]}}
+      - {term: QRM, meaning: Quality risk management}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: formality
+    parent: general
+    title: Levels of formality
+    blocks:
+      - p: >-
+          The level of formality of each activity is chosen from three factors: uncertainty (how much
+          is known about the hazards and harms), importance (of the decision for product quality) and
+          complexity (of the process or subject). Higher uncertainty, importance or complexity calls
+          for a more formal approach.
+        basis: [Q9R1-5.1-factors, Q9R1-5.1-system, Q9R1-5.2-formality]
+      - p: Resource constraints are never a reason to choose a lower level of formality.
+        basis: [Q9R1-5.1-resources]
+      - table: {id: formality, from: formality_levels, caption: Levels of formality}
+        basis: [Q9R1-5.1-system]
+      - p: >-
+          At a level performed within the originating record, the assessment and its outcome are
+          recorded in that quality record and no separate QRM report is written.
+        when: {includes_row: [answers.formality_levels, route, embedded]}
+        basis: [Q9R1-5.1-embedded]
+
+  - id: scales
+    parent: general
+    title: Risk scales
+    blocks:
+      - p: >-
+          Risks are rated on the scales below. Each rating has a written description, so that different
+          people rate the same risk in the same way.
+        basis: [Q9R1-4.3-descriptors, Q9R1-5.3-controls]
+      - table: {id: severity, from: severity_scale, caption: Severity}
+        basis: [Q9R1-4.3-descriptors]
+      - table: {id: probability, from: probability_scale, caption: Probability of occurrence}
+        basis: [Q9R1-4.3-descriptors]
+      - table: {id: detectability, from: detectability_scale, caption: Detectability}
+        when: {eq: [answers.use_detectability, true]}
+        basis: [Q9R1-4.3-descriptors]
+
+  - id: acceptance
+    parent: general
+    title: Risk levels, acceptance and review
+    blocks:
+      - p: "{{scoring_rule}}"
+        basis: [C]
+      - table: {id: risk_levels, from: risk_levels, caption: Risk levels}
+        basis: [Q9R1-4.4-acceptance, Q9R1-4.6-frequency]
+      - p: >-
+          A risk above the acceptable level is reduced before it is accepted. The acceptable level is
+          decided case by case within these criteria, and residual risk is accepted only by the role
+          named for its level.
+        basis: [Q9R1-4.4-purpose, Q9R1-4.4-acceptance]
+      - p: >-
+          Each accepted risk is reviewed at least as often as its level requires, and whenever an event
+          may change it.
+        basis: [Q9R1-4.6-frequency, Q9R1-4.6-mechanism]
+
+  - id: tools
+    parent: general
+    title: Risk management tools
+    blocks:
+      - p: "The following tools may be used, as the level of formality requires:"
+        basis: [Q9R1-5-tools]
+      - bullets: {from: tools}
+        basis: [Q9R1-5-tools]
+
+  - id: subjectivity
+    parent: general
+    title: Managing subjectivity
+    blocks:
+      - p: >-
+          Everyone taking part in a quality risk management activity acknowledges, anticipates and
+          addresses the potential for subjectivity. The following measures apply:
+        basis: [Q9R1-5.3-subjectivity, Q9R1-4.1-subjectivity]
+      - bullets: {from: subjectivity_measures}
+        basis: [Q9R1-5.3-controls]
+
+  - id: availability
+    parent: general
+    title: Product availability risks
+    when: {eq: [answers.include_availability, true]}
+    blocks:
+      - p: >-
+          Risks to product availability that arise from quality or manufacturing issues are assessed
+          with this procedure. They include process variability and loss of the state of control, the
+          condition of facilities and equipment, and the oversight of outsourced activities and
+          suppliers. The formality applied is proportionate to the risk of losing the supply of the
+          product.
+        basis: [Q9R1-6.1-availability]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: >-
+          Everyone who takes part in quality risk management activities is trained in this procedure,
+          and QRM leads and team members are trained in the tools they use, before they take part.
+        basis: [Q9R1-6-training]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start          # the flowchart opens the section; the step tables follow
+
+  - id: history
+    title: History of changes
+    generate: history

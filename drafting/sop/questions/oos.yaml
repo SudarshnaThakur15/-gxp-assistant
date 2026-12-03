@@ -1,0 +1,50 @@
+# Questions for out-of-specification and out-of-trend investigation (EV-05). Defaults are labelled with
+# their class of evidence and are NOT validated by a subject matter expert; timelines and the retest
+# rule are policy choices and their defaults are only offered.
+
+questions:
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      EV-01: Deviation management
+      EV-03: Corrective and preventive action (CAPA)
+      RL-01: Batch record review and disposition
+      LB-04: Stability programme
+    profile: sop_index
+    required: false
+
+  - id: timelines
+    layer: L6
+    group: Timelines
+    text: How quickly are OOS results investigated?
+    type: choice
+    options:
+      fast: the laboratory assessment within 1 working day of the result, and the full investigation within 30 days
+      standard: the laboratory assessment within 3 working days of the result, and the full investigation within 30 days
+    policy: true
+    required: true
+    default: {value: fast, class: P, note: Common practice; the laboratory assessment is done while the solutions are still available.}
+
+  - id: retest_rule
+    layer: L6
+    group: Additional testing
+    text: How is retesting controlled?
+    type: choice
+    options:
+      plan: "by a plan approved by QA before any retest, stating how many retests and how results are evaluated, carried out by a second analyst"
+      fixed: "by a fixed rule: up to three retests by a second analyst, all results reported, the original OOS result not replaced by averaging"
+    policy: true
+    required: true
+    default: {value: plan, class: P, note: Common practice; testing into compliance is never acceptable.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are OOS investigation records kept?
+    type: text
+    required: true
+    default: {value: "As long as the batch records they concern, as set in the client's record retention procedure.", class: C, mode: apply}

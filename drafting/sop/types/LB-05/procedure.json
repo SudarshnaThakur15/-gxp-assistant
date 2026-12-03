@@ -1,0 +1,50 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "LB-05.samples",
+  "version": "0.1.0",
+  "sop_type": "LB-05",
+  "title": "Reference and retention samples",
+  "note": "The periodic programme archetype (P): take and log the samples, store them, inspect them, use them only with approval, and destroy them when their retention period ends.",
+  "lanes": [
+    {"id": "qc", "role": "R-QC",
+     "duties": "Takes, logs, stores and inspects the samples, and destroys them at the end of their retention period.",
+     "basis": ["ANX19-2.4", "CFR-211.170b"]},
+    {"id": "qa", "role": "R-QA",
+     "duties": "Approves each use of a sample and the destruction of expired samples.",
+     "basis": ["P"]}
+  ],
+  "phases": [
+    {"id": "keep", "title": "Taking and keeping samples"},
+    {"id": "end", "title": "End of retention"}
+  ],
+  "nodes": [
+    {"id": "rs.start", "kind": "start", "label": "Batch released", "lane": "qc", "phase": "keep",
+     "text": "A batch of finished product or starting material is to be sampled for retention", "basis": ["CFR-211.170b"]},
+    {"id": "rs.take", "kind": "task", "label": "Take and log", "lane": "qc", "phase": "keep",
+     "text": "Take a representative sample of the quantity the rules set, in the marketed container closure, label it, and log it in {{sample_store}} with its retention date.",
+     "records": ["Sample log entry"], "basis": ["ANX19-4.1", "ANX19-2.4", "CFR-211.170b"]},
+    {"id": "rs.store", "kind": "task", "label": "Store and inspect", "lane": "qc", "phase": "keep",
+     "text": "Store the sample under its labelled conditions, inspect it as set, and record any deterioration.",
+     "records": ["Inspection records"], "basis": ["ANX19-5.2", "CFR-211.170b", "C"]},
+    {"id": "rs.expired", "kind": "decision", "label": "Retention ended?", "lane": "qa", "phase": "end",
+     "text": "At the end of the retention period, check that no complaint, investigation or query still needs the sample, and decide whether it can be destroyed.",
+     "outcomes": [{"id": "yes", "label": "Destroy"}, {"id": "no", "label": "Keep longer"}],
+     "basis": ["ANX19-3.1", "CFR-211.170b1"]},
+    {"id": "rs.destroy", "kind": "task", "label": "Destroy and record", "lane": "qc", "phase": "end",
+     "text": "Destroy the sample and record its destruction in {{sample_store}} ({{sop:MA-04}}).",
+     "records": ["Destruction record"], "basis": ["ANX19-2.4"]},
+    {"id": "rs.kept", "kind": "end", "label": "Sample kept", "lane": "qa", "phase": "end",
+     "text": "The sample is kept with a new retention date", "basis": ["P"]},
+    {"id": "rs.end", "kind": "end", "label": "Sample destroyed", "lane": "qc", "phase": "end",
+     "text": "The sample is destroyed and its record closed", "basis": ["ANX19-2.4"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "rs.start", "to": "rs.take", "kind": "sequence"},
+    {"id": "e02", "from": "rs.take", "to": "rs.store", "kind": "sequence"},
+    {"id": "e03", "from": "rs.store", "to": "rs.expired", "kind": "sequence"},
+    {"id": "e04", "from": "rs.expired", "to": "rs.destroy", "kind": "outcome", "outcome": "yes"},
+    {"id": "e05", "from": "rs.expired", "to": "rs.kept", "kind": "outcome", "outcome": "no"},
+    {"id": "e06", "from": "rs.destroy", "to": "rs.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

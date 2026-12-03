@@ -1,0 +1,67 @@
+# Questions for emergency unblinding and recall of investigational products (CT-02): where the
+# shipment records are kept (L4), the procedures it hands over to (L3) and its own questions (L6).
+#
+# Defaults are labelled with their class of evidence and are NOT validated by a subject matter expert.
+
+questions:
+  - id: distribution_system
+    layer: L4
+    group: Systems
+    text: Where is the inventory of shipments to trial sites kept?
+    help: The recall needs every trial site and country of destination that received the batch.
+    type: text
+    profile: systems.distribution
+    required: true
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      QS-03: Quality risk management
+      EV-06: Complaints
+      EV-07: Quality defects and recall
+      EV-08: Regulatory reporting of quality events
+      CT-01: Investigational product labelling, release, shipping, returns and destruction
+    profile: sop_index
+    required: false
+
+  - id: blinded
+    layer: L6
+    group: Trials
+    text: Are the investigational products blinded in any of the trials?
+    type: bool
+    required: true
+    default: {value: true, class: C, mode: apply}
+
+  - id: code_break
+    layer: L6
+    group: Emergency unblinding
+    text: How does an investigator unblind a participant's treatment in an emergency?
+    type: text
+    required: true
+    visible_when: {all: [{eq: [rules.sponsor, true]}, {eq: [answers.blinded, true]}]}
+    default:
+      class: P
+      mode: apply
+      value: the 24-hour code-break function of the trial's interactive response technology (IRT) system
+
+  - id: authorised_products
+    layer: L6
+    group: Trials
+    text: Are any of the investigational products, or comparators, authorised medicinal products?
+    help: Then a quality defect that could concern the authorised product is also passed to its marketing authorisation holder (EU GMP 8.24).
+    type: bool
+    required: true
+    visible_when: {eq: [rules.eu_gb, true]}
+    default: {value: false, class: C, mode: apply}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are unblinding and recall records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure, and for at least as long as the trial master file.", class: C, mode: apply}

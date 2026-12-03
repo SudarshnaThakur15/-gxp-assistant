@@ -1,0 +1,152 @@
+# Supplier qualification and monitoring SOP (taxonomy AU-02), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/suppliers.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: AU-02
+title: Supplier qualification and monitoring
+archetype: L
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client selects, qualifies, approves, monitors and re-evaluates the suppliers of its materials
+  and GMP services, with supervision in proportion to the risk of what they supply.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, suppliers]
+rules: [suppliers]
+requirements: [suppliers]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} selects, qualifies, approves, monitors and re-evaluates
+          its suppliers, so that materials and services come only from approved sources through an agreed
+          supply chain.
+        basis: [Q10-2.7a, Q10-2.7d, EU-CH5-5.27-documented]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}} and to the suppliers of materials and GMP services. Contract
+          manufacturers and laboratories are also covered by {{sop:AU-03}}.
+        basis: [Q10-2.7a, P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: categories
+    parent: general
+    title: Categories and qualification
+    blocks:
+      - p: >-
+          Each supplier is categorised by the risk of what it supplies, using quality risk management
+          ({{sop:QS-03}}). The category sets how the supplier is qualified and how often it is
+          re-evaluated.
+        basis: [Q10-2.7a, EU-CH5-5.27-risk]
+      - table: {id: supplier_categories, from: supplier_categories, caption: Supplier categories}
+        basis: [C]
+      - p: >-
+          Supervision is proportionate to the risk of each material, considering its source, its
+          manufacturing process, the complexity of its supply chain and its use in the product. Suppliers
+          of primary and printed packaging get the same attention as suppliers of starting materials.
+        when: {eq: [rules.materials_eu, true]}
+        basis: [EU-CH5-5.27-risk, EU-CH5-5.45]
+      - p: >-
+          For each active substance, the supply chain is traced back to its starting materials, its risks
+          are assessed and periodically verified, and its manufacturers and distributors are audited.
+        when: {eq: [rules.materials_eu, true]}
+        basis: [EU-CH5-5.29-trace, EU-CH5-5.29-audit]
+      - p: >-
+          Suppliers of computerised systems and related services are chosen for their competence and
+          reliability, are audited where a risk assessment shows it is needed, and work under a formal
+          agreement that states their responsibilities.
+        when: {eq: [rules.computerised, true]}
+        basis: [ANX11-3.1, ANX11-3.2, P]
+      - p: >-
+          A supplier's report of analysis is accepted instead of full testing only once the reliability of
+          its analyses has been established, and is confirmed at set intervals; at least one specific
+          identity test is still carried out on each component.
+        when: {eq: [rules.materials_us, true]}
+        basis: [CFR-211.84d2]
+
+  - id: approval
+    parent: general
+    title: Approval and the approved supplier list
+    blocks:
+      - p: >-
+          Suppliers are approved by {{approver}} and listed, for the materials or services approved, in
+          the approved supplier list ({{asl_system}}). The evidence for each approval is kept. Materials
+          and services are bought only from approved suppliers, and starting materials directly from their
+          manufacturer where possible.
+        basis: [EU-CH5-5.27-evidence, EU-CH5-5.27-direct, Q10-2.7d]
+      - p: >-
+          The quality requirements for each material or service are agreed with the supplier in a quality
+          agreement or specification, covering handling, labelling, packaging, distribution, complaints,
+          recalls and rejections where they apply.
+        basis: [EU-CH5-5.28, Q10-2.7a]
+
+  - id: monitoring
+    parent: general
+    title: Monitoring and re-evaluation
+    blocks:
+      - p: "The performance of each approved supplier is monitored, using {{monitoring|list}}, and improvements are agreed where needed."
+        basis: [Q10-2.7c]
+      - p: >-
+          Each supplier is re-evaluated at the interval its category sets, and sooner when its performance
+          or a change calls for it. Changes notified by a supplier are assessed through change control
+          ({{sop:EV-04}}).
+        basis: [Q10-2.7c, P]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: >-
+          The people who qualify and approve suppliers are trained in this procedure and keep a current
+          knowledge of the suppliers, the supply chain and its risks.
+        basis: [EU-CH5-5.27-staff, P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

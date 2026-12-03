@@ -1,0 +1,12 @@
+# Decision tables for laboratory instrument qualification and calibration (LB-03).
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH6, EU-GMP-ANX15]}
+        basis: EU GMP 6.7 and Annex 15
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211]}
+        basis: 21 CFR 211.68(a), 211.160(b)(4) and 211.194(d)

@@ -1,0 +1,34 @@
+# Questions for safety features and serialisation (PK-03): where verification records are kept (L4),
+# the procedures it hands over to (L3) and its own questions (L6).
+#
+# Defaults are labelled with their class of evidence and are NOT validated by a subject matter expert.
+
+questions:
+  - id: serialisation_system
+    layer: L4
+    group: Systems
+    text: In which system are the unique identifiers generated, verified and recorded?
+    type: text
+    required: true
+    default: {value: "the client's serialisation system, connected to the repositories system", class: C, mode: apply}
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      EV-10: Suspected falsified products
+      RL-02: QP certification and batch release
+      MA-04: Rejected material and destruction
+    profile: sop_index
+    required: false
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are safety feature records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure, and in any case for at least one year after the expiry date of the pack or five years after its release, whichever is longer.", class: C, mode: apply}

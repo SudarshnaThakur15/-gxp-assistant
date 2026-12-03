@@ -1,0 +1,56 @@
+# Questions for hosting regulatory inspections and client audits (QS-07, with AU-04): where requests are
+# logged (L4), the procedures it hands over to (L3) and its own questions (L6).
+#
+# Defaults are labelled with their class of evidence and are NOT validated by a subject matter expert.
+# The response time is a policy choice: its default is only offered.
+
+questions:
+  - id: request_log
+    layer: L4
+    group: Systems
+    text: Where are the requests made and the documents provided during an inspection or audit logged?
+    type: text
+    required: true
+    default: {value: the inspection and audit log kept by QA, class: C, mode: apply}
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      EV-03: Corrective and preventive action (CAPA)
+      QS-02: Management review
+      QS-06: Escalation of significant quality events to management
+      AU-03: Outsourced activities and quality agreements
+    profile: sop_index
+    required: false
+
+  - id: client_audits
+    layer: L6
+    group: Audits
+    text: Does the client host audits by its customers or contract givers?
+    type: bool
+    required: true
+    default_rule: rules.client_audits_default
+
+  - id: response_time
+    layer: L6
+    group: Responses
+    text: How soon is a written response to inspection or audit observations sent?
+    type: choice
+    options:
+      fifteen: within 15 working days of receiving the written observations, unless the inspector or auditor sets another date
+      thirty: within 30 days of receiving the written observations, unless the inspector or auditor sets another date
+    policy: true
+    required: true
+    default: {value: fifteen, class: P, note: Common practice; FDA considers a response to a Form 483 received within 15 working days before deciding on further action.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are inspection and audit records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

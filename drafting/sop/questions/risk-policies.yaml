@@ -1,0 +1,147 @@
+# Shared risk policies (layer L5): the client's own decisions, defined once and reused by every SOP
+# that classifies or accepts risk (QRM now; deviation, change control and CAPA later).
+#
+# No regulation prescribes these scales, bands or levels. ICH Q9(R1) asks that qualitative
+# descriptors "be defined in as much detail as possible" (4.3) and that the approach to formality be
+# "described within the quality system" (5.1). The defaults below are labelled industry practice (P),
+# are NOT validated by a subject matter expert, and are only offered: the client must accept or
+# replace each one before a draft can be generated.
+
+questions:
+  - id: severity_scale
+    layer: L5
+    group: Risk scales
+    text: How does the client rate severity?
+    type: table
+    columns:
+      - {key: rating, label: Rating, type: number}
+      - {key: name, label: Name, type: text}
+      - {key: description, label: Description, type: text}
+    min_rows: 2
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Industry practice, not SME-validated. Three levels; replace with the client's scale.
+      value:
+        - {rating: 1, name: Low, description: "No impact on product quality, patient safety or supply, or an impact fully detected and corrected before release."}
+        - {rating: 2, name: Medium, description: "Possible impact on product quality or supply; no harm to patients expected."}
+        - {rating: 3, name: High, description: "Possible harm to patients, or loss of supply of a needed product."}
+
+  - id: probability_scale
+    layer: L5
+    group: Risk scales
+    text: How does the client rate probability of occurrence?
+    type: table
+    columns:
+      - {key: rating, label: Rating, type: number}
+      - {key: name, label: Name, type: text}
+      - {key: description, label: Description, type: text}
+    min_rows: 2
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Industry practice, not SME-validated.
+      value:
+        - {rating: 1, name: Remote, description: "Not expected to occur during the life of the process or product."}
+        - {rating: 2, name: Occasional, description: "Could occur occasionally, or has occurred in similar processes."}
+        - {rating: 3, name: Frequent, description: "Expected to occur repeatedly."}
+
+  - id: use_detectability
+    layer: L5
+    group: Risk scales
+    text: Does the client also rate detectability?
+    help: ICH Q9(R1) 4.3 says detectability factors in the estimate "in some risk management tools".
+    type: bool
+    policy: true
+    required: true
+    default: {value: false, class: P, note: Common for simple matrices; FMEA users usually rate it.}
+
+  - id: detectability_scale
+    layer: L5
+    group: Risk scales
+    text: How does the client rate detectability?
+    type: table
+    columns:
+      - {key: rating, label: Rating, type: number}
+      - {key: name, label: Name, type: text}
+      - {key: description, label: Description, type: text}
+    min_rows: 2
+    policy: true
+    required: true
+    visible_when: {eq: [answers.use_detectability, true]}
+    default:
+      class: P
+      note: Industry practice, not SME-validated.
+      value:
+        - {rating: 1, name: High, description: "A failure would almost certainly be detected before release."}
+        - {rating: 2, name: Moderate, description: "A failure may be detected before release."}
+        - {rating: 3, name: Low, description: "A failure is unlikely to be detected before release."}
+
+  - id: scoring_rule
+    layer: L5
+    group: Risk levels
+    text: How is a risk's level worked out from the ratings?
+    type: text
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Industry practice, not SME-validated. Adjust the bands if detectability is rated.
+      value: The risk score is the severity rating multiplied by the probability rating. The score sets the risk level in the table below.
+
+  - id: risk_levels
+    layer: L5
+    group: Risk levels
+    text: Which risk levels does the client use, and who may accept each?
+    type: table
+    columns:
+      - {key: level, label: Risk level, type: text}
+      - {key: rule, label: Score, type: text}
+      - {key: acceptability, label: Acceptability, type: text}
+      - {key: accepted_by, label: Residual risk accepted by, type: text}
+      - {key: review, label: Review at least, type: text}
+    min_rows: 2
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Industry practice, not SME-validated. Review frequency follows the level of risk (ICH Q9(R1) 4.6).
+      value:
+        - {level: Low, rule: "1 to 2", acceptability: Acceptable, accepted_by: QRM lead, review: Every 3 years}
+        - {level: Medium, rule: "3 to 4", acceptability: Acceptable with documented justification, accepted_by: Head of Quality, review: Every 2 years}
+        - {level: High, rule: "6 to 9", acceptability: Not acceptable without risk reduction, accepted_by: Senior management, review: Every year}
+
+  - id: formality_levels
+    layer: L5
+    group: Formality
+    text: Which levels of formality does the client use?
+    help: >-
+      ICH Q9(R1) 5.1: formality rises with uncertainty, importance and complexity. Route "standalone"
+      runs the full assessment with its own record; "embedded" performs it inside the originating
+      quality record (e.g. a change control).
+    type: table
+    columns:
+      - {key: level, label: Level, type: text}
+      - {key: when_used, label: When it is used, type: text}
+      - {key: method, label: How it is performed, type: text}
+      - {key: documentation, label: Documentation, type: text}
+      - {key: route, label: Route, type: choice, options: {standalone: Standalone assessment, embedded: Within the originating record}}
+    min_rows: 1
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Industry practice derived from the characteristics in ICH Q9(R1) 5.1, not SME-validated.
+      value:
+        - level: Level 1
+          when_used: Low uncertainty, importance and complexity; known risks with established controls.
+          method: Basic facilitation methods (for example a checklist or process map) by the person responsible for the originating record.
+          documentation: Recorded in the originating quality record.
+          route: embedded
+        - level: Level 2
+          when_used: Higher uncertainty, importance or complexity, such as new products, processes or systems, or significant changes.
+          method: A recognised tool (for example FMEA or risk ranking and filtering) applied by a cross-functional team, with a facilitator where needed.
+          documentation: A standalone QRM report.
+          route: standalone

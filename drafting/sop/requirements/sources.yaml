@@ -1,0 +1,251 @@
+# Documents the packs cite. `corpus` is the local copy that pack_check reads to verify quotes; a
+# source without one was checked against the official text on the date in `verified` and is shown
+# as such. `jurisdictions: [international]` applies everywhere. `absent` lists words that must NOT
+# occur in the corpus copy (a checked negative claim, e.g. "Part 211 says nothing about risk").
+
+sources:
+  ICH-Q9R1:
+    title: "ICH Q9(R1): Quality Risk Management"
+    version: "Step 4, 18 January 2023"
+    jurisdictions: [international]
+    strength: guidance
+    corpus: corpus/public/ich-q9r1.pdf
+  ICH-Q10:
+    title: "ICH Q10: Pharmaceutical Quality System"
+    version: "Step 4, 4 June 2008"
+    jurisdictions: [international]
+    strength: guidance
+    corpus: corpus/public/ich-q10.pdf
+  EU-GMP-CH1:
+    title: "EudraLex Volume 4, Part I, Chapter 1: Pharmaceutical Quality System"
+    version: "in operation since 31 January 2013"
+    jurisdictions: [EU, GB]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-chapter-1.pdf
+  EU-GMP-CH2:
+    title: "EudraLex Volume 4, Part I, Chapter 2: Personnel"
+    version: "in operation since 16 February 2014"
+    jurisdictions: [EU, GB]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-chapter-2.pdf
+  EU-GMP-CH4:
+    title: "EudraLex Volume 4, Part I, Chapter 4: Documentation"
+    version: "in operation since 30 June 2011"
+    jurisdictions: [EU, GB]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-chapter-4.pdf
+  EU-GMP-CH5:
+    title: "EudraLex Volume 4, Part I, Chapter 5: Production"
+    version: "in operation since 1 March 2015"
+    jurisdictions: [EU, GB]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-chapter-5.pdf
+  EU-GMP-CH8:
+    title: "EudraLex Volume 4, Part I, Chapter 8: Complaints, Quality Defects and Product Recalls"
+    version: "in operation since 1 March 2015"
+    jurisdictions: [EU, GB]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-chapter-8.pdf
+  EU-GMP-CH7:
+    title: "EudraLex Volume 4, Part I, Chapter 7: Outsourced Activities"
+    version: "in operation since 31 January 2013"
+    jurisdictions: [EU, GB]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-chapter-7.pdf
+  EU-GMP-CH9:
+    title: "EudraLex Volume 4, Part I, Chapter 9: Self Inspection"
+    version: "unrevised chapter"
+    jurisdictions: [EU, GB]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-chapter-9.pdf
+  EU-GDP:
+    title: "Guidelines of 5 November 2013 on Good Distribution Practice of medicinal products for human use (2013/C 343/01)"
+    version: "2013"
+    jurisdictions: [EU, GB]
+    strength: guidance
+    corpus: corpus/public/eu-gdp-2013-c343-01.pdf
+  EU-GMP-ANX15:
+    title: "EudraLex Volume 4, Annex 15: Qualification and Validation"
+    version: "2015, in force since 1 October 2015"
+    jurisdictions: [EU, GB]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-annex-15.pdf
+  ICH-Q7:
+    title: "ICH Q7: Good Manufacturing Practice Guide for Active Pharmaceutical Ingredients"
+    version: "Step 4, 10 November 2000"
+    jurisdictions: [international]
+    strength: guidance
+    corpus: corpus/public/ich-q7.pdf
+  MHRA-GXP-DI:
+    title: "MHRA GXP Data Integrity Guidance and Definitions"
+    version: "Revision 1, March 2018"
+    jurisdictions: [GB]
+    strength: guidance
+    corpus: corpus/public/mhra-gxp-data-integrity-2018.pdf
+  PICS-PI041:
+    title: "PIC/S PI 041-1: Good Practices for Data Management and Integrity in Regulated GMP/GDP Environments"
+    version: "1 July 2021"
+    jurisdictions: [EU, GB, US]
+    strength: guidance
+    corpus: null
+    url: https://picscheme.org/docview/4234
+    verified: "Quotes checked against the official text on 27 November 2026. Not kept in the corpus: PIC/S allows reproduction for internal use only."
+  EU-GMP-ANX1:
+    title: "EudraLex Volume 4, Annex 1: Manufacture of Sterile Medicinal Products"
+    version: "2022, in force since 25 August 2023"
+    jurisdictions: [EU, GB]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-annex-1.pdf
+  EU-GMP-ANX11:
+    title: "EudraLex Volume 4, Annex 11: Computerised Systems"
+    version: "2011, in force since 30 June 2011"
+    jurisdictions: [EU, GB]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-annex-11.pdf
+  EU-GMP-ANX16:
+    title: "EudraLex Volume 4, Annex 16: Certification by a Qualified Person and Batch Release"
+    version: "2015, in force since 15 April 2016"
+    jurisdictions: [EU, GB]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-annex-16.pdf
+  EU-GMP-ATMP:
+    title: "EudraLex Volume 4, Part IV: Guidelines on Good Manufacturing Practice specific to Advanced Therapy Medicinal Products"
+    version: "22 November 2017, in force since 22 May 2018"
+    jurisdictions: [EU, GB]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-part-iv-atmp.pdf
+  US-CFR-211:
+    title: "21 CFR Part 211: Current Good Manufacturing Practice for Finished Pharmaceuticals"
+    version: "eCFR, 18 November 2026"
+    jurisdictions: [US]
+    strength: law
+    corpus: corpus/public/US-CFR-211_v2026-11-18.md
+    absent: [risk]
+  US-CFR-7C:
+    title: "21 CFR Part 7, Subpart C: Recalls (Including Product Corrections)"
+    version: "eCFR, 24 November 2026"
+    jurisdictions: [US]
+    strength: law
+    corpus: corpus/public/US-CFR-7C_v2026-11-24.md
+  US-CFR-314.81:
+    title: "21 CFR 314.81: Other postmarketing reports"
+    version: "eCFR, 24 November 2026"
+    jurisdictions: [US]
+    strength: law
+    corpus: corpus/public/US-CFR-314.81_v2026-11-24.md
+  US-CFR-600.14:
+    title: "21 CFR 600.14: Reporting of biological product deviations by licensed manufacturers"
+    version: "eCFR, 24 November 2026"
+    jurisdictions: [US]
+    strength: law
+    corpus: corpus/public/US-CFR-600.14_v2026-11-24.md
+  FDA-Q9R1:
+    title: "FDA guidance for industry: Q9(R1) Quality Risk Management"
+    version: "May 2023, docket FDA-2022-D-0705"
+    jurisdictions: [US]
+    strength: guidance
+    corpus: null
+    url: https://www.fda.gov/regulatory-information/search-fda-guidance-documents/q9r1-quality-risk-management
+    verified: "Issue as final FDA guidance (May 2023) confirmed on fda.gov on 26 November 2026."
+  EU-GMP-ANX13:
+    title: "EudraLex Volume 4, Annex 13: Investigational Medicinal Products"
+    version: "2010"
+    jurisdictions: [GB]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-annex-13.pdf
+  EU-REG-2017-1569:
+    title: "Commission Delegated Regulation (EU) 2017/1569: GMP for investigational medicinal products for human use"
+    version: "OJ L 238, 16 September 2017; applies since 31 January 2022"
+    jurisdictions: [EU]
+    strength: law
+    corpus: corpus/public/eu-reg-2017-1569.pdf
+  EU-GMP-IMP:
+    title: "Detailed Commission guidelines on good manufacturing practice for investigational medicinal products for human use"
+    version: "C(2017) 8179 final, 8 December 2017"
+    jurisdictions: [EU]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-imp-guidelines.pdf
+  EU-REG-2016-161:
+    title: "Commission Delegated Regulation (EU) 2016/161: safety features on the packaging of medicinal products for human use"
+    version: "consolidated text of 1 January 2022"
+    jurisdictions: [EU]
+    strength: law
+    corpus: corpus/public/eu-reg-2016-161.pdf
+  EU-DIR-2001-83:
+    title: "Directive 2001/83/EC on the Community code relating to medicinal products for human use"
+    version: "consolidated text of 1 January 2025"
+    jurisdictions: [EU]
+    strength: law
+    corpus: corpus/public/eu-dir-2001-83-consolidated.pdf
+  ICH-E6R3:
+    title: "ICH E6(R3): Guideline for Good Clinical Practice"
+    version: "Step 4, 6 January 2025"
+    jurisdictions: [international]
+    strength: guidance
+    corpus: corpus/public/ich-e6r3.pdf
+  US-CFR-312:
+    title: "21 CFR Part 312: Investigational New Drug Application"
+    version: "eCFR, 25 November 2026 (Subparts A and D in the corpus)"
+    jurisdictions: [US]
+    strength: law
+    corpus: corpus/public/US-CFR-312_v2026-11-25.md
+  MHRA-IMP-IMPORT:
+    title: "MHRA: Importing investigational medicinal products (IMP) from countries on a list to Great Britain"
+    version: "Published 12 February 2025 (to be checked against the amended Clinical Trials Regulations)"
+    jurisdictions: [GB]
+    strength: guidance
+    corpus: corpus/public/MHRA-IMP-IMPORT_v2025-02-12.md
+  MHRA-CT-GMP:
+    title: "MHRA: Clinical trials for medicines: good manufacturing practice and radiopharmaceutical investigational medicinal products"
+    version: "Effective 28 April 2026"
+    jurisdictions: [GB]
+    strength: guidance
+    corpus: corpus/public/MHRA-CT-GMP_v2026-04-28.md
+  US-CFR-11:
+    title: "21 CFR Part 11: Electronic Records; Electronic Signatures"
+    version: "eCFR, 25 November 2026"
+    jurisdictions: [US]
+    strength: law
+    corpus: corpus/public/US-CFR-11_v2026-11-25.md
+  ICH-Q1:
+    title: "ICH Q1: Stability Testing of Drug Substances and Drug Products"
+    version: "Step 4, 17 November 2026 (regional implementation pending)"
+    jurisdictions: [international]
+    strength: guidance
+    corpus: corpus/public/ich-q1.pdf
+  ICH-Q2R2:
+    title: "ICH Q2(R2): Validation of Analytical Procedures"
+    version: "Step 4, 1 November 2023"
+    jurisdictions: [international]
+    strength: guidance
+    corpus: corpus/public/ich-q2r2.pdf
+  ICH-Q14:
+    title: "ICH Q14: Analytical Procedure Development"
+    version: "Step 4, 1 November 2023"
+    jurisdictions: [international]
+    strength: guidance
+    corpus: corpus/public/ich-q14.pdf
+  EU-GMP-CH6:
+    title: "EudraLex Volume 4, Part I, Chapter 6: Quality Control"
+    version: "in operation since 1 October 2014"
+    jurisdictions: [EU, GB]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-chapter-6.pdf
+  EU-GMP-ANX19:
+    title: "EudraLex Volume 4, Annex 19: Reference and Retention Samples"
+    version: "revised, C(2026) 4135; applies since 24 September 2026"
+    jurisdictions: [EU]
+    strength: gmp_guideline
+    corpus: corpus/public/eu-gmp-annex-19-2026.pdf
+  FDA-OOS:
+    title: "FDA: Investigating Out-of-Specification (OOS) Test Results for Pharmaceutical Production"
+    version: "Revision 1, May 2022"
+    jurisdictions: [US]
+    strength: guidance
+    corpus: corpus/public/fda-oos-2022.pdf
+  FDA-DI-QA:
+    title: "FDA: Data Integrity and Compliance With Drug CGMP, Questions and Answers"
+    version: "December 2018"
+    jurisdictions: [US]
+    strength: guidance
+    corpus: corpus/public/fda-di-qa-2018.pdf

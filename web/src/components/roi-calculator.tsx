@@ -60,7 +60,7 @@ export function RoiCalculator({ releasedShare, heldShare }: { releasedShare: num
             [`€${Math.round(saved * v.hourlyCost).toLocaleString("en-GB")}`, "per month, at your hourly cost"],
           ].map(([value, label]) => (
             <div key={label} className="rounded-xl bg-page p-3">
-              <p className="text-xl font-bold text-strong">{value}</p>
+              <p className="text-xl font-semibold text-strong">{value}</p>
               <p className="text-xs text-faint">{label}</p>
             </div>
           ))}

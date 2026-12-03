@@ -1,0 +1,15 @@
+# Decision tables for the stability programme (LB-04).
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q1]}
+        basis: ICH Q1 (adopted 17 November 2026; regional implementation pending)
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH6]}
+        basis: EU GMP 6.26 to 6.36
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211]}
+        basis: 21 CFR 211.166 and 211.194(e)

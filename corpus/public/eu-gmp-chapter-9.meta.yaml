@@ -1,0 +1,15 @@
+code: EU-GMP-CH9
+title: "EudraLex Volume 4, Part I, Chapter 9: Self Inspection"
+version: "unrevised"
+status: effective
+doc_type: guideline
+effective_date: null  # the chapter states no date of coming into operation
+review_date: null
+owner: European Commission
+tenant: public
+client: null
+confidentiality: public
+regulatory_status: in_force
+jurisdiction: [EU, GB]  # in force before the UK left the EU; Great Britain applies the same text
+source_url: "https://health.ec.europa.eu/document/download/07195808-d02e-4d7a-b8f4-f84a83278b62_en?filename=cap9_en.pdf"
+retrieved: 2026-11-27

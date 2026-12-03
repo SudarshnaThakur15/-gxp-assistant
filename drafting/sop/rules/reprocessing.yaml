@@ -1,0 +1,23 @@
+# Decision tables for reprocessing (PR-05).
+
+tables:
+- id: D-01.references
+  hit_policy: collect
+  rules:
+  - when:
+      includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    then:
+      cite:
+      - EU-GMP-CH5
+    basis: EU GMP 5.67 to 5.69
+  - when:
+      includes:
+      - answers.markets
+      - US
+    then:
+      cite:
+      - US-CFR-211
+    basis: 21 CFR 211.115

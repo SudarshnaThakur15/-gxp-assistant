@@ -1,0 +1,100 @@
+# Decision tables for the self-inspection SOP (AU-01). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  # Which good practice the programme checks, and against which texts: GMP for every client except
+  # a pure wholesale distributor, GDP for a distributor, both for a company that does both. Within
+  # GMP, Part I (Chapters 1 and 9) applies unless the client only makes active substances or ATMPs,
+  # which have their own texts (ICH Q7, EU GMP Part IV). Tables run in order, so this one comes first:
+  # the tables below read its flags.
+  - id: D-AU.regime
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {gmp: true, gdp: false, part1: true, api: false, atmp: false, pqr: false}}
+        basis: Defaults; the rows below replace them where they apply (a later row wins)
+      - when: {includes: [answers.org_types, distributor]}
+        then: {set: {gdp: true}}
+        basis: EU GDP guidelines 8.1 and 8.2 apply to wholesale distribution
+      - when: {all: [{includes: [answers.org_types, distributor]}, {not: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer, importer, qc_lab, virtual_sponsor]]}}]}
+        then: {set: {gmp: false, part1: false}}
+        basis: A company that only distributes is inspected against GDP, not GMP
+      - when: {all: [{includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}, {includes: [answers.products, api]}]}
+        then: {set: {api: true}}
+        basis: ICH Q7 2.4 (EU GMP Part II) for a manufacturer of active substances
+      - when: {all: [{includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}, {includes: [answers.products, atmp]}]}
+        then: {set: {atmp: true}}
+        basis: EU GMP Part IV 1.25 for a manufacturer of ATMPs
+      - when: {all: [{includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}, {includes: [answers.products, medicinal]}]}
+        then: {set: {pqr: true}}
+        basis: EU GMP Chapter 1, 1.10 and 1.11 (product quality reviews of medicinal products)
+      - when:
+          all:
+            - {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+            - {not: {includes: [answers.products, medicinal]}}
+            - {not: {includes_any: [answers.org_types, [importer, qc_lab, virtual_sponsor]]}}
+        then: {set: {part1: false}}
+        basis: A maker of only active substances or ATMPs follows ICH Q7 or EU GMP Part IV, not Part I
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q9R1, ICH-Q10]}
+        basis: ICH Q9(R1) Annex II.1 (risk sets the frequency and scope of audits); ICH Q10 3.2.2, 3.2.4 and 4.1
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.part1, true]}]}
+        then: {cite: [EU-GMP-CH1, EU-GMP-CH9]}
+        basis: EU GMP Chapters 1 and 9; MHRA applies the EU GMP Guide in Great Britain
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.atmp, true]}]}
+        then: {cite: [EU-GMP-ATMP]}
+        basis: EU GMP Part IV 1.25 (self-inspection of an ATMP manufacturer)
+      - when: {eq: [rules.api, true]}
+        then: {cite: [ICH-Q7]}
+        basis: ICH Q7 2.40 and 2.41 (internal audits of an API manufacturer); EU GMP Part II and FDA guidance
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.qp_certification, true]}]}
+        then: {cite: [EU-GMP-ANX16]}
+        basis: EU GMP Annex 16, 1.7.19 (the QP relies on an active self-inspection programme)
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.gdp, true]}]}
+        then: {cite: [EU-GDP]}
+        basis: EU GDP guidelines 2.2 and Chapter 8 (self-inspection of a wholesale distributor)
+      - when: {includes: [answers.markets, GB]}
+        then: {cite: [MHRA-GXP-DI]}
+        basis: MHRA GXP data integrity guidance 3.5 (periodic audits detect data integrity failures)
+
+  # The areas offered: what every client has, plus what each of its activities adds (collected, so
+  # a client with two activities gets both lists).
+  - id: D-AU.areas-default
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {areas_default: [personnel, documentation, complaints_recalls, suppliers, data_integrity, self_inspection]}}
+        basis: Every client (EU GMP 9.1; EU GDP 8.2); data integrity applies to paper records as well as electronic ones (MHRA GXP data integrity guidance 3.5)
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+        then: {add: {areas_default: [premises, equipment, production, quality_control, distribution]}}
+        basis: EU GMP 9.1 for a manufacturing site
+      - when: {eq: [rules.pqr, true]}
+        then: {add: {areas_default: [quality_review]}}
+        basis: EU GMP 1.11 (the management of product quality review actions is verified during self-inspection)
+      - when: {includes: [answers.org_types, importer]}
+        then: {add: {areas_default: [premises, equipment, quality_control, distribution]}}
+        basis: EU GMP 9.1 for an importer (storage, testing of imported batches, distribution)
+      - when: {includes: [answers.org_types, qc_lab]}
+        then: {add: {areas_default: [premises, equipment, quality_control]}}
+        basis: EU GMP 9.1 for a testing laboratory
+      - when: {includes: [answers.org_types, distributor]}
+        then: {add: {areas_default: [premises, equipment, distribution, transport]}}
+        basis: EU GDP 8.2 (all aspects of GDP, including premises, equipment and transportation)
+      - when: {includes: [answers.org_types, virtual_sponsor]}
+        then: {add: {areas_default: [distribution]}}
+        basis: Oversight of the outsourced distribution of the client's products
+      - when: {eq: [answers.qp_certification, true]}
+        then: {add: {areas_default: [batch_release]}}
+        basis: QP certification and release at the client's own site
+
+  - id: D-07.computerised
+    hit_policy: first
+    rules:
+      - when: {eq: [answers.computerised_systems, true]}
+        then: {add: {areas_default: [computerised]}}
+        basis: Computerised systems are part of the programme where they are used
+      - when: {}
+        then: {}

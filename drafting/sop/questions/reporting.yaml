@@ -1,0 +1,77 @@
+# Questions for the regulatory reporting SOP (EV-08): where reports are recorded (L4), the procedures it
+# hands over to (L3) and its own questions (L6).
+#
+# Whether the client holds US applications or licences is a fact the client confirms; the defaults are
+# offered as "no" and must be accepted or changed.
+
+questions:
+  - id: report_system
+    layer: L4
+    group: Systems
+    text: Where are regulatory reports of quality events recorded?
+    type: text
+    profile: systems.regulatory_reports
+    required: true
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      EV-01: Deviation management
+      EV-06: Complaints
+      EV-07: Quality defects and recall
+      EV-12: Data integrity incidents
+    profile: sop_index
+    required: false
+
+  - id: us_nda
+    layer: L6
+    group: Applications held
+    text: Does the client hold US drug applications (NDAs or ANDAs) for the products concerned?
+    help: An applicant reports field alerts within 3 working days (21 CFR 314.81(b)(1)).
+    type: bool
+    required: true
+    visible_when: {includes: [answers.markets, US]}
+    default: {value: false, class: C, note: A fact to confirm with the client., mode: offer}
+
+  - id: us_bla
+    layer: L6
+    group: Applications held
+    text: Does the client hold US biological product licences for the products concerned?
+    help: A licence holder reports biological product deviations within 45 days (21 CFR 600.14).
+    type: bool
+    required: true
+    visible_when: {includes: [answers.markets, US]}
+    default: {value: false, class: C, note: A fact to confirm with the client., mode: offer}
+
+  - id: decided_by
+    layer: L6
+    group: Decision
+    text: Who decides whether a quality event must be reported?
+    type: choice
+    options:
+      ra_qa: regulatory affairs, with QA
+      qa: QA, with regulatory advice where needed
+    policy: true
+    required: true
+    default: {value: ra_qa, class: P, note: Common practice.}
+
+  - id: mah_notice
+    layer: L6
+    group: Communication
+    text: How is the marketing authorisation holder told of quality events?
+    type: text
+    required: true
+    visible_when: {includes: [answers.org_types, contract_manufacturer]}
+    default: {value: as its quality agreement requires, class: C, mode: apply}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are regulatory reports and their records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

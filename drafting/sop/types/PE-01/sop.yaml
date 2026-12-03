@@ -1,0 +1,161 @@
+# Training and qualification SOP (taxonomy PE-01), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/training.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: PE-01
+title: Training and qualification
+archetype: P
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client trains its people before they work and throughout their employment: curricula per role,
+  training levels by risk, assessment, records, refresher training and the periodic check that training
+  works.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, training]
+rules: [training]
+requirements: [training]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} makes sure that everyone whose work can affect product
+          quality has the training to do it, before they start and for as long as they do it, and that
+          the training works.
+        basis: [EU-CH1-1.8-v, CFR-211.25a-qual, EU-CH2-2.11-continuing]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}}: to every employee, contractor and temporary worker whose
+          activities could affect the quality of the product.
+        basis: [CFR-211.25a-qual, EU-CH2-2.11-new]
+      - p: >-
+          It includes everyone whose duties take them into production and storage areas or control
+          laboratories, including technical, maintenance and cleaning staff.
+        when: {eq: [rules.site, true]}
+        basis: [EU-CH2-2.10]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: curricula
+    parent: general
+    title: Curricula
+    blocks:
+      - p: >-
+          Every job role has a training curriculum, set by its manager with QA and kept with the job
+          description ({{sop:PE-02}}). It covers the basic training in the quality management system and
+          GMP, the procedures the role follows, and the skills the role needs.
+        basis: [EU-CH2-2.11-new, EU-CH2-2.14, CFR-211.25a-qual]
+      - p: >-
+          Training programmes are approved by the head of Production or the head of Quality Control, as
+          appropriate.
+        when: {eq: [rules.site_eu, true]}
+        basis: [EU-CH2-2.11-approved]
+      - p: >-
+          People who work where contamination is a hazard, such as clean areas, receive specific
+          training for that work before they enter.
+        when: {eq: [rules.sterile_manufacture, true]}
+        basis: [EU-CH2-2.12]
+      - p: >-
+          Access to computerised systems is given only to people trained for their role in the system,
+          with the level of access that role needs.
+        when: {eq: [rules.computerised, true]}
+        basis: [ANX11-2, P]
+
+  - id: levels
+    parent: general
+    title: Training levels and methods
+    blocks:
+      - p: >-
+          The level of training for each document and task is set by its risk. Each level has its own
+          method and its own way of confirming understanding:
+        basis: [EU-CH2-2.11-new, P]
+      - table: {id: training_levels, from: training_levels, caption: Training levels}
+        basis: [C]
+      - p: "Trainers are {{trainers}}."
+        basis: [CFR-211.25a-continuing, P]
+
+  - id: continuing
+    parent: general
+    title: Continuing training and retraining
+    blocks:
+      - p: >-
+          GMP refresher training is given {{refresher}}, so that people stay familiar with the GMP
+          requirements that apply to them. Retraining is needed after:
+        basis: [EU-CH2-2.11-continuing, CFR-211.25a-continuing]
+      - bullets: {from: retrain_triggers}
+        basis: [P]
+
+  - id: effectiveness
+    parent: general
+    title: Effectiveness of training
+    blocks:
+      - p: "The practical effectiveness of training is assessed {{effectiveness_frequency}}, using {{effectiveness_methods|list}}."
+        basis: [EU-CH2-2.11-continuing]
+
+  - id: visitors
+    parent: general
+    title: Visitors and untrained people
+    when: {eq: [rules.site, true]}
+    blocks:
+      - p: >-
+          Visitors and untrained people are not taken into production and quality control areas unless
+          it cannot be avoided. Then they are told in advance about personal hygiene and the protective
+          clothing to wear, and are closely supervised.
+        basis: [EU-CH2-2.13, P]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Managers and trainers are trained in this procedure before they set curricula or train others.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

@@ -1,0 +1,104 @@
+# Escalation of significant quality events to management SOP (taxonomy QS-06), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/escalation.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: QS-06
+title: Escalation of significant quality events
+archetype: C
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client raises significant quality events to management in time: which events, to whom and how
+  fast, and how management's decisions are tracked to closure.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, escalation]
+rules: [escalation]
+requirements: [escalation]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} escalates significant quality events to its management
+          in time for them to act, and keeps them informed until each event is resolved.
+        basis: [Q10-2.5c, Q10-3.2.4-escalation]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}}. It sets when an event found under another procedure, such
+          as a deviation, complaint, recall or inspection, is raised to management.
+        basis: [Q10-2.5a, EU-CH1-1.5]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: criteria
+    parent: general
+    title: What is escalated, to whom and how fast
+    blocks:
+      - p: >-
+          The events below are escalated within the time shown, at any time of day. Management is reached
+          outside working hours {{contacts}}. Anyone who is unsure whether an event qualifies escalates it.
+        basis: [Q10-2.5c, Q10-3.2.4-escalation]
+      - table: {id: escalation_criteria, from: escalation_criteria, caption: Escalation criteria}
+        basis: [C]
+
+  - id: review
+    parent: general
+    title: Review
+    blocks:
+      - p: Escalated events and the decisions taken on them are reviewed at management review ({{sop:QS-02}}).
+        basis: [Q10-4.3-communicate]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: QA staff and managers are trained in this procedure and know the escalation criteria.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

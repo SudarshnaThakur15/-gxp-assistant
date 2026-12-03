@@ -1,0 +1,42 @@
+# Decision tables for temperature excursions in storage and transport (EV-11).
+
+tables:
+- id: D-01.references
+  hit_policy: collect
+  rules:
+  - when:
+      all:
+      - includes_any:
+        - answers.markets
+        - - EU
+          - GB
+      - includes:
+        - answers.org_types
+        - distributor
+    then:
+      cite:
+      - EU-GDP
+    basis: EU GDP 3.2.1, 9.2 and 9.4
+  - when:
+      all:
+      - includes_any:
+        - answers.markets
+        - - EU
+          - GB
+      - includes_any:
+        - answers.org_types
+        - - manufacturer
+          - contract_manufacturer
+          - importer
+    then:
+      cite:
+      - EU-GMP-ANX15
+    basis: Annex 15 6.4
+  - when:
+      includes:
+      - answers.markets
+      - US
+    then:
+      cite:
+      - US-CFR-211
+    basis: 21 CFR 211.142

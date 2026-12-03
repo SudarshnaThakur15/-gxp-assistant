@@ -1,0 +1,48 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "LB-02.method-validation",
+  "version": "0.1.0",
+  "sop_type": "LB-02",
+  "title": "Analytical method validation, verification and transfer",
+  "note": "The lifecycle archetype (L): decide the route (validate, verify or transfer), approve a protocol, run the study, investigate deviations, approve the report, release the method for use; changes return through change control.",
+  "lanes": [
+    {"id": "qc", "role": "R-QC",
+     "duties": "Decides the route for each method, writes the protocol, runs the study and writes the report.",
+     "basis": ["Q2-protocol", "EU-CH6-6.38"]},
+    {"id": "qa", "role": "R-QA",
+     "duties": "Approves protocols and reports and releases each method for GMP use.",
+     "basis": ["Q2-protocol"]}
+  ],
+  "phases": [
+    {"id": "plan", "title": "Planning"},
+    {"id": "study", "title": "Study and approval"}
+  ],
+  "nodes": [
+    {"id": "mv.start", "kind": "start", "label": "Method to be used", "lane": "qc", "phase": "plan",
+     "text": "A new, changed or transferred method is to be used for GMP testing", "basis": ["P"]},
+    {"id": "mv.route", "kind": "task", "label": "Choose the route", "lane": "qc", "phase": "plan",
+     "text": "Decide whether the method needs validation, verification or transfer, and write the protocol with its intended purpose, performance characteristics and acceptance criteria.",
+     "records": ["Protocol"], "basis": ["Q2-protocol", "EU-CH6-6.15", "EU-CH6-6.38", "Q14-atp"]},
+    {"id": "mv.approve", "kind": "task", "label": "Approve the protocol", "lane": "qa", "phase": "plan",
+     "text": "Review and approve the protocol before the study starts.",
+     "basis": ["Q2-protocol"]},
+    {"id": "mv.run", "kind": "task", "label": "Run the study", "lane": "qc", "phase": "study",
+     "text": "Run the study as the protocol sets, investigate any deviation from it ({{sop:EV-01}}), and write the report with the results against the acceptance criteria.",
+     "records": ["Validation, verification or transfer report"], "basis": ["EU-CH6-6.40", "CFR-211.165e", "CFR-211.194a2"]},
+    {"id": "mv.release", "kind": "decision", "label": "Fit for purpose?", "lane": "qa", "phase": "study",
+     "text": "Review the report and decide whether the method is fit for its intended purpose and can be released for GMP use.",
+     "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "No"}],
+     "records": ["Release of the method"], "basis": ["Q2-objective"]},
+    {"id": "mv.end", "kind": "end", "label": "Method released", "lane": "qa", "phase": "study",
+     "text": "The method is released for GMP use", "basis": ["Q2-objective"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "mv.start", "to": "mv.route", "kind": "sequence"},
+    {"id": "e02", "from": "mv.route", "to": "mv.approve", "kind": "sequence"},
+    {"id": "e03", "from": "mv.approve", "to": "mv.run", "kind": "sequence"},
+    {"id": "e04", "from": "mv.run", "to": "mv.release", "kind": "sequence"},
+    {"id": "e05", "from": "mv.release", "to": "mv.end", "kind": "outcome", "outcome": "yes"},
+    {"id": "e06", "from": "mv.release", "to": "mv.route", "kind": "rework", "outcome": "no", "label": "Revise and repeat"}
+  ],
+  "routes": []
+}

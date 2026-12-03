@@ -1,0 +1,19 @@
+code: EU-REG-2016-161
+title: "Commission Delegated Regulation (EU) 2016/161: detailed rules for the safety features appearing on the packaging of medicinal products for human use"
+version: "consolidated text of 1 January 2022 (02016R0161-20220101)"
+status: effective
+doc_type: regulation
+effective_date: 2019-02-09  # safety features required from this date
+review_date: null
+owner: European Commission
+tenant: public
+client: null
+confidentiality: public
+# A consolidated text is a documentation tool; the Official Journal texts are authentic. Northern
+# Ireland: the safety features were disapplied there from 1 January 2025 under the Windsor Framework
+# (Regulation (EU) 2023/1182); confirm the current position before relying on it.
+regulatory_status: in_force
+jurisdiction: [EU]
+required_qualifier: "The safety features apply to medicinal products placed on the EU market. They do not apply in Great Britain, and were disapplied in Northern Ireland from 1 January 2025."
+source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:02016R0161-20220101
+retrieved: 2026-11-30

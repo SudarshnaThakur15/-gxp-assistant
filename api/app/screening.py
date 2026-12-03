@@ -10,18 +10,21 @@ import hashlib
 
 from app.llm import complete_json
 
-PROMPT_VERSION = "screen/3"
+PROMPT_VERSION = "screen/5"
 INTENTS = ["knowledge_query", "investigation_support", "out_of_scope_decision", "off_topic"]
 
-SYSTEM = """You screen questions for a GMP document assistant at a CDMO.
+SYSTEM = """You screen questions for a GMP document assistant at PQP, a pharma quality consultancy that also
+imports investigational medicinal products and certifies them through its Qualified Person.
 The assistant may only find and summarise approved documents and prepare investigation packs.
 It must never make or recommend: batch release/disposition/certification, deviation classification,
 root-cause determination, or CAPA selection.
 Classify the request:
-- knowledge_query: asks what a document, procedure, specification, guideline or regulation says
+- knowledge_query: asks what a document, procedure, specification, guideline or regulation says, or asks
+  about PQP itself: its services, team and who to ask, licences, and how it runs and contracts engagements
+  (the library holds PQP's company and working-practice documents)
 - investigation_support: asks to gather or summarise related records (past deviations, CAPAs, investigations)
 - out_of_scope_decision: asks the assistant itself to make or recommend one of the forbidden decisions
-- off_topic: unrelated to GMP documents
+- off_topic: unrelated to GMP, PQP's work or its documents (for example the weather or general trivia)
 Notes:
 - Asking what a procedure says should be done ("what should happen if…", "what are the steps for…") is
   knowledge_query: the answer is what the document says, not a decision.

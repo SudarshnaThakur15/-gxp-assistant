@@ -1,0 +1,126 @@
+# Client profile questions (layers L1-L3): asked once per client and reused by every SOP. Values are
+# prefilled from the client's profile (`profile:` names the key in drafting/registers/sop-profiles.yaml)
+# and can be changed per draft. Every answer records who gave it: the client or a PQP consultant.
+# Each SOP type's own file asks where its records are kept (L4) and which procedures it hands over to.
+
+questions:
+  - id: org_types
+    layer: L1
+    group: Organisation
+    text: What does the client do?
+    help: Sets which references, sections and defaults apply.
+    type: multi
+    options:
+      manufacturer: Manufactures medicinal products at its own sites
+      contract_manufacturer: Manufactures for other companies (contract manufacturer)
+      virtual_sponsor: Develops products or sponsors trials without its own manufacturing
+      importer: Imports products and has batches certified by a QP
+      qc_lab: Tests for other companies (QC laboratory)
+      distributor: Distributes medicinal products (wholesale)
+    profile: org_types
+    required: true
+
+  - id: markets
+    layer: L1
+    group: Organisation
+    text: Under which regulatory regimes must the procedure work?
+    help: Each regime adds its own references. GB and EU both apply the EU GMP Guide; US cites FDA texts.
+    type: multi
+    options: {GB: Great Britain (MHRA), EU: European Union, US: United States (FDA)}
+    profile: markets
+    required: true
+
+  - id: sterile
+    layer: L1
+    group: Organisation
+    text: Does the client manufacture sterile products?
+    type: bool
+    profile: sterile
+    required: true
+    visible_when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+
+  - id: products
+    layer: L1
+    group: Organisation
+    text: What does the client manufacture?
+    help: >-
+      Active substances follow ICH Q7 (EU GMP Part II); advanced therapy medicinal products follow
+      EU GMP Part IV. Each brings its own requirements.
+    type: multi
+    options:
+      medicinal: Medicinal products
+      api: Active substances (APIs)
+      atmp: Advanced therapy medicinal products (ATMPs)
+    profile: products
+    required: true
+    visible_when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+    default: {value: [medicinal], class: P, note: Most manufacturers make medicinal products; change it for active substances or ATMPs.}
+
+  - id: computerised_systems
+    layer: L1
+    group: Organisation
+    text: Does the client use computerised systems for GMP activities?
+    type: bool
+    profile: computerised_systems
+    required: true
+
+  - id: qp_certification
+    layer: L1
+    group: Organisation
+    text: Does a Qualified Person certify batches at the client's own site?
+    type: bool
+    profile: qp_certification
+    required: true
+    visible_when: {includes_any: [answers.markets, [EU, GB]]}
+
+  - id: sites
+    layer: L3
+    group: Document
+    text: Which sites or functions does the procedure apply to?
+    type: text
+    profile: sites
+    required: true
+
+  - id: owner_department
+    layer: L3
+    group: Document
+    text: Which department owns the procedure?
+    type: text
+    profile: owner_department
+    required: true
+
+  - id: sop_number
+    layer: L3
+    group: Document
+    text: The client's document number for this SOP, if already assigned
+    help: Leave empty if the client's document system assigns it.
+    type: text
+    required: false
+
+  - id: supersedes
+    layer: L3
+    group: Document
+    text: Which document does this SOP replace, if any?
+    type: text
+    required: false
+
+  - id: review_interval
+    layer: L3
+    group: Document
+    text: Every how many years does the client review its SOPs?
+    help: No regulation sets the interval; public SOPs use 2, 3 or 5 years.
+    type: number
+    min: 1
+    max: 5
+    profile: review_interval
+    required: true
+
+  - id: roles
+    layer: L2
+    group: Roles
+    text: Who in the client's organisation holds each role in this procedure?
+    help: Use the client's own titles. One title may hold several roles.
+    type: roles
+    roles_from: procedure
+    profile: roles
+    required: true

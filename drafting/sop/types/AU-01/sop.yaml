@@ -1,0 +1,174 @@
+# Self-inspection SOP (taxonomy AU-01), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/self-inspection.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: AU-01
+title: Self-inspection
+archetype: P
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client inspects its own operations against GMP: a risk-based programme, independent
+  inspectors, graded findings, reports, corrective actions and their follow-up, and reporting to
+  management.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, self-inspection]
+rules: [self-inspection]
+requirements: [self-inspection]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} inspects its own operations to check that GMP is
+          applied and followed, and to find and correct weaknesses before they affect products.
+        when: {all: [{eq: [rules.gmp, true]}, {eq: [rules.gdp, false]}]}
+        basis: [EU-CH9-principle, ATMP-1.25, Q10-4.1-self]
+      - p: >-
+          This procedure describes how {{client}} inspects its own operations to check that GDP is
+          applied and followed, and to find and correct weaknesses before they affect products.
+        when: {all: [{eq: [rules.gmp, false]}, {eq: [rules.gdp, true]}]}
+        basis: [EU-GDP-8.1, Q10-4.1-self]
+      - p: >-
+          This procedure describes how {{client}} inspects its own operations to check that GMP and GDP
+          are applied and followed, and to find and correct weaknesses before they affect products.
+        when: {all: [{eq: [rules.gmp, true]}, {eq: [rules.gdp, true]}]}
+        basis: [EU-CH9-principle, ATMP-1.25, EU-GDP-8.1, Q10-4.1-self]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: "This procedure applies to {{sites}}. The self-inspection programme covers:"
+        basis: [EU-CH9-9.1]
+      - bullets: {from: areas}
+        basis: [EU-CH9-9.1, EU-GDP-8.2-programme, P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: API, meaning: Active pharmaceutical ingredient (active substance), when: {eq: [rules.api, true]}}
+      - {term: ATMP, meaning: Advanced therapy medicinal product, when: {eq: [rules.atmp, true]}}
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: GDP, meaning: Good distribution practice, when: {eq: [rules.gdp, true]}}
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+    blocks:
+      - p: >-
+          The {{role:R-RP}} makes sure that self-inspections are carried out at regular intervals
+          following the programme, and that the necessary corrective measures are put in place.
+        when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.gdp, true]}]}
+        basis: [EU-GDP-2.2-viii]
+      - p: >-
+          Before certifying a batch, the {{role:R-QP}} confirms that the self-inspection programme is
+          active and current.
+        when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.qp_certification, true]}]}
+        basis: [EU-ANX16-1.7.19]
+
+  - id: programme
+    parent: general
+    title: The programme
+    blocks:
+      - p: >-
+          Self-inspections follow a programme prepared each year and approved by the Head of Quality.
+          Each area is inspected {{frequency}}. The risk of an area takes account of the complexity of its
+          operations and products, its findings, deviations, complaints and changes since its last
+          inspection, and the results of previous audits and regulatory inspections ({{sop:QS-03}}).
+        basis: [EU-CH9-9.1, EU-GDP-8.2-programme, Q7-2.40, Q9-II.1-audits, P]
+      - p: >-
+          Taken together, each year's self-inspections also show whether the quality system as a whole
+          is effective and still suited to {{client}}'s operations.
+        basis: [EU-CH1-1.4-xvii, Q10-4.1-self]
+      - p: >-
+          The inspection of product quality reviews checks that the actions they raise are managed,
+          reviewed and effective.
+        when: {includes: [answers.areas, quality_review]}
+        basis: [EU-CH1-1.11]
+      - p: >-
+          Inspections of data integrity check that the controls in place, for paper and electronic records
+          alike, would detect data integrity failures.
+        when: {includes: [answers.areas, data_integrity]}
+        basis: [MHRA-DI-3.5]
+
+  - id: inspectors
+    parent: general
+    title: Inspectors
+    blocks:
+      - p: >-
+          Self-inspections are carried out in a detailed way by trained, designated people who are
+          independent of the area they inspect. External experts may also be used.
+        basis: [EU-CH9-9.2, EU-CH9-9.2-external, EU-GDP-8.2-impartial]
+      - p: An audit by an external expert does not replace a self-inspection.
+        when: {eq: [rules.gdp, true]}
+        basis: [EU-GDP-8.2-external]
+
+  - id: findings
+    parent: general
+    title: Findings and reports
+    blocks:
+      - p: >-
+          Every self-inspection is recorded. Its report is issued {{report_within}} and contains every
+          observation, graded as below, with proposals for corrective and preventive actions where they
+          apply.
+        basis: [EU-CH9-9.3, EU-GDP-8.2-report, ATMP-1.25]
+      - p: A copy of the report goes to management and to the people responsible for the areas inspected.
+        when: {any: [{eq: [rules.gdp, true]}, {eq: [rules.api, true]}]}
+        basis: [EU-GDP-8.2-report, Q7-2.41]
+      - table: {id: finding_grades, from: finding_grades, caption: Grades of findings}
+        basis: [C]
+      - p: >-
+          The actions agreed for each finding are recorded and tracked through CAPA ({{sop:EV-03}}) until
+          they are completed, on time and effectively.
+        basis: [EU-CH9-9.3-actions, EU-GDP-8.2-capa, Q7-2.41, ATMP-1.25-records, Q10-3.2.2-system]
+      - p: The results of self-inspections are reported to management review ({{sop:QS-02}}).
+        basis: [Q10-3.2.4-audits, Q10-4.1-self]
+      - p: Where a finding shows an irregularity or a deficiency, its cause is determined before the actions are chosen.
+        when: {eq: [rules.gdp, true]}
+        basis: [EU-GDP-8.2-capa]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Self-inspectors are trained in audit techniques and in this procedure before they lead an inspection.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

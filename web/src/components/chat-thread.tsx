@@ -23,16 +23,18 @@ export function ChatThread({ chatId, lastSeq, canAsk, children }: {
   const firstScroll = useRef(true);
   useEffect(() => {
     const target = document.getElementById(pending ? "pending-turn" : `run-${lastSeq}`);
-    target?.scrollIntoView({ block: pending ? "center" : "start", behavior: firstScroll.current ? "auto" : "smooth" });
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target?.scrollIntoView({ block: pending ? "center" : "start", behavior: firstScroll.current || reduceMotion ? "auto" : "smooth" });
     firstScroll.current = false;
   }, [pending, lastSeq]);
 
   return (
-    <section className="flex min-h-[70vh] min-w-0 flex-col gap-6">
+    <section aria-label={chatId ? "Conversation" : "Ask a question"}
+      className={`flex min-w-0 flex-col gap-5 ${chatId ? "min-h-[70vh]" : ""}`}>
       {(chatId || !pending) && children}
       {pending && <PendingTurn question={pending} />}
       {canAsk && (
-        <div className="sticky bottom-3 z-10 mt-auto">
+        <div className={chatId ? "sticky bottom-3 z-10 mt-auto" : undefined}>
           <Composer chatId={chatId} showSuggestions={!chatId && !pending} onAsk={setPending} />
         </div>
       )}
@@ -44,9 +46,9 @@ function PendingTurn({ question }: { question: string }) {
   return (
     <div id="pending-turn" className="flex flex-col gap-3 motion-safe:animate-fade-in">
       <div className="flex justify-end">
-        <p className="max-w-[85%] whitespace-pre-line rounded-card rounded-br-md bg-ink px-4 py-3 text-[15px] text-white">{question}</p>
+        <p className="max-w-[85%] whitespace-pre-line rounded-card rounded-br-md bg-ink px-4 py-3 text-base text-white">{question}</p>
       </div>
-      <div role="status" aria-live="polite" className="rounded-card border border-line bg-white px-5 py-4 shadow-card">
+      <div role="status" aria-live="polite" className="rounded-card border border-line bg-card px-5 py-4 shadow-card">
         <p className="flex items-center gap-2 text-sm font-semibold text-strong">
           <Spinner className="h-4 w-4 text-brand" />
           Working on your answer

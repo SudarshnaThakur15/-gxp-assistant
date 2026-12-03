@@ -1,0 +1,117 @@
+id: GX-04
+title: Deviations, root cause and CAPA
+subtitle: Raising, investigating and fixing problems so they do not come back
+audience: Operators, supervisors, QA and anyone who may raise or investigate a deviation
+minutes: 60
+status: sme_review
+objectives:
+  - Recognise a deviation and know when and how to raise it
+  - Describe what a good investigation and root cause analysis look like
+  - Tell a correction from a corrective action and a preventive action
+  - Explain why effectiveness checks matter
+slides:
+  - kind: bullets
+    title: What is a deviation?
+    bullets:
+      - A deviation is a departure from an approved instruction or an established standard
+      - It can be planned or unplanned
+      - Examples are a missed step, a failed check, an alarm, damaged material, or a result outside its limits
+      - Raising one is not an admission of fault, it is how the system learns
+    notes: Ask for two examples from the group's own area. Say it is better to raise one too many than one too few.
+  - kind: rule
+    title: Departures are approved, and recorded
+    req: CH5-5.15
+    means:
+      - Avoid departures as far as possible
+      - If one occurs, a competent person approves it in writing
+      - Quality is involved where it applies
+    notes: Explain the difference between a planned and an unplanned deviation.
+  - kind: steps
+    title: What happens when something goes wrong
+    steps:
+      - {n: "1", text: "Make the situation safe and contain it. Stop, segregate and label the material.", role: "Person who finds it"}
+      - {n: "2", text: "Record the deviation straight away: what, when, where and what was done.", role: "Person who finds it"}
+      - {n: "3", text: "Classify it by its potential effect on the product and the patient.", role: QA}
+      - {n: "4", text: "Investigate to find the root cause. Look at other batches and products too.", role: Investigator}
+      - {n: "5", text: "Agree corrective and preventive actions, and carry them out.", role: "Action owners"}
+      - {n: "6", text: "Check the actions worked, then close the deviation.", role: QA}
+    notes: This is the generic flow. Where the client has an SOP, use its own steps and roles instead.
+  - kind: rule
+    title: Look for the root cause
+    req: EU-CH1-1.4-xiv-rca
+    means:
+      - Keep asking why until you reach a cause you can act on
+      - Use a method such as 5 Whys or a cause and effect diagram
+      - Do not stop at the first answer that sounds reasonable
+    notes: Run a short 5 Whys on a simple example, such as a missed signature.
+  - kind: rule
+    title: Be careful with "human error"
+    req: EU-CH1-1.4-xiv-human
+    means:
+      - "\"Operator error\" is rarely the whole story"
+      - Check the procedure, training, equipment and workload first
+      - If human error is concluded, the justification is written down
+    notes: Ask what makes an error likely, such as an unclear step or a poor layout.
+  - kind: rule
+    title: Effort in proportion to risk
+    req: Q10-3.2.2-commensurate
+    means:
+      - A minor, one-off slip needs a short investigation
+      - A repeat or high-risk event needs a full one
+      - The class of the deviation sets how far you go
+    notes: Link this to the client's deviation classes.
+  - kind: table
+    title: Correction, corrective action and preventive action
+    header: [Term, What it does, Example]
+    widths: [0.22, 0.4, 0.38]
+    rows:
+      - [Correction, Fixes the immediate problem, Replace the label that was wrong]
+      - [Corrective action, Removes the cause so that it does not happen again, Change the label template and the check]
+      - [Preventive action, Stops a similar problem somewhere else, Review the same template on other lines]
+    notes: Ask the group to say which of the three a given action is.
+  - kind: rule
+    title: Did the fix work?
+    req: EU-CH1-1.4-xiv-effectiveness
+    means:
+      - Decide how you will know the action worked, and when you will check
+      - If it did not work, the cause was probably not the right one
+      - The check is recorded
+    notes: Give an example of an effectiveness check, such as no repeat in three months.
+  - kind: scenario
+    title: Scenario, the third time
+    situation: The same labelling error has happened three times this quarter. Each time the operator was retrained and the deviation was closed.
+    questions:
+      - Was retraining the right fix?
+      - What would you look at to find the root cause?
+      - What would show that a new action worked?
+    answer: Retraining alone treats the person and not the system. Look at the label design, the check step, workload and layout. Agree a measure, for example no repeat for a set period, and check it before closing.
+    notes: Draw out that repeated events mean the earlier causes were not the real ones.
+quiz:
+  - q: You find a damaged container during a task. What do you do first?
+    right: Make it safe, contain it, and raise the deviation
+    wrong: [Carry on and tell QA at the end of the week, Replace it and say nothing, Wait for the next audit]
+    why: Contain the problem and record it straight away so that it can be assessed.
+  - q: What is a root cause?
+    right: The underlying reason the event happened, which when removed stops it recurring
+    wrong: [The first thing that went wrong, The person who made the error, Anything that happened before the event]
+    why: A good root cause points to something that can be changed.
+    req: EU-CH1-1.4-xiv-rca
+  - q: An investigation concludes "human error". What is needed?
+    right: A justification that process, procedure and system causes were checked
+    wrong: ["Nothing more, the case can close", "A written warning", "A retraining record only"]
+    why: Human error is justified having taken care to ensure that other causes have not been overlooked.
+    req: EU-CH1-1.4-xiv-human
+  - q: Which is a preventive action?
+    right: Reviewing the same label template on other lines before it fails there
+    wrong: [Replacing the wrong label, Retraining the operator who made the error, Closing the record]
+    why: A preventive action stops a similar problem from happening elsewhere.
+  - q: How much investigation does a deviation need?
+    right: As much as its risk calls for
+    wrong: [The same for every one, As little as possible, Whatever the operator chooses]
+    why: The effort, formality and documentation are in proportion to the risk.
+    req: Q10-3.2.2-commensurate
+  - q: Why check that a corrective action worked?
+    right: So you know the cause was right and the problem will not come back
+    wrong: [It is a formality, So the deviation can be closed faster, Only to satisfy an inspector]
+    why: The effectiveness of actions is monitored and assessed.
+    req: EU-CH1-1.4-xiv-effectiveness

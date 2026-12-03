@@ -1,0 +1,137 @@
+# Sponsor oversight of GMP vendors (taxonomy CT-03), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/vendor-oversight.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+#
+# The lifecycle archetype (L): assess, approve, agree, instruct, oversee, review. Written for a sponsor;
+# for any other client it is the contract giver's oversight of vendors working on trial products.
+
+id: CT-03
+title: Sponsor oversight of GMP vendors
+archetype: L
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How the vendors that make, package, test, release or store investigational products are assessed,
+  approved, contracted, instructed and overseen, so that the sponsor keeps responsibility for work it
+  gives to others.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, vendor-oversight]
+rules: [vendor-oversight]
+requirements: [vendor-oversight]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} selects, contracts and oversees the vendors that carry out
+          GMP activities on its investigational products, so that it keeps responsibility for the work it
+          gives to them.
+        basis: [E6-3.6.7, E6-3.6.9, EU-CH7-7.5]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to the vendors that carry out these activities for {{client}}:
+        basis: [C]
+      - bullets: {from: vendor_activities}
+        basis: [C]
+      - p: >-
+          The general rules for outsourced activities and quality agreements are in {{sop:AU-03}}, and the
+          qualification of suppliers of materials in {{sop:AU-02}}.
+        basis: [P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QP, meaning: Qualified Person, when: {eq: [rules.eu_gb, true]}}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+    blocks:
+      - p: >-
+          {{client}} keeps responsibility for every activity it gives to a vendor. An activity a vendor
+          takes on is written into an agreement before it starts; an activity not written into an agreement
+          stays with {{client}}.
+        when: {eq: [rules.sponsor, true]}
+        basis: [E6-3.6.4, E6-3.6.1, CFR-312.52a]
+
+  - id: agreements
+    parent: general
+    title: What the agreement covers
+    blocks:
+      - p: >-
+          The contract and technical agreement with each vendor set out who undertakes each step of the
+          activity, the vendor's obligation to follow GMP, and how the QP who certifies each batch discharges
+          their responsibilities. The vendor does not subcontract any of the work without {{client}}'s
+          written consent, keeps the records of the work available to {{client}}, and allows audits.
+        basis: [EU-CH7-7.15, EU-CH7-7.16, REG1569-13-contract, REG1569-13-subcontract, IMP-1-agreement]
+      - p: >-
+          The vendor works under appropriate quality management and reports to {{client}} any incident that
+          could affect the safety of trial participants or the trial results.
+        when: {eq: [rules.sponsor, true]}
+        basis: [E6-3.6.6]
+      - p: >-
+          Each agreement is updated when the activities given to the vendor change significantly
+          ({{sop:EV-04}}).
+        basis: [E6-3.6.2]
+
+  - id: oversight
+    parent: general
+    title: Oversight
+    blocks:
+      - p: >-
+          {{client}} has access to the information it needs to select and oversee each vendor, such as its
+          procedures and performance metrics, and reviews each vendor's performance {{review_frequency}}.
+          Each vendor is re-audited at a frequency set by its risk ({{sop:QS-03}}). Oversight includes work
+          the vendor subcontracts with {{client}}'s consent.
+        basis: [E6-3.6.8, E6-3.6.9, EU-CH7-7.7]
+      - p: Approved vendors are listed in {{vendor_list}}.
+        basis: [C]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: The people who select or oversee vendors are trained in this procedure.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

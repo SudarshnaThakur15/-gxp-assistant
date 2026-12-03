@@ -1,0 +1,33 @@
+# Decision tables for batch record review and disposition (RL-01). Hit policy and outputs as in
+# qrm.yaml. Tables run in order: the first sets the flags the others read.
+
+tables:
+  # Who makes the batch, and where it goes once approved.
+  - id: D-BR.mode
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {own: false, contract: true, eu_gb: false, api: false}}
+        basis: Defaults; the rows below replace them where they apply (a later row wins)
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+        then: {set: {own: true, contract: false}}
+        basis: The client makes the batch and reviews its own records
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {set: {eu_gb: true}}
+        basis: EU GMP 1.9(vii); an approved batch goes on to QP certification (Annex 16)
+      - when: {all: [{eq: [rules.own, true]}, {includes: [answers.products, api]}]}
+        then: {set: {api: true}}
+        basis: ICH Q7 2.22 and 6.7 for a manufacturer of active substances
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {eq: [rules.eu_gb, true]}
+        then: {cite: [EU-GMP-CH1, EU-GMP-CH4]}
+        basis: EU GMP 1.9 (product assessment before certification) and 4.27 (release and rejection procedures)
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211]}
+        basis: 21 CFR 211.22(a), 211.165(a) and 211.192
+      - when: {eq: [rules.api, true]}
+        then: {cite: [ICH-Q7]}
+        basis: ICH Q7 2.22 and 6.70 to 6.72

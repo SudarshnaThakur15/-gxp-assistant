@@ -1,0 +1,197 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "PK-02.artwork",
+ "version": "0.1.0",
+ "sop_type": "PK-02",
+ "title": "Artwork change",
+ "note": "The workflow archetype (W): change request, regulatory assessment, draft, proofread and approve, supplier proof, implement and withdraw the old version.",
+ "lanes": [
+  {
+   "id": "owner",
+   "role": "R-CHGOWNER",
+   "duties": "Raises the change, has the artwork drafted and the supplier proof made, and implements it.",
+   "basis": [
+    "P"
+   ]
+  },
+  {
+   "id": "ra",
+   "role": "R-RA",
+   "duties": "Assesses the regulatory impact and checks the text against the approved labelling.",
+   "basis": [
+    "DIR-61-3"
+   ]
+  },
+  {
+   "id": "qa",
+   "role": "R-QA",
+   "duties": "Proofreads and approves the artwork and the supplier proof.",
+   "basis": [
+    "CFR-211.125b-art"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "change",
+   "title": "Change and approval"
+  },
+  {
+   "id": "implement",
+   "title": "Implementation"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "aw.start",
+   "kind": "start",
+   "label": "Artwork change needed",
+   "lane": "owner",
+   "phase": "change",
+   "text": "A change to a label, carton or leaflet is needed",
+   "basis": [
+    "P"
+   ]
+  },
+  {
+   "id": "aw.cc",
+   "kind": "subprocess",
+   "label": "Raise change control",
+   "lane": "owner",
+   "phase": "change",
+   "calls": [
+    "EV-04"
+   ],
+   "text": "Raise the change under change control ({{sop:EV-04}}).",
+   "basis": [
+    "P"
+   ]
+  },
+  {
+   "id": "aw.reg",
+   "kind": "task",
+   "label": "Assess the regulatory impact",
+   "lane": "ra",
+   "phase": "change",
+   "text": "Decide whether the change needs a variation or a notification, and submit it where needed before use.",
+   "records": [
+    "Regulatory assessment"
+   ],
+   "basis": [
+    "DIR-61-3"
+   ]
+  },
+  {
+   "id": "aw.proof",
+   "kind": "decision",
+   "label": "Artwork correct?",
+   "lane": "qa",
+   "phase": "change",
+   "text": "Proofread the draft artwork against the approved text, with a second person, and decide whether it is correct.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "No"
+    }
+   ],
+   "records": [
+    "Proofreading record"
+   ],
+   "basis": [
+    "CFR-211.125b-art",
+    "P"
+   ]
+  },
+  {
+   "id": "aw.supplier",
+   "kind": "task",
+   "label": "Approve the supplier proof",
+   "lane": "owner",
+   "phase": "implement",
+   "text": "Have the printer make a proof, have QA approve it against the approved artwork, and set the effective date.",
+   "records": [
+    "Approved proof"
+   ],
+   "basis": [
+    "CFR-211.125b-art"
+   ]
+  },
+  {
+   "id": "aw.retire",
+   "kind": "subprocess",
+   "label": "Withdraw the old version",
+   "lane": "owner",
+   "phase": "implement",
+   "calls": [
+    "MA-04"
+   ],
+   "text": "Destroy the stock of the old version and record it ({{sop:MA-04}}).",
+   "basis": [
+    "CH5-5.48-art"
+   ]
+  },
+  {
+   "id": "aw.end",
+   "kind": "end",
+   "label": "New artwork in use",
+   "lane": "owner",
+   "phase": "implement",
+   "text": "The new artwork is in use and the old one withdrawn",
+   "basis": [
+    "CH5-5.48-art"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "aw.start",
+   "to": "aw.cc",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "aw.cc",
+   "to": "aw.reg",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "aw.reg",
+   "to": "aw.proof",
+   "kind": "sequence"
+  },
+  {
+   "id": "e04",
+   "from": "aw.proof",
+   "to": "aw.supplier",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e05",
+   "from": "aw.proof",
+   "to": "aw.reg",
+   "kind": "rework",
+   "outcome": "no",
+   "label": "Correct the draft"
+  },
+  {
+   "id": "e06",
+   "from": "aw.supplier",
+   "to": "aw.retire",
+   "kind": "sequence"
+  },
+  {
+   "id": "e07",
+   "from": "aw.retire",
+   "to": "aw.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

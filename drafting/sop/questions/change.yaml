@@ -1,0 +1,152 @@
+# Questions for the change control SOP (EV-04): its record system (L4), the procedures it hands over
+# to (L3) and its own questions (L6).
+#
+# No regulation prescribes the change types, categories or approval routes below. The defaults are
+# labelled industry practice (P), are NOT validated by a subject matter expert, and policy defaults
+# are only offered: the client must accept or replace each one before a draft can be generated.
+
+questions:
+  - id: change_system
+    layer: L4
+    group: Systems
+    text: Where are change control records kept?
+    help: Named in the procedure steps that create records.
+    type: text
+    profile: systems.change
+    required: true
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      QS-03: Quality risk management
+      EV-03: Corrective and preventive action (CAPA)
+      DC-01: Document control
+      PE-01: Training
+      FE-01: Validation and qualification
+    profile: sop_index
+    required: false
+
+  - id: change_types
+    layer: L6
+    group: Scope
+    text: Which types of change does the procedure allow?
+    help: Emergency changes are contested practice; include them only if the client needs them.
+    type: multi
+    options:
+      permanent: permanent changes
+      temporary: temporary changes, for a set period or number of batches
+      emergency: emergency changes, made to protect patients, product or people before full approval
+    policy: true
+    required: true
+    default: {value: [permanent, temporary], class: P, note: Common practice; confirm with an SME and the client.}
+
+  - id: out_of_scope
+    layer: L6
+    group: Scope
+    text: What is outside change control?
+    type: text
+    required: true
+    default:
+      class: P
+      mode: apply
+      value: >-
+        like-for-like replacement of parts and consumables to the same specification, and work carried
+        out under another approved procedure, such as routine maintenance
+
+  - id: change_categories
+    layer: L6
+    group: Categories
+    text: Which change categories does the client use, and who approves each?
+    help: ICH Q7 13.13 gives minor and major as an example of a classification.
+    type: table
+    columns:
+      - {key: category, label: Category, type: text}
+      - {key: criteria, label: Criteria, type: text}
+      - {key: approval, label: Approved by, type: choice, options: {qa: Quality assurance, board: Change control board}}
+    min_rows: 2
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Industry practice, not SME-validated. Replace with the client's own categories.
+      value:
+        - category: Minor
+          criteria: A change with no impact on product quality, the validated state or the registered details.
+          approval: qa
+        - category: Major
+          criteria: >-
+            A change that may affect product quality, the validated state of a process, piece of
+            equipment or computerised system, or the registered details.
+          approval: board
+
+  - id: impact_areas
+    layer: L6
+    group: Impact assessment
+    text: Which areas assess the impact of a change?
+    help: Annex 15 11.4 names product quality, the quality system, documentation, validation, regulatory status, calibration and maintenance.
+    type: multi
+    options:
+      quality: product quality
+      validation: validation, qualification and requalification
+      regulatory: regulatory status and filings
+      documents: documents and records
+      training: training
+      calibration: calibration and maintenance
+      stability: stability
+      suppliers: suppliers and materials
+      computerised: computerised systems
+      customers: contract givers and customers
+    option_when:
+      computerised: {eq: [rules.computerised, true]}
+      customers: {includes: [answers.org_types, contract_manufacturer]}
+    required: true
+    default_rule: rules.impact_default
+
+  - id: effectiveness_review
+    layer: L6
+    group: Effectiveness
+    text: When is the effectiveness of a change evaluated?
+    type: choice
+    options:
+      planned: at the time set when the change was approved
+      first_batches: after the first batches made with the change
+      three_months: about three months after implementation
+    option_when:
+      first_batches: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+    policy: true
+    required: true
+    default: {value: planned, class: P, note: Common practice; ICH Q10 3.2.3 asks for prospective evaluation criteria.}
+
+  - id: customer_notice
+    layer: L6
+    group: Communication
+    text: How is the contract giver told of changes, and which need its agreement?
+    type: text
+    required: true
+    visible_when: {includes: [answers.org_types, contract_manufacturer]}
+    default: {value: as its quality agreement requires, class: C, mode: apply}
+
+  - id: review_forum
+    layer: L6
+    group: Review
+    text: Where are changes and their effectiveness reviewed?
+    type: multi
+    options:
+      pqr: the product quality review
+      management_review: management review
+    option_when:
+      pqr: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+    required: true
+    default_rule: rules.review_default
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are change control records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

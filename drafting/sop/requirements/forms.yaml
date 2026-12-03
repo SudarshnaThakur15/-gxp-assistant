@@ -1,0 +1,67 @@
+# Requirements for the control of blank forms and templates (DC-04). One quote each, word for word from
+# the source (pack_check verifies every quote against the corpus copy). `class`: R regime-specific.
+
+requirements:
+  - id: EU-CH4-4.1-templates
+    source: EU-GMP-CH4
+    locator: "4.1"
+    quote: Appropriate controls for electronic documents such as templates, forms, and master documents should be implemented.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.2-reproduction
+    source: EU-GMP-CH4
+    locator: "4.2"
+    quote: >-
+      The reproduction of working documents from master documents should not allow any error to be
+      introduced through the reproduction process.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: MHRA-DI-6.7-forms
+    source: MHRA-GXP-DI
+    locator: "6.7"
+    quote: >-
+      When used, blank forms (including, but not limited to, worksheets, laboratory notebooks, and master
+      production and control records) should be controlled. For example, numbered sets of blank forms may
+      be issued and reconciled upon completion.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: MHRA-DI-6.7-notebooks
+    source: MHRA-GXP-DI
+    locator: "6.7"
+    quote: >-
+      Similarly, bound paginated notebooks, stamped or formally issued by a document control group allow
+      detection of unofficial notebooks and any gaps in notebook pages.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: MHRA-DI-5.1-proformas
+    source: MHRA-GXP-DI
+    locator: "5.1"
+    quote: >-
+      Access to blank paper proformas for raw/source data recording should be appropriately controlled.
+      Reconciliation, or the use of controlled books with numbered pages, may be necessary to prevent
+      recreation of a record.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+  - id: CFR-211.188a
+    source: US-CFR-211
+    locator: "211.188(a)"
+    quote: An accurate reproduction of the appropriate master production or control record, checked for accuracy, dated, and signed;
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: FDA-DI-Q6-forms
+    source: FDA-DI-QA
+    locator: "Q6"
+    quote: >-
+      If used, blank forms (e.g., electronic worksheets, laboratory notebooks, and MPCRs) should be
+      controlled by the quality unit or by another document control method. As appropriate, numbered sets of
+      blank forms may be issued and should be reconciled upon completion of all issued forms.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: FDA-DI-Q6-replaced
+    source: FDA-DI-QA
+    locator: "Q6"
+    quote: >-
+      Incomplete or erroneous forms should be kept as part of the permanent record along with written
+      justification for their replacement
+    class: R
+    applies_when: {includes: [answers.markets, US]}

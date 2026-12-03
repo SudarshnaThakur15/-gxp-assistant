@@ -1,0 +1,50 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "LB-03.lab-instruments",
+  "version": "0.1.0",
+  "sop_type": "LB-03",
+  "title": "Laboratory instrument qualification and calibration",
+  "note": "The periodic programme archetype (P): calibration falls due, calibrate against limits, pass (label, record) or fail (take out of use, assess impact on earlier results, repair and recalibrate).",
+  "lanes": [
+    {"id": "qc", "role": "R-QC",
+     "duties": "Keeps the instrument register and calibration schedule, calibrates instruments and takes failed ones out of use.",
+     "basis": ["CFR-211.160b4", "EU-CH6-6.7-iii"]},
+    {"id": "qa", "role": "R-QA",
+     "duties": "Approves the assessment of results obtained with an instrument that failed its calibration.",
+     "basis": ["CFR-211.160b4"]}
+  ],
+  "phases": [
+    {"id": "calibrate", "title": "Calibration"},
+    {"id": "failure", "title": "Calibration failures"}
+  ],
+  "nodes": [
+    {"id": "li.start", "kind": "start", "label": "Calibration due", "lane": "qc", "phase": "calibrate",
+     "text": "An instrument's calibration falls due, or it is repaired or moved", "basis": ["CFR-211.160b4"]},
+    {"id": "li.calibrate", "kind": "decision", "label": "Within limits?", "lane": "qc", "phase": "calibrate",
+     "text": "Calibrate the instrument by its written procedure with traceable standards, and decide whether it meets its limits for accuracy and precision.",
+     "outcomes": [{"id": "yes", "label": "Pass"}, {"id": "no", "label": "Fail"}],
+     "records": ["Calibration record"], "basis": ["CFR-211.160b4", "CFR-211.68a", "CFR-211.194d"]},
+    {"id": "li.pass", "kind": "task", "label": "Label and record", "lane": "qc", "phase": "calibrate",
+     "text": "Label the instrument with its calibration status and next due date, and update {{instrument_register}}.",
+     "basis": ["CFR-211.194d", "EU-CH6-6.7-iii"]},
+    {"id": "li.ok", "kind": "end", "label": "Instrument in use", "lane": "qc", "phase": "calibrate",
+     "text": "The instrument is in use until its next calibration", "basis": ["CFR-211.160b4"]},
+    {"id": "li.out", "kind": "task", "label": "Take out of use", "lane": "qc", "phase": "failure",
+     "text": "Label the instrument out of use, record the failure as a deviation ({{sop:EV-01}}), and have it repaired and recalibrated before use.",
+     "records": ["Out-of-use record"], "basis": ["CFR-211.160b4"]},
+    {"id": "li.impact", "kind": "task", "label": "Assess the impact", "lane": "qa", "phase": "failure",
+     "text": "Assess and approve the impact of the failure on {{oot_impact}}, and act on any result affected.",
+     "records": ["Impact assessment"], "basis": ["CFR-211.160b4", "C"]},
+    {"id": "li.closed", "kind": "end", "label": "Failure closed", "lane": "qa", "phase": "failure",
+     "text": "The failure and its impact are closed", "basis": ["CFR-211.160b4"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "li.start", "to": "li.calibrate", "kind": "sequence"},
+    {"id": "e02", "from": "li.calibrate", "to": "li.pass", "kind": "outcome", "outcome": "yes"},
+    {"id": "e03", "from": "li.calibrate", "to": "li.out", "kind": "outcome", "outcome": "no"},
+    {"id": "e04", "from": "li.pass", "to": "li.ok", "kind": "sequence"},
+    {"id": "e05", "from": "li.out", "to": "li.impact", "kind": "sequence"},
+    {"id": "e06", "from": "li.impact", "to": "li.closed", "kind": "sequence"}
+  ],
+  "routes": []
+}

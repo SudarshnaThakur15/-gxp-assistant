@@ -1,0 +1,16 @@
+code: EU-GDP
+title: "Guidelines of 5 November 2013 on Good Distribution Practice of medicinal products for human use (2013/C 343/01)"
+version: "2013"
+status: effective
+doc_type: guideline
+effective_date: 2013-11-23  # published in the Official Journal (C 343, 23 November 2013)
+review_date: null
+owner: European Commission
+tenant: public
+client: null
+confidentiality: public
+regulatory_status: in_force
+jurisdiction: [EU, GB]  # in force before the UK left the EU; Great Britain applies the same text
+source_url: https://health.ec.europa.eu/system/files/2016-11/2013_c343_01_en_0.pdf
+retrieved: 2026-11-27
+columns: 2  # printed in two columns: quote checks read each column on its own

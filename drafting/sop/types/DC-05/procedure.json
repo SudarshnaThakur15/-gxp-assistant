@@ -1,0 +1,190 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "DC-05.logbooks",
+ "version": "0.1.0",
+ "sop_type": "DC-05",
+ "title": "Logbooks",
+ "note": "The task archetype (T): issue, record in order at the time, review, close and archive.",
+ "lanes": [
+  {
+   "id": "doc",
+   "role": "R-DOCCTRL",
+   "duties": "Issues numbered logbooks and archives full ones.",
+   "basis": [
+    "MHRA-DI-6.7-books"
+   ]
+  },
+  {
+   "id": "user",
+   "role": "R-DOER",
+   "duties": "Records each activity at the time.",
+   "basis": [
+    "CH4-4.31"
+   ]
+  },
+  {
+   "id": "area",
+   "role": "R-AREA",
+   "duties": "Reviews the logbooks of the area.",
+   "basis": [
+    "C"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "use",
+   "title": "Use"
+  },
+  {
+   "id": "close",
+   "title": "Review and closure"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "lg.start",
+   "kind": "start",
+   "label": "Logbook needed",
+   "lane": "doc",
+   "phase": "use",
+   "text": "A logbook is needed for an item of equipment or an area",
+   "basis": [
+    "CH4-4.31"
+   ]
+  },
+  {
+   "id": "lg.issue",
+   "kind": "task",
+   "label": "Issue the logbook",
+   "lane": "doc",
+   "phase": "use",
+   "text": "Issue a numbered, paginated logbook for the item or area, and record it.",
+   "records": [
+    "Logbook issue record"
+   ],
+   "basis": [
+    "MHRA-DI-6.7-books"
+   ]
+  },
+  {
+   "id": "lg.record",
+   "kind": "task",
+   "label": "Record each activity",
+   "lane": "user",
+   "phase": "use",
+   "text": "Record each use, cleaning, maintenance, calibration or repair at the time, in order, with the date, product, batch and your identity.",
+   "records": [
+    "Logbook entries"
+   ],
+   "basis": [
+    "CH4-4.31",
+    "CFR-211.182-log"
+   ]
+  },
+  {
+   "id": "lg.review",
+   "kind": "decision",
+   "label": "Entries complete?",
+   "lane": "area",
+   "phase": "close",
+   "text": "Review the logbook and decide whether its entries are complete and in order.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "No"
+    }
+   ],
+   "records": [
+    "Review signature"
+   ],
+   "basis": [
+    "C"
+   ]
+  },
+  {
+   "id": "lg.fix",
+   "kind": "task",
+   "label": "Correct and record",
+   "lane": "area",
+   "phase": "close",
+   "text": "Have gaps or errors corrected by good documentation practice, and record any that cannot be corrected as a deviation.",
+   "basis": [
+    "CH4-4.31"
+   ]
+  },
+  {
+   "id": "lg.archive",
+   "kind": "task",
+   "label": "Close and archive",
+   "lane": "doc",
+   "phase": "close",
+   "text": "When the logbook is full, close it and archive it ({{sop:DC-03}}).",
+   "basis": [
+    "CH4-4.31"
+   ]
+  },
+  {
+   "id": "lg.end",
+   "kind": "end",
+   "label": "Logbook archived",
+   "lane": "doc",
+   "phase": "close",
+   "text": "The logbook is archived",
+   "basis": [
+    "CH4-4.31"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "lg.start",
+   "to": "lg.issue",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "lg.issue",
+   "to": "lg.record",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "lg.record",
+   "to": "lg.review",
+   "kind": "sequence"
+  },
+  {
+   "id": "e04",
+   "from": "lg.review",
+   "to": "lg.archive",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e05",
+   "from": "lg.review",
+   "to": "lg.fix",
+   "kind": "outcome",
+   "outcome": "no"
+  },
+  {
+   "id": "e06",
+   "from": "lg.fix",
+   "to": "lg.archive",
+   "kind": "sequence"
+  },
+  {
+   "id": "e07",
+   "from": "lg.archive",
+   "to": "lg.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

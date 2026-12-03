@@ -1,0 +1,63 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "PK-03.safety-features",
+  "version": "0.1.0",
+  "sop_type": "PK-03",
+  "title": "Safety features and serialisation",
+  "note": "The task archetype (T), in three variants: a manufacturer places and verifies the safety features and checks the repository upload before release; a marketing authorisation holder that does not pack makes sure the upload is done; a wholesaler verifies and decommissions unique identifiers.",
+  "lanes": [
+    {"id": "prod", "role": "R-PROD",
+     "duties": "Places the unique identifier and the anti-tampering device on each pack and verifies the barcode.",
+     "basis": ["REG161-14"]},
+    {"id": "qa", "role": "R-QA",
+     "duties": "Makes sure the repositories system holds the pack information before release.",
+     "basis": ["REG161-33"]},
+    {"id": "dist", "role": "R-DIST",
+     "duties": "Verifies and decommissions unique identifiers as the regulation requires.",
+     "basis": ["REG161-20", "REG161-22"]}
+  ],
+  "phases": [
+    {"id": "packs", "title": "Packs"},
+    {"id": "release", "title": "Release and distribution"}
+  ],
+  "nodes": [
+    {"id": "sf.start", "kind": "start", "label": "Packs for the EU market", "lane": "qa", "phase": "packs",
+     "text": "Packs of a medicinal product are to be placed on the EU market or are handled in distribution", "basis": ["P"]},
+    {"id": "sf.place", "kind": "task", "label": "Place the safety features", "lane": "prod", "phase": "packs",
+     "when": {"eq": ["rules.maker", true]},
+     "text": "Place the unique identifier and the anti-tampering device on each pack during packaging, using {{serialisation_system}}.",
+     "records": ["Serialisation record of the batch"], "basis": ["REG161-15", "P"]},
+    {"id": "sf.verify", "kind": "task", "label": "Verify the barcode", "lane": "prod", "phase": "packs",
+     "when": {"eq": ["rules.maker", true]},
+     "text": "Verify that the two-dimensional barcode carrying the unique identifier meets the regulation's quality requirements, is readable and contains the correct information.",
+     "records": ["Barcode verification record"], "basis": ["REG161-14"]},
+    {"id": "sf.upload", "kind": "task", "label": "Check the repository upload", "lane": "qa", "phase": "release",
+     "when": {"eq": ["rules.wholesaler_only", false]},
+     "text": "Before the batch is released for sale or distribution, check that the marketing authorisation holder has uploaded the information on its unique identifiers to the repositories system ({{sop:RL-02}}).",
+     "records": ["Confirmation of the repository upload"], "basis": ["REG161-33"]},
+    {"id": "sf.ready", "kind": "end", "label": "Packs ready for release", "lane": "qa", "phase": "release",
+     "when": {"eq": ["rules.wholesaler_only", false]},
+     "text": "The packs carry verified safety features and their information is in the repositories system", "basis": ["REG161-33"]},
+    {"id": "sf.receive", "kind": "task", "label": "Verify returns and other sources", "lane": "dist", "phase": "packs",
+     "when": {"eq": ["rules.wholesaler_only", true]},
+     "text": "Verify the authenticity of the unique identifier of every pack returned by a pharmacy or another wholesaler, and of every pack received from a wholesaler that is neither the manufacturer, the marketing authorisation holder nor a wholesaler it has designated.",
+     "records": ["Verification records"], "basis": ["REG161-20"]},
+    {"id": "sf.decommission", "kind": "task", "label": "Decommission where required", "lane": "dist", "phase": "release",
+     "when": {"eq": ["rules.wholesaler_only", true]},
+     "text": "Verify and decommission the unique identifier of packs to be distributed outside the EU, returns that cannot go back to saleable stock, packs for destruction ({{sop:MA-04}}) and samples requested by the competent authorities.",
+     "records": ["Decommissioning records"], "basis": ["REG161-22"]},
+    {"id": "sf.done", "kind": "end", "label": "Packs verified", "lane": "dist", "phase": "release",
+     "when": {"eq": ["rules.wholesaler_only", true]},
+     "text": "The packs are verified and decommissioned as required", "basis": ["REG161-22"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "sf.start", "to": "sf.place", "kind": "sequence", "when": {"eq": ["rules.wholesaler_only", false]}},
+    {"id": "e02", "from": "sf.place", "to": "sf.verify", "kind": "sequence"},
+    {"id": "e03", "from": "sf.verify", "to": "sf.upload", "kind": "sequence"},
+    {"id": "e04", "from": "sf.upload", "to": "sf.ready", "kind": "sequence"},
+    {"id": "e05", "from": "sf.start", "to": "sf.receive", "kind": "sequence", "when": {"eq": ["rules.wholesaler_only", true]}},
+    {"id": "e06", "from": "sf.receive", "to": "sf.decommission", "kind": "sequence"},
+    {"id": "e07", "from": "sf.decommission", "to": "sf.done", "kind": "sequence"}
+  ],
+  "routes": []
+}

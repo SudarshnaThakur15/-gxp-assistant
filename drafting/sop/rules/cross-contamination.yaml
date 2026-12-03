@@ -1,0 +1,29 @@
+# Decision tables for cross-contamination control based on toxicological evaluation (PR-03).
+
+tables:
+- id: D-01.references
+  hit_policy: collect
+  rules:
+  - when:
+      all:
+      - includes_any:
+        - answers.markets
+        - - EU
+          - GB
+      - includes_any:
+        - answers.org_types
+        - - manufacturer
+          - contract_manufacturer
+    then:
+      cite:
+      - EU-GMP-CH5
+      - EU-GMP-ANX15
+    basis: EU GMP 5.18 to 5.22; Annex 15 10.6
+  - when:
+      includes:
+      - answers.markets
+      - US
+    then:
+      cite:
+      - US-CFR-211
+    basis: 21 CFR 211.67(a)

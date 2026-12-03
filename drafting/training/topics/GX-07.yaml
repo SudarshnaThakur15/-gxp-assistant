@@ -1,0 +1,123 @@
+id: GX-07
+title: Cleaning, hygiene and cross-contamination
+subtitle: Keeping people, rooms and equipment from contaminating the product
+audience: Production, packaging, warehouse, laboratory and cleaning staff
+minutes: 45
+status: sme_review
+objectives:
+  - Say how contamination and cross-contamination happen
+  - Follow personal hygiene and clothing rules
+  - Clean and record cleaning as the procedure says
+  - Know why a clean-looking item may still need testing
+slides:
+  - kind: bullets
+    title: Three routes of contamination
+    bullets:
+      - "**People:** hands, clothing, hair, illness"
+      - "**Materials and equipment:** residues from the last product, dust, packaging"
+      - "**The environment:** air, surfaces, water, pests"
+      - Hygiene deals with the first, cleaning with the second and design with the third
+    notes: Ask the group to give one example of each route from their own area.
+  - kind: rule
+    title: Prevent contamination of one product by another
+    req: CH5-5.18
+    means:
+      - Cross-contamination can come from dust, gases, vapours and residues
+      - Use the segregation, cleaning and status labels your area sets out
+    notes: Explain the term cross-contamination. Ask what the worst case would be in the area.
+  - kind: rule
+    title: Risk decides the control
+    req: CH5-5.20
+    means:
+      - The potency and toxicity of a product decide how strict the control must be
+      - Some products need dedicated rooms or equipment
+      - Do not work out your own shortcut
+    notes: Do not go into product detail unless the group needs it.
+  - kind: rule
+    title: Protective clothing and food
+    req: CH2-2.18-19
+    means:
+      - Wear the clothing set for your area
+      - No eating, drinking, chewing or smoking in production and storage areas
+      - Keep food and personal medicines out of these areas
+    notes: Ask where the nearest designated place to eat is.
+  - kind: rule
+    title: Hands and equipment
+    req: CH2-2.20-21
+    means:
+      - Do not touch exposed product with bare hands
+      - Wash your hands as the procedure requires
+    notes: Demonstrate good hand washing if the group is new to the site.
+  - kind: rule
+    title: Cleaning has to be shown to work
+    req: ANX15-10.1
+    means:
+      - A cleaning method is validated, so it is known to remove residues
+      - "Follow the method exactly: time, concentration, temperature and technique"
+      - A change in method means the validation needs a review
+    notes: Explain that cleaning that was shown to work only works when it is carried out as validated.
+  - kind: rule
+    title: Looks clean is not enough
+    req: ANX15-10.2
+    means:
+      - A visual check is part of the evidence but not the only part
+      - Do not repeat cleaning and testing until a result passes
+      - Record every cleaning and every check
+    notes: Link to GX-02 on repeating until the result passes.
+  - kind: columns
+    title: Personal hygiene, the basics
+    columns:
+      - heading: Do
+        tone: good
+        items:
+          - Wash your hands before you enter and after the toilet
+          - Report illness, infection or open wounds
+          - Wear clean, correct clothing for the area
+          - Keep long hair covered
+      - heading: Do not
+        tone: bad
+        items:
+          - Wear jewellery or watches where not allowed
+          - Bring food or drink into the area
+          - Wear work clothing outside the area
+          - Share protective clothing
+    notes: Use the site's hygiene SOP for the detailed rules.
+  - kind: scenario
+    title: Scenario, the line change
+    situation: At a product changeover the cleaning checklist is signed but a drain trap looks wet and there is some residue near the filler.
+    questions:
+      - Is the line ready for the next product?
+      - What do you do?
+      - What would you record?
+    answer: No. A signed checklist does not outrank what you can see. Do not start. Tell the supervisor, re-clean as the procedure allows, and raise a deviation if the cleaning did not meet its acceptance criteria.
+    notes: Ask people what makes it hard to hold the line at a changeover.
+quiz:
+  - q: What is cross-contamination?
+    right: Contamination of one material or product by another
+    wrong: [Contamination of a room by a person, Contamination by a supplier, Contamination found at an audit]
+    why: Cross-contamination is the contamination of a starting material or product by another material or product.
+    req: CH5-5.18
+  - q: Where may you eat and drink?
+    right: Only in the designated areas, never in production or storage areas
+    wrong: [At your workstation, If the area is quiet, If the food is sealed]
+    why: Eating, drinking and smoking are prohibited in production and storage areas.
+    req: CH2-2.18-19
+  - q: Is a visual check enough to show that equipment is clean?
+    right: No, it is only part of the acceptance criteria
+    wrong: ["Yes, always", "Yes, if two people look", "Yes, if the equipment is stainless steel"]
+    why: A visual check is important but not generally acceptable on its own.
+    req: ANX15-10.2
+  - q: A cleaning checklist is signed, but you can see residue. What do you do?
+    right: Do not start work, tell your supervisor and have the equipment re-cleaned
+    wrong: ["Start, since it is signed", "Wipe it yourself and carry on", "Tell the next shift"]
+    why: The condition of the equipment, not the signature, decides whether it is ready.
+  - q: Why must you follow the cleaning method exactly?
+    right: It was only shown to work when carried out as written
+    wrong: [To save time, So the inspector sees consistent records, Because it is faster]
+    why: Validation shows that the method works if it is followed.
+    req: ANX15-10.1
+  - q: You have an open wound on your hand. What do you do?
+    right: Tell your supervisor before you start work in the area
+    wrong: [Cover it and carry on, Wear two pairs of gloves, Say nothing if it is small]
+    why: People with open lesions are kept from direct contact with product.
+    req: CH2-2.17

@@ -1,0 +1,127 @@
+id: GX-05
+title: Change control and quality risk management
+subtitle: Changing things safely, and deciding how much control a change needs
+audience: Anyone who proposes, assesses, approves or carries out a change; QA and technical staff
+minutes: 60
+status: sme_review
+objectives:
+  - Say what counts as a change and why it is controlled
+  - Describe the steps of a change, from request to review after implementation
+  - Use the idea of risk to decide how much assessment a change needs
+  - Know who approves and what must be checked before and after
+slides:
+  - kind: bullets
+    title: Why change is controlled
+    bullets:
+      - Processes, methods, equipment, systems and documents are validated or approved as they stand
+      - A change may alter something nobody thought about
+      - Change control makes sure the effect is assessed before the change is made
+      - It also checks, afterwards, that the change did what it was meant to do
+    notes: Ask for a small change that had a big knock-on effect, from the group's own experience.
+  - kind: rule
+    title: Assess a change before it is made
+    req: EU-CH1-1.4-xii
+    means:
+      - A planned change is evaluated beforehand
+      - The right people approve it according to the quality system
+      - Nothing is changed first and written up afterwards
+    notes: Stress that an emergency change is not an exception to assessment; it follows the emergency route in the procedure.
+  - kind: steps
+    title: The life of a change
+    steps:
+      - {n: "1", text: "Raise the change request: what, why and where.", role: Requester}
+      - {n: "2", text: "Assess the impact on product quality, validation, registration and other areas.", role: "Experts and QA"}
+      - {n: "3", text: "Approve, reject or ask for more information before anything is done.", role: "Authorised approvers"}
+      - {n: "4", text: "Carry out the change and update the affected documents and training.", role: "Change owner"}
+      - {n: "5", text: "Review after implementation to confirm it worked and caused no harm.", role: "QA and change owner"}
+    notes: Use the client's own change control steps where you have them.
+  - kind: rule
+    title: Risk decides the effort
+    req: Q10-3.2.3-qrm
+    means:
+      - A low-risk change gets a light assessment
+      - A change that could affect product quality or the patient gets a thorough one
+      - Say why you chose the level, and write it down
+    notes: Ask for one low, one medium and one high risk change from the group's area.
+  - kind: rule
+    title: The patient is the test
+    req: Q9R1-3-patient
+    means:
+      - Judge risk by what it could mean for the patient, not by how awkward it is for the team
+      - Convenience and cost are not risk criteria
+    notes: This is the common thread with GX-01.
+  - kind: rule
+    title: Reduce risk to an acceptable level
+    req: Q9R1-4.4-purpose
+    means:
+      - Where a change brings a risk, put a control in place for it
+      - Agree what is acceptable before you decide
+      - Review the risk again once the control is in place
+    notes: Take a simple change and agree its risks and controls as a group.
+  - kind: rule
+    title: Check afterwards
+    req: Q10-3.2.3-after
+    means:
+      - Decide before the change how you will know it worked
+      - Look for any harm to product quality that was not expected
+      - Close the change only when this check is done and recorded
+    notes: Give an example, such as monitoring the first three batches after a change.
+  - kind: columns
+    title: Is it a change?
+    columns:
+      - heading: Usually needs change control
+        tone: neutral
+        items:
+          - A new supplier, site or equipment
+          - A change to a validated process or method
+          - A change to a specification or a limit
+          - A new version of a computerised system
+          - A change to a room, layout or utilities
+      - heading: Check with QA first
+        tone: neutral
+        items:
+          - Like-for-like part replacement
+          - A change to a label or artwork
+          - A temporary workaround
+          - A change to a document's layout only
+          - A change to a work instruction
+    notes: The client's change control SOP sets the actual list. Use these as a discussion prompt.
+  - kind: scenario
+    title: Scenario, the quick swap
+    situation: A filter on a line is out of stock. The stores supervisor offers a similar one from another supplier that fits the housing.
+    questions:
+      - Is this a change?
+      - Who needs to assess it?
+      - What would you check before using it?
+    answer: Yes, a new component or supplier is a change. Quality assesses it, including whether the part is suitable for the product and whether any validation or registration is affected. Use it only after approval.
+    notes: Ask what the group would have done on a busy shift.
+quiz:
+  - q: When is a planned change assessed?
+    right: Before it is made
+    wrong: [After it is made, At the next audit, Only if a problem appears]
+    why: Planned changes are evaluated and approved before they are made.
+    req: EU-CH1-1.4-xii
+  - q: What should decide how much assessment a change gets?
+    right: The risk it brings, mainly to the patient and product quality
+    wrong: [How much time it takes, How much it costs, How many people are involved]
+    why: The level of effort and formality is in proportion to the risk.
+    req: Q10-3.2.3-qrm
+  - q: Who may approve a change?
+    right: The responsible persons set out in the quality system
+    wrong: [The person who requested it, Anyone on the shift, The supplier]
+    why: Changes are authorised and approved by the responsible persons.
+    req: ANX15-11.5
+  - q: Why do you review a change after it is made?
+    right: To confirm it did what was intended and caused no harm to product quality
+    wrong: [To meet a paperwork deadline, To close the request, To check the cost]
+    why: After implementation the change is evaluated to confirm its objectives were achieved.
+    req: Q10-3.2.3-after
+  - q: What is the aim of a risk control?
+    right: To reduce the risk to an acceptable level
+    wrong: [To remove all risk, To transfer the risk, To document the risk]
+    why: The purpose of risk control is to reduce the risk to an acceptable level.
+    req: Q9R1-4.4-purpose
+  - q: A supplier offers a cheaper part that looks the same. What do you do?
+    right: Raise a change request and wait for approval
+    wrong: [Fit it and record it later, Fit it on one line first, Ask the stores to approve it]
+    why: A new component or supplier is a change and is assessed before use.

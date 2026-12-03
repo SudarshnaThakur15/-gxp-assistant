@@ -1,0 +1,181 @@
+# Requirements for complaints (EV-06). One quote each, word for word from the source (pack_check
+# verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+  - id: Q10-3.2.2-system
+    source: ICH-Q10
+    locator: "3.2.2"
+    quote: >-
+      The pharmaceutical company should have a system for implementing corrective actions and
+      preventive actions resulting from the investigation of complaints, product rejections,
+      non-conformances, recalls, deviations, audits, regulatory inspections and findings, and trends
+      from process performance and product quality monitoring.
+    class: U
+
+  # --- EU GMP Chapter 8 (EU and GB)
+  - id: EU-CH8-8.1-independent
+    source: EU-GMP-CH8
+    locator: "8.1"
+    quote: These persons should be independent of the sales and marketing organisation, unless otherwise justified.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.1-qp
+    source: EU-GMP-CH8
+    locator: "8.1"
+    quote: >-
+      If these persons do not include the Qualified Person involved in the certification for release of
+      the concerned batch or batches, the latter should be made formally aware of any investigations,
+      any risk-reducing actions and any recall operations, in a timely manner.
+    class: R
+    applies_when: {eq: [rules.qp_site, true]}
+  - id: EU-CH8-8.5
+    source: EU-GMP-CH8
+    locator: "8.5"
+    quote: >-
+      All complaints should be documented and assessed to establish if they represent a potential
+      quality defect or other issue.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.6
+    source: EU-GMP-CH8
+    locator: "8.6"
+    quote: Special attention should be given to establishing whether a complaint or suspected quality defect relates to falsification.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.7
+    source: EU-GMP-CH8
+    locator: "8.7"
+    quote: >-
+      complaints which do not indicate a potential quality defect should be documented appropriately
+      and communicated to the relevant group or person responsible for the investigation and
+      management of complaints of that nature, such as suspected adverse events.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.9-samples
+    source: EU-GMP-CH8
+    locator: "8.9 (ii)"
+    quote: The checking or testing of reference and/or retention samples should be considered as part of this
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.9-return
+    source: EU-GMP-CH8
+    locator: "8.9 (iii)"
+    quote: >-
+      The need to request a sample, or the return, of the defective product from the complainant and,
+      where a sample is provided, the need for an appropriate evaluation to be carried out.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.10-record
+    source: EU-GMP-CH8
+    locator: "8.10"
+    quote: >-
+      The information reported in relation to possible quality defects should be recorded, including
+      all the original details.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.10-qrm
+    source: EU-GMP-CH8
+    locator: "8.10"
+    quote: >-
+      The validity and extent of all reported quality defects should be documented and assessed in
+      accordance with Quality Risk Management principles in order to support decisions regarding the
+      degree of investigation and action taken.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.11
+    source: EU-GMP-CH8
+    locator: "8.11"
+    quote: >-
+      If a quality defect is discovered or suspected in a batch, consideration should be given to
+      checking other batches and in some cases other products, in order to determine whether they are
+      also affected.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.12
+    source: EU-GMP-CH8
+    locator: "8.12"
+    quote: >-
+      Quality defect investigations should include a review of previous quality defect reports or any
+      other relevant information for any indication of specific or recurring problems requiring
+      attention and possibly further regulatory action.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.14
+    source: EU-GMP-CH8
+    locator: "8.14"
+    quote: All the decisions and measures taken as a result of a quality defect should be documented.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.15
+    source: EU-GMP-CH8
+    locator: "8.15"
+    quote: >-
+      Quality defects should be reported in a timely manner by the manufacturer to the marketing
+      authorisation holder/sponsor and all concerned Competent Authorities in cases where the quality
+      defect may result in the recall of the product or in an abnormal restriction in the supply of the
+      product.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.16
+    source: EU-GMP-CH8
+    locator: "8.16"
+    quote: An appropriate level of root cause analysis work should be applied during the investigation of quality defects.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.18
+    source: EU-GMP-CH8
+    locator: "8.18"
+    quote: Appropriate CAPAs should be identified and taken in response to a quality defect.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH8-8.19
+    source: EU-GMP-CH8
+    locator: "8.19"
+    quote: >-
+      Quality defect records should be reviewed and trend analyses should be performed regularly for any
+      indication of specific or recurring problems requiring attention.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+
+  # --- 21 CFR 211.198 (US)
+  - id: CFR-211.198a-procedure
+    source: US-CFR-211
+    locator: "211.198(a)"
+    quote: >-
+      Written procedures describing the handling of all written and oral complaints regarding a drug
+      product shall be established and followed.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.198a-review
+    source: US-CFR-211
+    locator: "211.198(a)"
+    quote: >-
+      Such procedures shall include provisions for review by the quality control unit, of any complaint
+      involving the possible failure of a drug product to meet any of its specifications and, for such
+      drug products, a determination as to the need for an investigation in accordance with § 211.192.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.198a-ade
+    source: US-CFR-211
+    locator: "211.198(a)"
+    quote: >-
+      Such procedures shall include provisions for review to determine whether the complaint represents a
+      serious and unexpected adverse drug experience which is required to be reported to the Food and
+      Drug Administration in accordance with §§ 310.305 and 514.80 of this chapter.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.198b-record
+    source: US-CFR-211
+    locator: "211.198(b)"
+    quote: A written record of each complaint shall be maintained in a file designated for drug product complaints.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.198b-retention
+    source: US-CFR-211
+    locator: "211.198(b)"
+    quote: >-
+      Written records involving a drug product shall be maintained until at least 1 year after the
+      expiration date of the drug product, or 1 year after the date that the complaint was received,
+      whichever is longer.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

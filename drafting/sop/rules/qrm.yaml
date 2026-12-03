@@ -1,0 +1,74 @@
+# Decision tables for the quality risk management SOP, evaluated in order. Hit policy `collect`:
+# every row whose `when` holds adds its outputs; `first`: only the first matching row. Outputs:
+# `cite` adds sources to the References section, `set` derives a flag (read as rules.<flag>), `add`
+# appends to a list flag. Each row states its basis.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q9R1, ICH-Q10]}
+        basis: ICH Q9(R1) and Q10 apply in every regime covered
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH1]}
+        basis: EU GMP Chapter 1 (1.12-1.13); MHRA Guidance Note 5 applies the EU GMP Guide in Great Britain
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [FDA-Q9R1, US-CFR-211], set: {us: true}}
+        basis: FDA issued ICH Q9(R1) as guidance (May 2023); Part 211 is cited only to say it has no QRM provision
+
+  - id: D-QRM.applications-default
+    hit_policy: first
+    rules:
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+        then: {set: {applications_default: [quality_management, facilities, materials, production, laboratory, packaging, supply_chain]}}
+        basis: ICH Q9(R1) Annex II areas for a manufacturing site
+      - when: {includes: [answers.org_types, qc_lab]}
+        then: {set: {applications_default: [quality_management, facilities, materials, laboratory]}}
+        basis: ICH Q9(R1) Annex II areas for a testing laboratory
+      - when: {}
+        then: {set: {applications_default: [quality_management, development, materials, supply_chain]}}
+        basis: ICH Q9(R1) Annex II areas for a company without its own manufacturing
+
+  - id: D-07.computerised
+    hit_policy: first
+    rules:
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.computerised_systems, true]}]}
+        then: {cite: [EU-GMP-ANX11], set: {computerised: true}, add: {applications_default: [computerised_systems]}}
+        basis: Annex 11 section 1
+      - when: {eq: [answers.computerised_systems, true]}
+        then: {set: {computerised: true}, add: {applications_default: [computerised_systems]}}
+        basis: Computerised systems in use; Annex 11 is cited only for EU and GB
+      - when: {}
+        then: {set: {computerised: false}}
+
+  - id: D-08.sterile
+    hit_policy: first
+    rules:
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.sterile, true]},
+                     {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}]}
+        then: {cite: [EU-GMP-ANX1], set: {sterile_manufacture: true}, add: {applications_default: [contamination_control]}}
+        basis: Annex 1 scope and 2.2 (QRM applies to the whole annex)
+      - when: {all: [{eq: [answers.sterile, true]}, {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}]}
+        then: {set: {sterile_manufacture: true}, add: {applications_default: [contamination_control]}}
+        basis: Sterile manufacture; Annex 1 is cited only for EU and GB
+      - when: {}
+        then: {set: {sterile_manufacture: false}}
+
+  - id: D-05.qp
+    hit_policy: first
+    rules:
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.qp_certification, true]}]}
+        then: {cite: [EU-GMP-ANX16], set: {qp_site: true}}
+        basis: Annex 16 3.1 (deviation impact assessed by a QRM process before certification)
+      - when: {}
+        then: {set: {qp_site: false}}
+
+  - id: D-QRM.availability-default
+    hit_policy: first
+    rules:
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+        then: {set: {availability_default: true}}
+        basis: ICH Q9(R1) 6.1 (quality and manufacturing issues cause product availability problems)
+      - when: {}
+        then: {set: {availability_default: false}}

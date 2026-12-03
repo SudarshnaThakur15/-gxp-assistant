@@ -1,0 +1,22 @@
+# Decision tables for the management review SOP (QS-02). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q10]}
+        basis: ICH Q10 2.6, 3.2.4 and 4.1 to 4.3 apply in every regime covered
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH1]}
+        basis: EU GMP 1.5 and 1.6; MHRA applies the EU GMP Guide in Great Britain
+
+  - id: D-MR.inputs-default
+    hit_policy: first
+    rules:
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+        then: {set: {inputs_default: [objectives, events, outsourced, self_assessment, external, product_reviews, previous_actions, external_factors]}}
+        basis: ICH Q10 3.2.4 and 4.1; product quality reviews for a manufacturer
+      - when: {}
+        then: {set: {inputs_default: [objectives, events, outsourced, self_assessment, external, previous_actions, external_factors]}}
+        basis: ICH Q10 3.2.4 and 4.1

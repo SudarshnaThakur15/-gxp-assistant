@@ -1,0 +1,82 @@
+# Premises cleaning, sanitation and pest control (taxonomy FE-05), knowledge pack v0.1.0.
+id: FE-05
+title: Premises cleaning, sanitation and pest control
+archetype: P
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How buildings and storage areas are kept clean and sanitary by written cleaning schedules and approved
+  agents, how pests are kept out by a preventive programme, and how findings are recorded and acted on.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, premises]
+rules: [premises]
+requirements: [premises]
+procedure: procedure.json
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} keeps its premises clean, sanitary and free of pests, so that
+          they present no risk of contamination to materials and products.
+        basis: [CFR-211.56a, GDP-3.2-clean, EU-CH4-4.29-clean]
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to the buildings, production, storage and laboratory areas at {{sites}}, and to
+          the work of employees, temporary staff and contractors in them.
+        basis: [CFR-211.56d, P]
+  - id: terms
+    title: Definitions, acronyms and related documents
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+  - id: general
+    title: General requirements
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+  - id: rules
+    parent: general
+    title: Cleaning and pest control
+    blocks:
+      - p: >-
+          Each area has a written cleaning schedule that assigns responsibility and sets the methods, equipment,
+          materials and frequencies, and each clean is recorded. Cleaning and sanitising agents and pesticides
+          are approved, used by written procedures, and kept away from products and materials.
+        basis: [CFR-211.56b, CFR-211.56c, GDP-3.2-clean, EU-CH4-4.29-clean]
+      - p: >-
+          A preventive pest control programme is carried out by {{pest_contractor}}, with a site plan of devices
+          that are inspected {{pest_visits}}. Premises are kept sealed against the entry of insects, rodents and
+          other animals, and any sign of infestation is acted on and recorded.
+        basis: [GDP-3.2-pest, CFR-211.56a, EU-CH4-4.29-pest]
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Cleaning staff, contractors and supervisors are trained in this procedure before they work in GMP areas.
+        basis: [CFR-211.56d, P]
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+  - id: history
+    title: History of changes
+    generate: history

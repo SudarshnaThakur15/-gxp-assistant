@@ -1,0 +1,26 @@
+# Decision tables for the corrective and preventive action SOP (EV-03). Hit policy and outputs as in
+# qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q10]}
+        basis: ICH Q10 3.2.2 applies in every regime covered
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH1, EU-GMP-CH8]}
+        basis: EU GMP 1.4 (xiv), 1.8 (vii), 1.10 (iv) and 8.18; MHRA applies the EU GMP Guide in Great Britain
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211], set: {us: true}}
+        basis: 21 CFR 211.192 (conclusions and follow-up)
+
+  - id: D-CAPA.trend-default
+    hit_policy: first
+    rules:
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+        then: {set: {trend_default: [management_review, pqr]}}
+        basis: CAPA effectiveness is reviewed in the product quality review (EU GMP 1.10 (iv)) and management review (ICH Q10 3.2.4)
+      - when: {}
+        then: {set: {trend_default: [management_review]}}
+        basis: CAPA effectiveness is an input to management review (ICH Q10 3.2.4)

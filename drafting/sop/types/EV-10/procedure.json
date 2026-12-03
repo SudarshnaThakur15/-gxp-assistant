@@ -1,0 +1,55 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "EV-10.falsified",
+  "version": "0.1.0",
+  "sop_type": "EV-10",
+  "title": "Suspected falsified products",
+  "note": "The case archetype (C): stop and segregate the product, record the original details, inform the competent authority and the marketing authorisation holder at once, investigate, then dispose of the product as agreed with the authority or return it to stock with the reasons recorded.",
+  "lanes": [
+    {"id": "dist", "role": "R-DIST",
+     "duties": "Stops a suspected product from being released or supplied, segregates it and records the original details.",
+     "basis": ["GDP-6.4-segregate", "REG161-24"]},
+    {"id": "qa", "role": "R-QA",
+     "duties": "Informs the competent authority and the marketing authorisation holder at once, investigates, and decides what happens to the product.",
+     "basis": ["GDP-6.4-inform", "DIR-46g", "EU-CH8-8.6"]}
+  ],
+  "phases": [
+    {"id": "contain", "title": "Containment and reporting"},
+    {"id": "investigate", "title": "Investigation and outcome"}
+  ],
+  "nodes": [
+    {"id": "fv.start", "kind": "start", "label": "Suspected falsified product", "lane": "dist", "phase": "contain",
+     "text": "A product is, or is suspected of being, falsified", "basis": ["EU-CH8-8.6", "GDP-6.4-inform"]},
+    {"id": "fv.stop", "kind": "task", "label": "Stop and segregate", "lane": "dist", "phase": "contain",
+     "text": "Stop the product: do not release, supply or export it. Move it at once to {{quarantine_area}}, label it, and record all its original details.",
+     "records": ["Record of the suspected product with its original details"],
+     "basis": ["GDP-6.4-segregate", "GDP-6.4-record", "GDP-3.2-suspected", "REG161-18", "REG161-24"]},
+    {"id": "fv.inform", "kind": "subprocess", "label": "Inform the authority and MAH", "lane": "qa", "phase": "contain",
+     "calls": ["EV-08"],
+     "text": "Inform the competent authority and the marketing authorisation holder immediately ({{sop:EV-08}}).",
+     "records": ["Notification to the authority and the marketing authorisation holder"],
+     "basis": ["GDP-6.4-inform", "DIR-46g", "DIR-80i", "REG161-18", "REG161-24"]},
+    {"id": "fv.investigate", "kind": "decision", "label": "Falsified?", "lane": "qa", "phase": "investigate",
+     "text": "Investigate with the marketing authorisation holder and as the authority directs: check the source of the product, other stock and other batches from the same source, and decide whether the product is falsified.",
+     "outcomes": [{"id": "yes", "label": "Falsified"}, {"id": "no", "label": "Genuine"}],
+     "records": ["Investigation report"], "basis": ["GDP-6.4-record", "EU-CH8-8.6"]},
+    {"id": "fv.dispose", "kind": "task", "label": "Dispose as agreed", "lane": "qa", "phase": "investigate",
+     "text": "Keep the falsified product segregated until the competent authority agrees its disposition, recall any of it that has been distributed ({{sop:EV-07}}), and record its destruction ({{sop:MA-04}}).",
+     "records": ["Disposition of the falsified product"], "basis": ["GDP-6.4-segregate"]},
+    {"id": "fv.release", "kind": "task", "label": "Return to stock", "lane": "qa", "phase": "investigate",
+     "text": "Return the product to saleable stock only with the evidence that it is genuine recorded, and tell the authority and the marketing authorisation holder the outcome.",
+     "records": ["Decision that the product is genuine"], "basis": ["GDP-3.2-suspected", "P"]},
+    {"id": "fv.end", "kind": "end", "label": "Case closed", "lane": "qa", "phase": "investigate",
+     "text": "The case is closed and its records are kept", "basis": ["GDP-6.4-segregate"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "fv.start", "to": "fv.stop", "kind": "sequence"},
+    {"id": "e02", "from": "fv.stop", "to": "fv.inform", "kind": "sequence"},
+    {"id": "e03", "from": "fv.inform", "to": "fv.investigate", "kind": "sequence"},
+    {"id": "e04", "from": "fv.investigate", "to": "fv.dispose", "kind": "outcome", "outcome": "yes"},
+    {"id": "e05", "from": "fv.investigate", "to": "fv.release", "kind": "outcome", "outcome": "no"},
+    {"id": "e06", "from": "fv.dispose", "to": "fv.end", "kind": "sequence"},
+    {"id": "e07", "from": "fv.release", "to": "fv.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

@@ -1,0 +1,38 @@
+# Questions for receipt, quarantine, sampling and release of materials (MA-01). Defaults are labelled with their class of evidence and
+# are NOT validated by a subject matter expert; policy defaults are only offered.
+
+questions:
+- id: sop_refs
+  layer: L3
+  group: Related procedures
+  text: Which of the client's procedures does this SOP hand work over to?
+  help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+  type: sop_refs
+  sop_types:
+    AU-02: Supplier qualification and monitoring
+    LB-01: Sampling, testing and data review
+    MA-02: Storage, stock rotation and status labelling
+    MA-04: Rejected material and destruction
+    EV-01: Deviation management
+  profile: sop_index
+  required: false
+- id: erp
+  layer: L4
+  group: Systems
+  text: In which system is material status recorded?
+  type: text
+  required: true
+  default:
+    value: the warehouse management system
+    class: C
+    mode: apply
+- id: retention
+  layer: L6
+  group: Records
+  text: How long are the records of this procedure kept?
+  type: text
+  required: true
+  default:
+    value: As set in the client's record retention procedure.
+    class: C
+    mode: apply

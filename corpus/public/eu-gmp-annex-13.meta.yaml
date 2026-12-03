@@ -1,0 +1,18 @@
+code: EU-GMP-ANX13
+title: "EudraLex Volume 4, Annex 13: Investigational Medicinal Products"
+version: "2010"
+status: effective
+doc_type: guideline
+effective_date: 2010-07-31
+review_date: null
+owner: European Commission
+tenant: public
+client: null
+confidentiality: public
+# Still the GMP text for IMPs in Great Britain (MHRA-CT-GMP §2.1). In the EU and Northern Ireland it
+# was replaced by Delegated Regulation (EU) 2017/1569 and its guideline, so every answer says where it applies.
+regulatory_status: in_force
+jurisdiction: GB
+required_qualifier: "Annex 13 (2010) applies in Great Britain. In the EU and Northern Ireland, GMP for investigational medicinal products follows Delegated Regulation (EU) 2017/1569 instead."
+source_url: https://health.ec.europa.eu/system/files/2016-11/2009_06_annex13_0.pdf
+retrieved: 2026-11-20

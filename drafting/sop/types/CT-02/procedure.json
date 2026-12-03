@@ -1,0 +1,83 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "CT-02.unblinding-recall",
+  "version": "0.1.0",
+  "sop_type": "CT-02",
+  "title": "Emergency unblinding and recall of investigational products",
+  "note": "The case archetype (C) for the recall of investigational products: assess the defect with the sponsor or manufacturer, decide, unblind only as far as needed, inform, tell the trial sites, retrieve, reconcile. Emergency unblinding by investigators is an arrangement (section 4), not a step the client carries out.",
+  "lanes": [
+    {"id": "team", "role": "R-RECALL",
+     "duties": [
+       {"when": {"eq": ["rules.sponsor", true]}, "text": "Assesses the defect, decides on the recall with the manufacturer, and tells the trial sites what to do."},
+       {"text": "Assesses the defect, decides on the recall with the sponsor, and gives the sponsor what it needs to tell the trial sites."}
+     ],
+     "basis": ["REG1569-14-recall", "ANX13-49"]},
+    {"id": "qa", "role": "R-QA",
+     "duties": "Unblinds the affected product only as far as the recall needs, informs the authorities, and reconciles and closes the recall.",
+     "basis": ["EU-CH8-8.24-unblind", "REG1569-14-inform"]},
+    {"id": "dist", "role": "R-DIST",
+     "duties": "Receives the retrieved product, stores it apart and keeps the inventory of returned product.",
+     "basis": ["IMP-11.2", "ANX13-52"]}
+  ],
+  "phases": [
+    {"id": "decide", "title": "Assessment and decision"},
+    {"id": "recall", "title": "Recall"},
+    {"id": "close", "title": "Close-out"}
+  ],
+  "nodes": [
+    {"id": "ct.start", "kind": "start", "label": "Defect in a trial product", "lane": "team", "phase": "decide",
+     "text": "A quality defect in an investigational product is reported", "basis": ["REG1569-14-recall", "P"]},
+    {"id": "ct.assess", "kind": "task", "label": "Assess the defect", "lane": "team", "phase": "decide",
+     "text": [
+       {"when": {"eq": ["rules.sponsor", true]}, "text": "Assess the defect together with the manufacturer, using quality risk management ({{sop:QS-03}}), and identify the batches, trials, trial sites and countries concerned from {{distribution_system}}."},
+       {"text": "Assess the defect together with the sponsor, using quality risk management ({{sop:QS-03}}), and identify the batches, trials, trial sites and countries concerned from {{distribution_system}}."}
+     ],
+     "records": ["Defect assessment"], "basis": ["EU-CH8-8.24-sites", "REG1569-14-sites", "IMP-11.1-inventory"]},
+    {"id": "ct.decide", "kind": "decision", "label": "Recall?", "lane": "team", "phase": "decide",
+     "text": [
+       {"when": {"eq": ["rules.sponsor", true]}, "text": "Decide with the manufacturer whether the product is recalled from the trial sites, and record the decision ({{sop:EV-07}})."},
+       {"text": "Decide with the sponsor whether the product is recalled from the trial sites, and record the decision ({{sop:EV-07}})."}
+     ],
+     "outcomes": [{"id": "recall", "label": "Recall"}, {"id": "no", "label": "No recall"}],
+     "records": ["Recall decision"], "basis": ["REG1569-14-recall", "E6-3.15.3-retrieval"]},
+    {"id": "ct.no", "kind": "end", "label": "No recall", "lane": "team", "phase": "decide",
+     "text": "No recall is made and the decision is recorded", "basis": ["P"]},
+    {"id": "ct.unblind", "kind": "task", "label": "Unblind for the recall", "lane": "qa", "phase": "recall",
+     "when": {"eq": ["answers.blinded", true]},
+     "text": "Where the affected product is blinded, use the rapid unblinding procedure to identify it, and disclose the identity of the blinded product only as far as the recall needs.",
+     "records": ["Record of unblinding for the recall"], "basis": ["EU-CH8-8.24-unblind", "REG1569-14-unblind"]},
+    {"id": "ct.inform", "kind": "subprocess", "label": "Inform the authorities", "lane": "qa", "phase": "recall",
+     "calls": ["EV-08"],
+     "text": [
+       {"when": {"eq": ["rules.sponsor", true]}, "text": "Inform the competent authorities of the recall ({{sop:EV-08}})."},
+       {"text": "Inform the sponsor and the competent authorities of the defect ({{sop:EV-08}})."}
+     ],
+     "records": ["Notifications"], "basis": ["REG1569-14-inform"]},
+    {"id": "ct.sites", "kind": "task", "label": "Tell the trial sites", "lane": "team", "phase": "recall",
+     "text": [
+       {"when": {"eq": ["rules.sponsor", true]}, "text": "Tell the investigators and monitors at each affected trial site what to do, following the agreed retrieval procedure."},
+       {"text": "Give the sponsor the shipment details of the affected batches, so that it can tell each trial site what to do under the agreed retrieval procedure."}
+     ],
+     "records": ["Notifications to trial sites"], "basis": ["IMP-11.1", "ANX13-49", "E6-3.15.3-retrieval"]},
+    {"id": "ct.retrieve", "kind": "task", "label": "Receive and store returns", "lane": "dist", "phase": "recall",
+     "text": "Receive the retrieved product, identify it clearly, store it in a controlled, dedicated area, and keep an inventory of the returned product.",
+     "records": ["Inventory of returned product"], "basis": ["IMP-11.2", "ANX13-52"]},
+    {"id": "ct.reconcile", "kind": "task", "label": "Reconcile and close", "lane": "qa", "phase": "close",
+     "text": "Reconcile the quantities shipped and returned for each trial site, record how the retrieval was done, and decide the disposition of the returned product ({{sop:CT-01}}).",
+     "records": ["Recall reconciliation"], "basis": ["E6-3.15.3-retrieval", "IMP-11.1", "ANX13-49"]},
+    {"id": "ct.end", "kind": "end", "label": "Recall closed", "lane": "qa", "phase": "close",
+     "text": "The recall is closed with its reconciliation", "basis": ["E6-3.15.3-retrieval"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "ct.start", "to": "ct.assess", "kind": "sequence"},
+    {"id": "e02", "from": "ct.assess", "to": "ct.decide", "kind": "sequence"},
+    {"id": "e03", "from": "ct.decide", "to": "ct.unblind", "kind": "outcome", "outcome": "recall"},
+    {"id": "e04", "from": "ct.decide", "to": "ct.no", "kind": "outcome", "outcome": "no"},
+    {"id": "e05", "from": "ct.unblind", "to": "ct.inform", "kind": "sequence"},
+    {"id": "e06", "from": "ct.inform", "to": "ct.sites", "kind": "sequence"},
+    {"id": "e07", "from": "ct.sites", "to": "ct.retrieve", "kind": "sequence"},
+    {"id": "e08", "from": "ct.retrieve", "to": "ct.reconcile", "kind": "sequence"},
+    {"id": "e09", "from": "ct.reconcile", "to": "ct.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

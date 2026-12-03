@@ -1,0 +1,215 @@
+# Audit statement of work: the master template.
+#
+# Synthetic: the section order and fields follow a typical consultancy audit SOW; every sentence
+# was written for this demo and is not PQP's contract wording. Fixed wording lives in `body` and
+# is never changed by the assistant: drafting only fills the named fields ({{field}}), each with a
+# declared source (fixed, register, entered, calculated, library). A block with `when` is a fixed
+# alternative chosen by a field's value, never text the assistant writes.
+#
+# The fee comes from the work breakdown (`estimate`): each task's work items, who does them, where
+# and for how many hours, priced from the rate card. The client sees the work, the days and the fee;
+# the internal cost and margin stay in PQP's workbook.
+
+id: audit-sow
+title: Audit statement of work
+version: "0.2"
+status: synthetic
+summary: The contract appendix for one client-commissioned audit, from the approved master text.
+notice: Synthetic demonstration template written for this demo. Not PQP's contract wording.
+numbering: {prefix: SOW, digits: 3}
+
+fields:
+  # --- the client, word for word from the client register (confirm each one) ---
+  - {name: client_name, label: Client legal name, source: register, from: client.legal_name, group: Client}
+  - {name: client_contact_name, label: Client contact, source: register, from: client.contact_name, group: Client}
+  - {name: client_contact_title, label: Client contact's title, source: register, from: client.contact_title, group: Client}
+  - {name: client_contact_email, label: Client contact's email, source: register, from: client.contact_email, type: email, group: Client}
+  - {name: invoice_email, label: Invoices to, source: register, from: client.invoice_email, type: email, group: Client}
+  - {name: ap_contact, label: Accounts payable contact, source: register, from: client.ap_contact, group: Client}
+  - {name: client_signatory_name, label: Client signatory, source: register, from: client.signatory_name, group: Client,
+     ask: "Who signs for the client?"}
+  - {name: client_signatory_title, label: Client signatory's title, source: register, from: client.signatory_title, group: Client}
+  - {name: agreement, label: Agreement, source: register, from: client.agreement.type, type: choice, group: Client,
+     options: {standalone: Stands on its own, msa: Under a master agreement},
+     ask: "Does this SOW stand on its own, or is it issued under a master agreement?"}
+  - {name: msa_reference, label: Master agreement, source: register, from: client.agreement.reference, group: Client,
+     required_if: {agreement: msa}}
+
+  # --- the audit: entered by the consultant (or read from their brief, then confirmed) ---
+  - {name: client_ref, label: Client's audit reference, source: entered, type: reference, group: Audit,
+     ask: "What is the client's reference for this audit?", hint: "e.g. BLF-AUD-0142"}
+  - {name: site, label: Site to audit, source: entered, type: site, group: Audit,
+     ask: "Which site is being audited?"}
+  - {name: site_name, label: Site, source: register, from: site.name, group: Audit}
+  - {name: site_address, label: Site address, source: register, from: site.address, group: Audit}
+  - {name: audit_start, label: First audit day, source: entered, type: date, group: Audit,
+     ask: "What is the first day of the audit?"}
+  - {name: audit_end, label: Last audit day, source: entered, type: date, group: Audit,
+     ask: "And the last day? (the same date for a one-day audit)"}
+  - {name: audit_mode, label: Mode, source: entered, type: choice, options: {Onsite: Onsite, Virtual: Virtual}, group: Audit,
+     ask: "Onsite or virtual?"}
+  - {name: audit_scope, label: Scope (one line), source: entered, type: text, max: 160, group: Audit,
+     ask: "In one line, what is the scope?", hint: "e.g. Requalification of fill and finish for BLF-201"}
+  - {name: previous_audit, label: Previous PQP audit at this site, source: library, rule: previous_audit, group: Audit,
+     optional: true}
+
+  # --- dates and fees: calculated by rule (dates may be overridden; the fee comes from the work breakdown) ---
+  - {name: sign_by, label: Sign by, source: entered, type: date, group: Terms,
+     ask: "By when must the client sign for these terms to hold?"}
+  - {name: audit_days, label: Audit days, source: calculated, rule: audit_days, type: count, group: Terms}
+  - {name: total_fee, label: Fixed fee, source: calculated, rule: total_fee, type: money, group: Terms}
+  - {name: draft_report_due, label: Draft report due, source: calculated, rule: draft_report_due, type: date, group: Terms}
+  - {name: final_report_due, label: Final report due, source: calculated, rule: final_report_due, type: date, group: Terms}
+  - {name: expected_period, label: Audit expected in, source: calculated, rule: expected_period, group: Terms}
+  - {name: sow_number, label: PQP reference, source: calculated, rule: sow_number, group: Terms}
+
+  # --- PQP's side: fixed in the template's register entry ---
+  - {name: pqp_name, label: PQP entity, source: fixed, from: pqp.legal_name, group: PQP}
+  - {name: pqp_contact_name, label: PQP contact, source: fixed, from: pqp.contact_name, group: PQP}
+  - {name: pqp_contact_email, label: PQP contact's email, source: fixed, from: pqp.contact_email, group: PQP}
+  - {name: pqp_signatory_name, label: PQP signatory, source: fixed, from: pqp.signatory_name, group: PQP}
+  - {name: pqp_signatory_title, label: PQP signatory's title, source: fixed, from: pqp.signatory_title, group: PQP}
+
+estimate:
+  pricing: fixed
+  pm: {role: PM2, share: 0.05}
+  payments:
+    - {label: "Invoice 1, after the audit (Tasks 1 and 2)", buckets: [prep, audit]}
+    - {label: "Invoice 2, at close-out (Task 3)", buckets: [closeout]}
+  buckets:
+    - id: prep
+      name: "Task 1: Preparation"
+      lines:
+        - {id: agenda, name: Audit agenda, where: remote, effort: {A3: 4},
+           deliverable: Agenda agreed with the Client and shared with the site,
+           dependency: The site's contact and organisation chart}
+        - {id: documents, name: Pre-audit document review, where: remote, effort: {A3: 8},
+           deliverable: Document request list and review notes,
+           dependency: "The site's documents, in English, at least 10 working days before the audit"}
+        - {id: briefing, name: Briefing with the Client's experts, where: remote, effort: {A3: 1.5},
+           deliverable: Focus areas for the audit agreed with the Client,
+           dependency: The Client's subject matter experts for one hour}
+    - id: audit
+      name: "Task 2: Audit and report"
+      lines:
+        - {id: audit-days, name: Audit, qty_from: audit_days, where_from: audit_mode, unit: audit day, effort: {A3: 8},
+           deliverable: "Opening and closing meetings, with findings raised as they are found",
+           dependency: "Access to the site, its people and its records"}
+        - {id: travel, name: Travel to and from the site, where: onsite, when: {audit_mode: Onsite}, effort: {A3: 8},
+           deliverable: The auditor on site for the start of the first day}
+        - {id: summary, name: Summary of findings, where: remote, effort: {A3: 2},
+           deliverable: Summary of findings within 24 hours of the closing meeting}
+        - {id: report, name: Draft and final report, qty_from: audit_days, unit: audit day, where: remote, effort: {A3: 5},
+           deliverable: Draft and final report by the dates in section 2,
+           dependency: The Client's comments on the draft within 10 working days}
+        - {id: report-review, name: Independent review of the report, where: remote, effort: {C4: 2},
+           deliverable: The report checked by a second senior auditor before it is issued}
+        - {id: co-auditor, name: Second auditor, optional: true, qty_from: audit_days, where_from: audit_mode, unit: audit day,
+           effort: {A2: 8}, deliverable: A second auditor for every audit day, for larger sites or wider scopes,
+           dependency: "Access for a second auditor"}
+    - id: closeout
+      name: "Task 3: Response review and close-out"
+      lines:
+        - {id: response, name: Review of the site's response, qty: 2, unit: round, where: remote, effort: {A3: 3},
+           deliverable: Written comments on each round of the site's response,
+           dependency: The site's response within 30 days of the final report}
+        - {id: certificate, name: Completion certificate, where: remote, effort: {A3: 1},
+           deliverable: Completion certificate that ends the work}
+        - {id: follow-up, name: Follow-up audit of critical findings, optional: true, where: onsite, effort: {A3: 14},
+           deliverable: A one-day follow-up audit and a short report, dependency: Access to the site for one day}
+
+body:
+  - h1: "Statement of work"
+  - center: "Confidential"
+  - center: "PQP reference {{sow_number}} · Client reference {{client_ref}}"
+  - p: >-
+      This statement of work is issued under the {{msa_reference}} between the parties. Where the two
+      differ, the agreement prevails.
+    when: {agreement: msa}
+  - p: >-
+      This statement of work stands on its own: the terms set out below are the whole agreement for
+      this audit.
+    when: {agreement: standalone}
+  - p: >-
+      It is made between {{pqp_name}} ("PQP") and {{client_name}} ("the Client") and takes effect on
+      the date of the last signature below.
+  - summary: ""
+
+  - h2: "1. The audit"
+  - p: >-
+      The Client asks PQP to carry out a GMP audit of the site below: {{audit_mode|lower}}, over
+      {{audit_days|days}}.
+  - table:
+      header: [Client reference, Dates, Mode, Site, Scope]
+      rows:
+        - ["{{client_ref}}", "{{audit_start|date}} to {{audit_end|date}}", "{{audit_mode}}", "{{site_name}}", "{{audit_scope}}"]
+  - p: "Site address: {{site_address}}."
+  - p: "Previous PQP audit at this site: {{previous_audit}}."
+    when: previous_audit
+  - p: >-
+      PQP's auditors audit against UK, EU and US GMP requirements and are experienced in auditing
+      pharmaceutical manufacturers and their suppliers. The roles PQP assigns, and the days each gives
+      to this audit, are in section 4.
+
+  - h2: "2. How the audit runs"
+  - p: "The timelines and fees below hold if this statement of work is signed by {{sign_by|date}}."
+  - h3: "Task 1: Preparation"
+  - p: >-
+      PQP drafts the audit agenda and agrees it with the Client, who shares it with the site. Before
+      the audit PQP may review documents from the Client or the site and meet the Client's subject
+      matter experts.
+  - h3: "Task 2: Audit and report"
+  - p: >-
+      PQP carries out the audit on the agreed dates. Findings are raised with the site as they are
+      found and summarised at the closing meeting, each graded critical, major, other or a
+      recommendation. PQP sends a short summary of findings within 24 hours of the closing meeting,
+      then the draft and final reports by the dates below.
+  - h3: "Task 3: Response review and close-out"
+  - p: >-
+      PQP reviews the site's response to the findings for the Client, with up to two rounds of
+      comments. When the response is acceptable, PQP issues a completion certificate, which ends the
+      work under this statement of work.
+  - table:
+      header: [Milestone, Date]
+      rows:
+        - ["Audit", "Expected in {{expected_period}}: {{audit_start|date}} to {{audit_end|date}}"]
+        - ["Summary of findings", "Within 24 hours of the closing meeting"]
+        - ["Draft report", "By {{draft_report_due|date}}"]
+        - ["Final report", "By {{final_report_due|date}}"]
+
+  - h2: "3. Work, deliverables and fees"
+  - estimate: >-
+      Each task, with its days and fee (project management included), and the work in it: what PQP
+      does, what it delivers and what the Client provides for it. The fee is fixed for this work.
+  - optional: >-
+      These extras are not in the fee. PQP carries one out only when the Client asks for it in
+      writing.
+
+  - h2: "4. Team and day rates"
+  - team: >-
+      The roles PQP assigns to this audit, the days each gives to it, and the day rate for any further
+      work the Client asks for in writing:
+
+  - h2: "5. Invoicing"
+  - payments: "PQP invoices the fixed fee in two parts:"
+  - p: >-
+      Travel and expenses are charged at cost and invoiced as they are incurred. Invoices are payable
+      within 30 days. This statement of work ends when the tasks are complete, or six months after the
+      last signature, whichever comes first.
+
+  - h2: "6. Changes and cancellation"
+  - bullets:
+      - "Work outside this statement of work starts only when both parties agree it in writing, at the day rates in section 4."
+      - "If the Client moves or cancels the audit less than 10 working days before it starts, PQP may invoice the preparation already done (Task 1)."
+      - "If the site's documents arrive late, the report dates move by the same number of days."
+
+  - h2: "7. Contacts"
+  - bullets:
+      - "Client contact: {{client_contact_name}}, {{client_contact_title}} ({{client_contact_email}})"
+      - "PQP contact: {{pqp_contact_name}} ({{pqp_contact_email}})"
+      - "Invoices to: {{invoice_email}}"
+      - "Accounts payable: {{ap_contact}}"
+
+  - signatures:
+      - {party: "{{pqp_name}}", name: "{{pqp_signatory_name}}", title: "{{pqp_signatory_title}}"}
+      - {party: "{{client_name}}", name: "{{client_signatory_name}}", title: "{{client_signatory_title}}"}

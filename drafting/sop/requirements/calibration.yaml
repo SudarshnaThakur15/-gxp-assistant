@@ -1,0 +1,18 @@
+# Requirements for calibration of production and facility instruments (FE-02). Quotes checked word for
+# word against the corpus. EU GMP Chapter 3 (3.41, calibration) is not in the corpus.
+requirements:
+  - id: EU-CH4-4.29-cal
+    source: EU-GMP-CH4
+    locator: "4.29"
+    quote: Equipment assembly and calibration;
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: CFR-211.68a-cal
+    source: US-CFR-211
+    locator: "211.68(a)"
+    quote: >-
+      it shall be routinely calibrated, inspected, or checked according to a written program designed to
+      assure proper performance. Written records of those calibration checks and inspections shall be
+      maintained.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

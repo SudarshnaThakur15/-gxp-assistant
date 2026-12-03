@@ -1,0 +1,61 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "QS-07.inspections",
+  "version": "0.1.0",
+  "sop_type": "QS-07",
+  "title": "Regulatory inspections and client audits",
+  "note": "The case archetype (C): prepare, tell management, host with a log of requests, record the observations at close-out, respond on time, track commitments through CAPA and management review.",
+  "lanes": [
+    {"id": "qa", "role": "R-QA",
+     "duties": "Prepares and hosts the inspection or audit, keeps the log, writes the response and tracks the commitments.",
+     "basis": ["CFR-211.180c", "P"]},
+    {"id": "mgmt", "role": "R-MGMT",
+     "duties": "Is told of the inspection and its observations, and approves the response and its commitments.",
+     "basis": ["Q7-2.18", "CFR-211.180f"]}
+  ],
+  "phases": [
+    {"id": "host", "title": "Preparation and hosting"},
+    {"id": "respond", "title": "Response and follow-up"}
+  ],
+  "nodes": [
+    {"id": "in.start", "kind": "start", "label": "Inspection or audit", "lane": "qa", "phase": "host",
+     "text": "An inspection or audit is announced, or an inspector arrives unannounced", "basis": ["P"]},
+    {"id": "in.prepare", "kind": "task", "label": "Prepare", "lane": "qa", "phase": "host",
+     "text": "Confirm the scope, dates and participants, check for an audit that the agreement with the customer permits it, name the host and the subject experts, and brief the staff.",
+     "basis": ["EU-CH7-7.17-audit", "P"]},
+    {"id": "in.tell", "kind": "task", "label": "Be told of the inspection", "lane": "mgmt", "phase": "host",
+     "text": "Receive the notice of the inspection or audit from QA, and make the people and resources it needs available.",
+     "basis": ["Q7-2.18", "P"]},
+    {"id": "in.host", "kind": "task", "label": "Host and log", "lane": "qa", "phase": "host",
+     "text": "Host the inspection or audit: provide the records requested promptly, log each request and each document provided in {{request_log}}, and hold a debrief at the end of each day.",
+     "records": ["Inspection or audit log"], "basis": ["CFR-211.180c", "P"]},
+    {"id": "in.close", "kind": "decision", "label": "Observations?", "lane": "qa", "phase": "respond",
+     "text": "Record the observations given at the close-out meeting, tell responsible management of them in writing, and decide whether a response is needed.",
+     "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "None"}],
+     "records": ["Record of the observations"], "basis": ["CFR-211.180f", "Q7-2.18"]},
+    {"id": "in.respond", "kind": "task", "label": "Write the response", "lane": "qa", "phase": "respond",
+     "text": "Investigate each observation, plan the corrective and preventive actions with their dates ({{sop:EV-03}}), and draft the response.",
+     "records": ["Draft response"], "basis": ["Q10-3.2.4-inspections", "P"]},
+    {"id": "in.approve", "kind": "task", "label": "Approve the response", "lane": "mgmt", "phase": "respond",
+     "text": "Approve the response and the commitments it makes, and send it {{response_time}}.",
+     "records": ["Response sent"], "basis": ["Q10-3.2.4-inspections", "C"]},
+    {"id": "in.track", "kind": "subprocess", "label": "Track the commitments", "lane": "qa", "phase": "respond",
+     "calls": ["QS-02"],
+     "text": "Track each commitment to completion, and report the results and the status of the commitments to management review ({{sop:QS-02}}).",
+     "basis": ["Q10-3.2.4-inspections"]},
+    {"id": "in.end", "kind": "end", "label": "Closed", "lane": "qa", "phase": "respond",
+     "text": "The inspection or audit is closed", "basis": ["P"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "in.start", "to": "in.prepare", "kind": "sequence"},
+    {"id": "e02", "from": "in.prepare", "to": "in.tell", "kind": "sequence"},
+    {"id": "e03", "from": "in.tell", "to": "in.host", "kind": "sequence"},
+    {"id": "e04", "from": "in.host", "to": "in.close", "kind": "sequence"},
+    {"id": "e05", "from": "in.close", "to": "in.respond", "kind": "outcome", "outcome": "yes"},
+    {"id": "e06", "from": "in.close", "to": "in.track", "kind": "outcome", "outcome": "no"},
+    {"id": "e07", "from": "in.respond", "to": "in.approve", "kind": "sequence"},
+    {"id": "e08", "from": "in.approve", "to": "in.track", "kind": "sequence"},
+    {"id": "e09", "from": "in.track", "to": "in.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

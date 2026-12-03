@@ -1,0 +1,104 @@
+# Requirements for training and qualification (PE-01). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+  # --- EU GMP Chapters 1 and 2 (EU and GB)
+  - id: EU-CH2-2.10
+    source: EU-GMP-CH2
+    locator: "2.10"
+    quote: >-
+      The manufacturer should provide training for all the personnel whose duties take them into
+      production and storage areas or into control laboratories (including the technical, maintenance
+      and cleaning personnel), and for other personnel whose activities could affect the quality of the
+      product.
+    class: R
+    applies_when: {eq: [rules.site_eu, true]}
+  - id: EU-CH2-2.11-new
+    source: EU-GMP-CH2
+    locator: "2.11"
+    quote: >-
+      Besides the basic training on the theory and practice of the quality management system and Good
+      Manufacturing Practice, newly recruited personnel should receive training appropriate to the
+      duties assigned to them.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH2-2.11-continuing
+    source: EU-GMP-CH2
+    locator: "2.11"
+    quote: Continuing training should also be given, and its practical effectiveness should be periodically assessed.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH2-2.11-approved
+    source: EU-GMP-CH2
+    locator: "2.11"
+    quote: >-
+      Training programmes should be available, approved by either the head of Production or the head of
+      Quality Control, as appropriate.
+    class: R
+    applies_when: {eq: [rules.site_eu, true]}
+  - id: EU-CH2-2.11-records
+    source: EU-GMP-CH2
+    locator: "2.11"
+    quote: Training records should be kept.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH2-2.12
+    source: EU-GMP-CH2
+    locator: "2.12"
+    quote: >-
+      Personnel working in areas where contamination is a hazard, e.g. clean areas or areas where highly
+      active, toxic, infectious or sensitising materials are handled, should be given specific training.
+    class: R
+    applies_when: {all: [{eq: [rules.site_eu, true]}, {eq: [rules.sterile_manufacture, true]}]}
+  - id: EU-CH2-2.13
+    source: EU-GMP-CH2
+    locator: "2.13"
+    quote: >-
+      Visitors or untrained personnel should, preferably, not be taken into the production and quality
+      control areas.
+    class: R
+    applies_when: {eq: [rules.site_eu, true]}
+  - id: EU-CH2-2.14
+    source: EU-GMP-CH2
+    locator: "2.14"
+    quote: >-
+      The pharmaceutical quality system and all the measures capable of improving its understanding and
+      implementation should be fully discussed during the training sessions.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH1-1.8-v
+    source: EU-GMP-CH1
+    locator: "1.8 (v)"
+    quote: Procedures are carried out correctly and operators are trained to do so;
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+
+  # --- EU GMP Annex 11 (EU and GB, computerised systems)
+  - id: ANX11-2
+    source: EU-GMP-ANX11
+    locator: "2"
+    quote: >-
+      All personnel should have appropriate qualifications, level of access and defined responsibilities
+      to carry out their assigned duties.
+    class: R
+    applies_when: {eq: [rules.computerised_eu, true]}
+
+  # --- 21 CFR Part 211 (US)
+  - id: CFR-211.25a-qual
+    source: US-CFR-211
+    locator: "211.25(a)"
+    quote: >-
+      Each person engaged in the manufacture, processing, packing, or holding of a drug product shall
+      have education, training, and experience, or any combination thereof, to enable that person to
+      perform the assigned functions.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.25a-continuing
+    source: US-CFR-211
+    locator: "211.25(a)"
+    quote: >-
+      Training in current good manufacturing practice shall be conducted by qualified individuals on a
+      continuing basis and with sufficient frequency to assure that employees remain familiar with CGMP
+      requirements applicable to them.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

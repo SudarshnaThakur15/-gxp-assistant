@@ -1,0 +1,163 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "DS-01.rp-qualification",
+ "version": "0.1.0",
+ "sop_type": "DS-01",
+ "title": "Responsible Person duties and qualifying suppliers and customers",
+ "note": "Governance (G) with a short sequence: request, check the authorisation, due diligence, approval by the Responsible Person, periodic recheck.",
+ "lanes": [
+  {
+   "id": "purch",
+   "role": "R-PURCH",
+   "duties": "Requests approval of a new supplier or customer and gathers the evidence.",
+   "basis": [
+    "GDP-5.2-due"
+   ]
+  },
+  {
+   "id": "rp",
+   "role": "R-RP",
+   "duties": "Checks authorisations, approves suppliers and customers, and rechecks them.",
+   "basis": [
+    "GDP-2.2-vi",
+    "GDP-5.2-qual"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "approve",
+   "title": "Approval"
+  },
+  {
+   "id": "maintain",
+   "title": "Monitoring and recheck"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "rq.start",
+   "kind": "start",
+   "label": "New supplier or customer",
+   "lane": "purch",
+   "phase": "approve",
+   "text": "A new supplier or customer of medicinal products is proposed",
+   "basis": [
+    "GDP-5.2-qual"
+   ]
+  },
+  {
+   "id": "rq.evidence",
+   "kind": "task",
+   "label": "Gather the evidence",
+   "lane": "purch",
+   "phase": "approve",
+   "text": "Gather the evidence of the partner's authorisation, and for a supplier the due diligence information.",
+   "records": [
+    "Qualification file"
+   ],
+   "basis": [
+    "GDP-5.2-due",
+    "GDP-5.3"
+   ]
+  },
+  {
+   "id": "rq.check",
+   "kind": "decision",
+   "label": "Authorised?",
+   "lane": "rp",
+   "phase": "approve",
+   "text": "Check the authorisation against the official register, review the due diligence, and decide whether to approve the partner.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Approve"
+    },
+    {
+     "id": "no",
+     "label": "Refuse"
+    }
+   ],
+   "records": [
+    "Approval decision"
+   ],
+   "basis": [
+    "GDP-5.2",
+    "GDP-5.3",
+    "GDP-2.2-vi"
+   ]
+  },
+  {
+   "id": "rq.refused",
+   "kind": "end",
+   "label": "Not approved",
+   "lane": "rp",
+   "phase": "approve",
+   "text": "The partner is not approved and no trade takes place",
+   "basis": [
+    "GDP-5.2"
+   ]
+  },
+  {
+   "id": "rq.monitor",
+   "kind": "task",
+   "label": "Monitor and recheck",
+   "lane": "rp",
+   "phase": "maintain",
+   "text": "Monitor sales for unusual patterns, investigate and report any, and recheck each partner as set.",
+   "records": [
+    "Recheck records"
+   ],
+   "basis": [
+    "GDP-5.3-monitor",
+    "GDP-5.2-qual"
+   ]
+  },
+  {
+   "id": "rq.end",
+   "kind": "end",
+   "label": "Partner approved",
+   "lane": "rp",
+   "phase": "maintain",
+   "text": "The partner stays approved until its next recheck",
+   "basis": [
+    "GDP-5.2-qual"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "rq.start",
+   "to": "rq.evidence",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "rq.evidence",
+   "to": "rq.check",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "rq.check",
+   "to": "rq.monitor",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e04",
+   "from": "rq.check",
+   "to": "rq.refused",
+   "kind": "outcome",
+   "outcome": "no"
+  },
+  {
+   "id": "e05",
+   "from": "rq.monitor",
+   "to": "rq.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

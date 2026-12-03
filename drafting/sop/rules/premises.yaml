@@ -1,0 +1,25 @@
+tables:
+  - id: D-PM.regime
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {gmp: true, gdp: false}}
+        basis: Defaults; the rows below replace them where they apply
+      - when: {includes: [answers.org_types, distributor]}
+        then: {set: {gdp: true}}
+        basis: EU GDP 3.2 for a distributor's premises
+      - when: {all: [{includes: [answers.org_types, distributor]}, {not: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer, importer, qc_lab, virtual_sponsor]]}}]}
+        then: {set: {gmp: false}}
+        basis: A company that only distributes works under GDP
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.gmp, true]}]}
+        then: {cite: [EU-GMP-CH4]}
+        basis: EU GMP 4.29
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.gdp, true]}]}
+        then: {cite: [EU-GDP]}
+        basis: EU GDP 3.2
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211]}
+        basis: 21 CFR 211.56

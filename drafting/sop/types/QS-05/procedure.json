@@ -1,0 +1,54 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "QS-05.metrics",
+  "version": "0.1.0",
+  "sop_type": "QS-05",
+  "title": "Quality metrics and trending",
+  "note": "The periodic programme archetype (P): collect the data, calculate and chart the metrics, apply the trend rules, investigate adverse trends through CAPA, report.",
+  "lanes": [
+    {"id": "area", "role": "R-AREA",
+     "duties": "Provides the data for the metrics of their area by the end of each period.",
+     "basis": ["Q10-3.2.1-e"]},
+    {"id": "qa", "role": "R-QA",
+     "duties": "Calculates and charts the metrics, applies the trend rules, has adverse trends investigated, and reports the results.",
+     "basis": ["Q10-3.2.1", "EU-CH8-8.19"]}
+  ],
+  "phases": [
+    {"id": "measure", "title": "Measurement"},
+    {"id": "act", "title": "Trends and reporting"}
+  ],
+  "nodes": [
+    {"id": "mt.start", "kind": "start", "label": "Period ends", "lane": "qa", "phase": "measure",
+     "text": "A metrics period ends", "basis": ["Q10-3.2.1"]},
+    {"id": "mt.data", "kind": "task", "label": "Provide the data", "lane": "area", "phase": "measure",
+     "text": "Provide the data for each metric of your area for the period.",
+     "basis": ["Q10-3.2.1-e"]},
+    {"id": "mt.calc", "kind": "task", "label": "Calculate and chart", "lane": "qa", "phase": "measure",
+     "text": "Calculate the metrics in {{metrics_system}}, chart them against earlier periods, and apply the trend rules.",
+     "records": ["Metrics report"], "basis": ["Q10-3.2.1", "Q10-3.2.1-c", "EU-CH8-8.19"]},
+    {"id": "mt.trend", "kind": "decision", "label": "Adverse trend?", "lane": "qa", "phase": "act",
+     "text": "Decide whether any metric shows an adverse trend under the trend rules.",
+     "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "No"}],
+     "basis": ["Q10-3.2.1-d", "EU-CH8-8.19"]},
+    {"id": "mt.investigate", "kind": "subprocess", "label": "Investigate the trend", "lane": "qa", "phase": "act",
+     "calls": ["EV-03"],
+     "text": "Investigate the source of the variation behind each adverse trend, and raise the corrective and preventive actions it needs ({{sop:EV-03}}).",
+     "records": ["Trend investigation"], "basis": ["Q10-3.2.1-d", "EU-CH1-1.4-viii-ix"]},
+    {"id": "mt.report", "kind": "subprocess", "label": "Report the metrics", "lane": "qa", "phase": "act",
+     "calls": ["QS-02"],
+     "text": "Report the metrics, the trends and the actions taken to management, and at each management review ({{sop:QS-02}}).",
+     "basis": ["Q10-2.3e-kpi"]},
+    {"id": "mt.end", "kind": "end", "label": "Period closed", "lane": "qa", "phase": "act",
+     "text": "The period's metrics are reported and acted on", "basis": ["Q10-2.3e-kpi"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "mt.start", "to": "mt.data", "kind": "sequence"},
+    {"id": "e02", "from": "mt.data", "to": "mt.calc", "kind": "sequence"},
+    {"id": "e03", "from": "mt.calc", "to": "mt.trend", "kind": "sequence"},
+    {"id": "e04", "from": "mt.trend", "to": "mt.investigate", "kind": "outcome", "outcome": "yes"},
+    {"id": "e05", "from": "mt.trend", "to": "mt.report", "kind": "outcome", "outcome": "no"},
+    {"id": "e06", "from": "mt.investigate", "to": "mt.report", "kind": "sequence"},
+    {"id": "e07", "from": "mt.report", "to": "mt.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

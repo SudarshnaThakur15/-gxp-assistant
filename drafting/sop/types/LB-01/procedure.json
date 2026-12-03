@@ -1,0 +1,56 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "LB-01.lab-testing",
+  "version": "0.1.0",
+  "sop_type": "LB-01",
+  "title": "Sampling, testing and data review",
+  "note": "The task archetype (T): sample, test by the approved method, record at the time, second-person review including the audit trail, report the result for the batch decision; an OOS result goes to EV-05.",
+  "lanes": [
+    {"id": "analyst", "role": "R-DOER",
+     "duties": "Takes and labels samples, tests them by the approved methods and records every result at the time.",
+     "basis": ["EU-CH6-6.11", "EU-CH6-6.17", "CFR-211.194a"]},
+    {"id": "reviewer", "role": "R-VERIFIER",
+     "duties": "Reviews each test record and its audit trail for accuracy, completeness and compliance.",
+     "basis": ["CFR-211.194a8", "FDA-DI-audit-trail"]},
+    {"id": "qc", "role": "R-QC",
+     "duties": "Approves the results and reports them for the batch decision.",
+     "basis": ["EU-CH6-6.17"]}
+  ],
+  "phases": [
+    {"id": "test", "title": "Sampling and testing"},
+    {"id": "review", "title": "Review and reporting"}
+  ],
+  "nodes": [
+    {"id": "lt.start", "kind": "start", "label": "Sample needed", "lane": "analyst", "phase": "test",
+     "text": "A material or product needs to be sampled and tested", "basis": ["CFR-211.160b"]},
+    {"id": "lt.sample", "kind": "task", "label": "Take the sample", "lane": "analyst", "phase": "test",
+     "text": "Take the sample by the approved sampling procedure and plan, and label each container with its contents, the batch number, the date and the containers sampled.",
+     "records": ["Sampling record"], "basis": ["EU-CH6-6.11", "EU-CH6-6.12", "EU-CH6-6.13"]},
+    {"id": "lt.test", "kind": "task", "label": "Test and record", "lane": "analyst", "phase": "test",
+     "text": "Test the sample by the approved method using controlled reagents and qualified reference standards and calibrated equipment ({{sop:LB-03}}), and record every result, observation and calculation at the time.",
+     "records": ["Test record"], "basis": ["EU-CH6-6.15-approved", "EU-CH6-6.17", "CFR-211.160a", "CFR-211.194a"]},
+    {"id": "lt.review", "kind": "decision", "label": "Within specification?", "lane": "reviewer", "phase": "review",
+     "text": "Review the test record and the audit trail of its data for accuracy, completeness and compliance, check the calculations, sign the review, and decide whether the results meet the specification.",
+     "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "OOS or OOT"}],
+     "records": ["Second-person review"], "basis": ["CFR-211.194a8", "FDA-DI-audit-trail", "EU-CH6-6.16"]},
+    {"id": "lt.oos", "kind": "subprocess", "label": "Investigate", "lane": "qc", "phase": "review",
+     "calls": ["EV-05"],
+     "text": "Investigate the result ({{sop:EV-05}}).",
+     "basis": ["EU-CH6-6.16"]},
+    {"id": "lt.approve", "kind": "task", "label": "Approve and report", "lane": "qc", "phase": "review",
+     "text": "Approve the results with a dated signature and report them for the batch decision ({{sop:RL-01}}).",
+     "records": ["Certificate of analysis or test report"], "basis": ["EU-CH6-6.17"]},
+    {"id": "lt.end", "kind": "end", "label": "Result reported", "lane": "qc", "phase": "review",
+     "text": "The result is approved and reported", "basis": ["EU-CH6-6.17"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "lt.start", "to": "lt.sample", "kind": "sequence"},
+    {"id": "e02", "from": "lt.sample", "to": "lt.test", "kind": "sequence"},
+    {"id": "e03", "from": "lt.test", "to": "lt.review", "kind": "sequence"},
+    {"id": "e04", "from": "lt.review", "to": "lt.approve", "kind": "outcome", "outcome": "yes"},
+    {"id": "e05", "from": "lt.review", "to": "lt.oos", "kind": "outcome", "outcome": "no"},
+    {"id": "e06", "from": "lt.oos", "to": "lt.approve", "kind": "sequence"},
+    {"id": "e07", "from": "lt.approve", "to": "lt.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

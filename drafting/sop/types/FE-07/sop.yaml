@@ -1,0 +1,115 @@
+# Contamination control strategy (taxonomy FE-07), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/ccs.yaml, or an evidence class).
+
+id: FE-07
+title: Contamination control strategy
+archetype: G
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How the site's contamination control strategy is written, covering every critical control point and its monitoring,
+  kept under review, updated when things change, and its effectiveness reported to management.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- ccs
+rules:
+- ccs
+requirements:
+- ccs
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} defines, maintains and reviews its contamination control strategy,
+      so that the risk of microbial, particle and pyrogen contamination of sterile products is controlled across
+      the site.
+    basis:
+    - ANX1-2.3
+    - CFR-211.113b-ccs
+- id: scope
+  title: Scope
+  blocks:
+  - p: This procedure applies to the contamination control strategy for sterile manufacture at {{sites}}.
+    when:
+      eq:
+      - answers.sterile
+      - true
+    basis:
+    - P
+  - p: >-
+      {{client}} does not make sterile products today, so a contamination control strategy applies only if
+      it starts to.
+    when:
+      not:
+        eq:
+        - answers.sterile
+        - true
+    basis:
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: ccs
+  parent: general
+  title: The strategy
+  blocks:
+  - p: >-
+      The strategy covers the whole facility. It identifies every critical control point (design, procedural,
+      technical and organisational) and the monitoring that shows each works, and refers to existing systems
+      instead of repeating them. Sterility is never assured by a final test alone.
+    basis:
+    - ANX1-2.3
+    - ANX1-2.7
+    - CFR-211.113b-ccs
+  - p: >-
+      The strategy is reviewed {{ccs_review}} using monitoring data, deviations and trends ({{sop:FE-06}}).
+      Each change is assessed for its effect on the strategy before and after it is made ({{sop:EV-04}}), and
+      the strategy's effectiveness is reported to management review ({{sop:QS-02}}).
+    basis:
+    - ANX1-2.3-review
+    - ANX1-2.6
+    - C
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: The people who own parts of the contamination control strategy are trained in this procedure.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

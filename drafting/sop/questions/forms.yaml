@@ -1,0 +1,60 @@
+# Questions for the control of blank forms and templates (DC-04): where issued forms are logged (L4),
+# the procedures it hands over to (L3) and its own questions (L6).
+#
+# Defaults are labelled with their class of evidence and are NOT validated by a subject matter expert.
+# The issue method and the reconciliation are policy choices: their defaults are only offered.
+
+questions:
+  - id: forms_log
+    layer: L4
+    group: Systems
+    text: Where are issued forms and notebooks logged?
+    type: text
+    required: true
+    default: {value: the form issue log kept by Document Control, class: C, mode: apply}
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      DC-01: Document control
+      DC-02: Good documentation practice
+      EV-01: Deviation management
+      EV-12: Data integrity incidents
+    profile: sop_index
+    required: false
+
+  - id: issue_method
+    layer: L6
+    group: Issue
+    text: How are controlled copies of forms issued?
+    type: choice
+    options:
+      paper: as numbered paper copies printed by Document Control from the approved master
+      system: from a validated system that numbers each copy and logs who printed it and when
+    policy: true
+    required: true
+    default: {value: paper, class: P, note: Common practice.}
+
+  - id: reconciliation
+    layer: L6
+    group: Reconciliation
+    text: When are issued forms reconciled?
+    type: choice
+    options:
+      return: when each form is returned, and every form still out is checked once a month
+      closeout: when each form is returned, and at the close of each batch, study or notebook
+    policy: true
+    required: true
+    default: {value: return, class: P, note: Common practice.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are form issue logs kept?
+    type: text
+    required: true
+    default: {value: "As long as the records written on the forms, as set in the client's record retention procedure.", class: C, mode: apply}

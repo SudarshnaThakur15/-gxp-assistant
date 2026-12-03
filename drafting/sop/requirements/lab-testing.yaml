@@ -1,0 +1,120 @@
+# Requirements for sampling, testing and data review (LB-01). One quote each, word for word from the
+# source (pack_check verifies every quote against the corpus copy). `class`: R regime-specific.
+
+requirements:
+  - id: EU-CH6-6.11
+    source: EU-GMP-CH6
+    locator: "6.11"
+    quote: The sample taking should be done and recorded in accordance with approved written procedures
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.12
+    source: EU-GMP-CH6
+    locator: "6.12"
+    quote: >-
+      Samples should be representative of the batch of materials or products from which they are taken.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.12-plan
+    source: EU-GMP-CH6
+    locator: "6.12"
+    quote: The sampling plan used should be appropriately justified and based on a risk management approach.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.13
+    source: EU-GMP-CH6
+    locator: "6.13"
+    quote: >-
+      Sample containers should bear a label indicating the contents, with the batch number, the date of
+      sampling and the containers from which samples have been drawn.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.15-approved
+    source: EU-GMP-CH6
+    locator: "6.15"
+    quote: >-
+      All testing operations described in the marketing authorisation or technical dossier should be
+      carried out according to the approved methods.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.16
+    source: EU-GMP-CH6
+    locator: "6.16"
+    quote: >-
+      The results obtained should be recorded. Results of parameters identified as quality attribute or as
+      critical should be trended and checked to make sure that they are consistent with each other. Any
+      calculations should be critically examined.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.17
+    source: EU-GMP-CH6
+    locator: "6.17"
+    quote: >-
+      The tests performed should be recorded and the records should include at least the following data:
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.19
+    source: EU-GMP-CH6
+    locator: "6.19 to 6.21"
+    quote: >-
+      Special attention should be given to the quality of laboratory reagents, solutions, glassware,
+      reference standards and culture media. They should be prepared and controlled in accordance with
+      written procedures.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.20
+    source: EU-GMP-CH6
+    locator: "6.20"
+    quote: >-
+      Reference standards should be established as suitable for their intended use. Their qualification and
+      certification as such should be clearly stated and documented.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: CFR-211.160a
+    source: US-CFR-211
+    locator: "211.160(a)"
+    quote: >-
+      The requirements in this subpart shall be followed and shall be documented at the time of
+      performance.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.160b
+    source: US-CFR-211
+    locator: "211.160(b)"
+    quote: >-
+      Laboratory controls shall include the establishment of scientifically sound and appropriate
+      specifications, standards, sampling plans, and test procedures
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.194a
+    source: US-CFR-211
+    locator: "211.194(a)"
+    quote: >-
+      Laboratory records shall include complete data derived from all tests necessary to assure compliance
+      with established specifications and standards, including examinations and assays
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.194a8
+    source: US-CFR-211
+    locator: "211.194(a)(8)"
+    quote: >-
+      The initials or signature of a second person showing that the original records have been reviewed for
+      accuracy, completeness, and compliance with established standards.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.194c
+    source: US-CFR-211
+    locator: "211.194(c)"
+    quote: >-
+      Complete records shall be maintained of any testing and standardization of laboratory reference
+      standards, reagents, and standard solutions.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: FDA-DI-audit-trail
+    source: FDA-DI-QA
+    locator: "Q8"
+    quote: >-
+      Personnel responsible for record review under CGMP should review the audit trails that capture changes
+      to data associated with the record as they review the rest of the record
+    class: R
+    applies_when: {includes: [answers.markets, US]}

@@ -1,0 +1,94 @@
+# Questions for the good documentation practice SOP (DC-02): the procedures it hands over to (L3) and
+# its own conventions (L6).
+#
+# No regulation prescribes the ink, date format or correction method below. The defaults are labelled
+# industry practice (P), are NOT validated by a subject matter expert, and policy defaults are only
+# offered: the client must accept or replace each one before a draft can be generated.
+
+questions:
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      DC-01: Document control
+      DC-04: Control of blank forms and templates
+      EV-01: Deviation management
+      QS-08: Data governance and data integrity
+    profile: sop_index
+    required: false
+
+  - id: ink
+    layer: L6
+    group: Entries
+    text: What may handwritten entries be made with?
+    type: text
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Common practice.
+      value: indelible blue or black ink; pencil, erasable ink and correction fluid or tape are never used
+
+  - id: date_format
+    layer: L6
+    group: Entries
+    text: How are dates and times written?
+    type: text
+    policy: true
+    required: true
+    default: {value: "as DD-MMM-YYYY, for example 05-NOV-2026, with times on the 24-hour clock", class: P, note: A common convention; use the client's own.}
+
+  - id: correction_method
+    layer: L6
+    group: Corrections
+    text: How is a wrong handwritten entry corrected?
+    type: text
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Practice built on EU GMP 4.9.
+      value: >-
+        strike through the wrong entry with a single line so that it can still be read, write the
+        correct entry beside it, and initial and date the correction, with the reason where it is not
+        obvious
+
+  - id: blank_fields
+    layer: L6
+    group: Entries
+    text: How are spaces that are not used dealt with?
+    type: text
+    policy: true
+    required: true
+    default: {value: "strike through each unused space with a single line and initial and date it, or enter N/A", class: P, note: Common practice.}
+
+  - id: late_entry
+    layer: L6
+    group: Corrections
+    text: How is an entry made late recorded?
+    type: text
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Common practice; a late entry is never back-dated.
+      value: mark it as a late entry, with the date and time it is actually made and the reason it is late
+
+  - id: signature_register
+    layer: L6
+    group: Entries
+    text: How are initials and signatures traced to the people who made them?
+    type: text
+    required: true
+    default: {value: "a signature register kept by QA", class: P, mode: apply}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are completed records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

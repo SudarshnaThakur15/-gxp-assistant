@@ -1,0 +1,99 @@
+# Artwork change (taxonomy PK-02), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/artwork.yaml, or an evidence class).
+
+id: PK-02
+title: Artwork change
+archetype: W
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a change to the text or design of labels, cartons or leaflets is controlled: change control, regulatory
+  assessment, proofreading against approved text, approval, supplier proofs, implementation and removal of
+  the old version.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- artwork
+rules:
+- artwork
+requirements:
+- artwork
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} changes the artwork of labels, cartons and leaflets, so that
+      every printed material matches its approved text and the old version is withdrawn.
+    basis:
+    - CFR-211.125b-art
+    - P
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to changes to the artwork of printed packaging materials for products made or
+      held by {{client}}. Changes are raised under change control ({{sop:EV-04}}).
+    basis:
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rules
+  parent: general
+  title: Rules
+  blocks:
+  - p: >-
+      Each artwork is checked word for word against the approved text, including the marketing authorisation
+      where there is one, by two people. In the EU, a change to the labelling or leaflet not connected with
+      the summary of product characteristics is submitted to the competent authority before it is used.
+    basis:
+    - DIR-61-3
+    - CFR-211.125b-art
+    - P
+  - p: >-
+      Once the new artwork is in use, stock of the old version is destroyed and the destruction recorded ({{sop:MA-04}}).
+    basis:
+    - CH5-5.48-art
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: Regulatory affairs, artwork, QA and packaging staff are trained in this procedure.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

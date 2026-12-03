@@ -1,0 +1,116 @@
+# Questions for the training and qualification SOP (PE-01): its record system (L4), the procedures it
+# hands over to (L3) and its own questions (L6).
+#
+# No regulation prescribes the training levels, refresher frequency or effectiveness methods below.
+# The defaults are labelled industry practice (P), are NOT validated by a subject matter expert, and
+# policy defaults are only offered: the client must accept or replace each one.
+
+questions:
+  - id: training_system
+    layer: L4
+    group: Systems
+    text: Where are training records kept?
+    help: Named in the procedure steps that create records.
+    type: text
+    profile: systems.training
+    required: true
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      DC-01: Document control
+      EV-03: Corrective and preventive action (CAPA)
+      PE-02: Organisation, job descriptions and delegation
+    profile: sop_index
+    required: false
+
+  - id: training_levels
+    layer: L6
+    group: Methods
+    text: Which training levels does the client use, and how is each delivered and assessed?
+    type: table
+    columns:
+      - {key: level, label: Level, type: text}
+      - {key: used_for, label: Used for, type: text}
+      - {key: method, label: Method, type: text}
+      - {key: assessment, label: How understanding is confirmed, type: text}
+    min_rows: 2
+    policy: true
+    required: true
+    default:
+      class: P
+      note: Industry practice, not SME-validated. Replace with the client's own levels.
+      value:
+        - {level: Level 1, used_for: Low-risk documents and minor revisions, method: Reading the document, assessment: The trainee confirms they have read and understood it}
+        - {level: Level 2, used_for: Most procedures, method: Instruction by a trainer, assessment: Questions or a short test}
+        - {level: Level 3, used_for: "Critical tasks, such as aseptic operations, sampling or batch certification", method: Instruction and supervised practice, assessment: The trainer observes the trainee perform the task correctly and signs them off}
+
+  - id: trainers
+    layer: L6
+    group: Methods
+    text: Who may train others?
+    type: text
+    required: true
+    default:
+      class: P
+      mode: apply
+      value: people who know the subject and have the experience to teach it, approved as trainers by their manager and QA
+
+  - id: refresher
+    layer: L6
+    group: Continuing training
+    text: How often is GMP refresher training given?
+    type: choice
+    options: {annual: every year, two_years: every two years}
+    policy: true
+    required: true
+    default: {value: annual, class: P, note: Common practice.}
+
+  - id: retrain_triggers
+    layer: L6
+    group: Continuing training
+    text: What makes retraining necessary?
+    type: multi
+    options:
+      new_version: a new version of a document the person follows
+      investigation: a deviation or CAPA that shows a training need
+      new_role: a change of role or new duties
+      absence: a long absence from the task
+      failed: a failed assessment
+    required: true
+    default: {value: [new_version, investigation, new_role, absence, failed], class: P, mode: apply}
+
+  - id: effectiveness_methods
+    layer: L6
+    group: Effectiveness
+    text: How is the practical effectiveness of training assessed?
+    type: multi
+    options:
+      assessments: results of training assessments
+      observation: observation of people at work
+      trends: trends in deviations and errors caused by a lack of training
+      audits: self-inspection and audit findings
+    required: true
+    default: {value: [assessments, observation, trends], class: P, mode: apply}
+
+  - id: effectiveness_frequency
+    layer: L6
+    group: Effectiveness
+    text: How often is the effectiveness of training assessed?
+    type: choice
+    options: {annual: every year, management_review: at each management review}
+    policy: true
+    required: true
+    default: {value: annual, class: P, note: Common practice.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are training records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

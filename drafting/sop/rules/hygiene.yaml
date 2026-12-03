@@ -1,0 +1,36 @@
+# Decision tables for hygiene, gowning and health (PE-03).
+
+tables:
+- id: D-01.references
+  hit_policy: collect
+  rules:
+  - when:
+      includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    then:
+      cite:
+      - EU-GMP-CH2
+    basis: EU GMP 2.15 to 2.21
+  - when:
+      all:
+      - includes_any:
+        - answers.markets
+        - - EU
+          - GB
+      - eq:
+        - answers.sterile
+        - true
+    then:
+      cite:
+      - EU-GMP-ANX1
+    basis: Annex 1, 7.4 (aseptic gowning)
+  - when:
+      includes:
+      - answers.markets
+      - US
+    then:
+      cite:
+      - US-CFR-211
+    basis: 21 CFR 211.28

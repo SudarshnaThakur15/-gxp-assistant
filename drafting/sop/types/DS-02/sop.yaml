@@ -1,0 +1,107 @@
+# Transport and temperature control (taxonomy DS-02), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/transport.yaml, or an evidence class).
+
+id: DS-02
+title: Transport and temperature control
+archetype: T
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How medicines are transported so that their storage conditions are kept: route risk assessment, qualified
+  packaging and vehicles, carriers briefed by contract, monitoring during transit, and checks on arrival.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- transport
+rules:
+- transport
+requirements:
+- transport
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} plans and carries out the transport of medicinal products so
+      that it can show they were kept within their storage conditions.
+    basis:
+    - GDP-9.1
+    - ANX15-6.4
+    - CFR-211.150b
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to shipments of medicinal products from {{sites}}, by {{client}} or by contracted
+      carriers ({{sop:AU-03}}).
+    basis:
+    - GDP-9.2-third
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rules
+  parent: general
+  title: Rules
+  blocks:
+  - p: >-
+      Routes are assessed for risk, including delays, transit storage and seasonal variation, to decide where
+      temperature control is needed. Temperature-sensitive products travel in qualified packaging or vehicles,
+      and temperature is monitored {{logger}}; monitoring equipment is calibrated at least once a year ({{sop:FE-02}}).
+    basis:
+    - GDP-9.1
+    - GDP-9.2-routes
+    - GDP-9.4-qualified
+    - ANX15-6.2-6.3
+    - ANX15-6.4
+    - C
+  - p: >-
+      Carriers work under a contract and are told the conditions each consignment needs. The required storage
+      conditions are kept throughout transport, and the distribution of each batch is recorded so that it can
+      be recalled.
+    basis:
+    - GDP-9.2
+    - GDP-9.2-third
+    - CFR-211.150b
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: Despatch staff and carriers' staff who handle medicinal products are trained in this procedure.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

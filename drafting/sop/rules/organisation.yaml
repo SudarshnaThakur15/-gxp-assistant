@@ -1,0 +1,21 @@
+# Decision tables for the organisation SOP (PE-02). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH2, EU-GMP-CH4]}
+        basis: EU GMP Chapter 2 (2.1 to 2.3) and 4.29; MHRA applies the EU GMP Guide in Great Britain
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211], set: {us: true}}
+        basis: 21 CFR 211.25(b) and (c)
+
+  - id: D-PE.site-eu
+    hit_policy: first
+    rules:
+      - when: {all: [{includes_any: [answers.org_types, [manufacturer, contract_manufacturer, qc_lab, importer]]}, {includes_any: [answers.markets, [EU, GB]]}]}
+        then: {set: {site_eu: true}}
+        basis: EU GMP 2.2 (the manufacturer's organisation chart)
+      - when: {}
+        then: {set: {site_eu: false}}

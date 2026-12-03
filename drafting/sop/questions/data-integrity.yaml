@@ -1,0 +1,84 @@
+# Questions for the data governance and data integrity SOP (QS-08): the procedures it hands over to
+# (L3) and its own questions (L6).
+#
+# No regulation prescribes the owners, review frequencies or audit trail review below. The defaults
+# are labelled industry practice (P), are NOT validated by a subject matter expert, and policy
+# defaults are only offered: the client must accept or replace each one.
+
+questions:
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      QS-03: Quality risk management
+      DC-02: Good documentation practice
+      EV-03: Corrective and preventive action (CAPA)
+      EV-12: Data integrity incidents
+      AU-01: Self-inspection
+      FE-08: Computerised systems
+    profile: sop_index
+    required: false
+
+  - id: endorsed_by
+    layer: L6
+    group: Governance
+    text: Who endorses the data governance policy?
+    help: MHRA asks for endorsement at the highest levels of the organisation (3.3).
+    type: text
+    required: true
+    default: {value: "the most senior manager of the company, such as the chief executive", class: P, mode: apply}
+
+  - id: dira_review
+    layer: L6
+    group: Risk assessment
+    text: When are data integrity risk assessments made and reviewed?
+    type: choice
+    options:
+      change_and_periodic: when a process or system is introduced or changed, and reviewed at least every three years
+      periodic: for every process and system, reviewed every two years
+    policy: true
+    required: true
+    default: {value: change_and_periodic, class: P, note: Common practice.}
+
+  - id: audit_trail_review
+    layer: L6
+    group: Computerised systems
+    text: Which audit trails are reviewed, when and by whom?
+    help: Annex 11 section 9 asks that audit trails are regularly reviewed; the client decides how.
+    type: table
+    columns:
+      - {key: data, label: Data, type: text}
+      - {key: when, label: Reviewed, type: text}
+      - {key: by, label: By, type: text}
+    min_rows: 1
+    policy: true
+    required: true
+    visible_when: {eq: [answers.computerised_systems, true]}
+    default:
+      class: P
+      note: Industry practice, not SME-validated.
+      value:
+        - {data: GMP results and batch data held in computerised systems, when: Before the result or batch is approved, by: The person who reviews the record}
+        - {data: System administration and configuration audit trails, when: Every quarter, by: The system owner with QA}
+
+  - id: access_review
+    layer: L6
+    group: Computerised systems
+    text: How often are user accounts and access rights reviewed?
+    type: choice
+    options: {quarterly: every quarter, six_months: every six months, annual: every year}
+    policy: true
+    required: true
+    visible_when: {eq: [answers.computerised_systems, true]}
+    default: {value: six_months, class: P, note: Common practice; more often for critical systems.}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are data governance records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

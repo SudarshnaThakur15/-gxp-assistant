@@ -1,0 +1,120 @@
+# Safety features and serialisation (taxonomy PK-03), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/safety-features.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`. EU market only: see the note in requirements/safety-features.yaml.
+
+id: PK-03
+title: Safety features and serialisation
+archetype: T
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How the unique identifier and the anti-tampering device are placed and checked on packs for the EU
+  market, how the repositories system is kept up to date, how wholesalers verify and decommission unique
+  identifiers, and what happens when a pack may not be authentic.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, safety-features]
+rules: [safety-features]
+requirements: [safety-features]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} handles the safety features on packs of medicinal products for
+          the EU market, so that each pack can be identified and checked for authenticity and tampering.
+        basis: [REG161-14, REG161-20, REG161-33]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: This procedure applies to {{sites}} and to every pack {{client}} handles for the EU market.
+        when: {includes: [answers.markets, EU]}
+        basis: [P]
+      - p: >-
+          {{client}} does not place products on the EU market, so the EU safety features do not apply to its
+          products today. They do not apply in Great Britain. This procedure is kept ready for products that
+          will be supplied to the EU.
+        when: {not: {includes: [answers.markets, EU]}}
+        basis: [P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: definitions
+    parent: terms
+    title: Definitions
+    generate: definitions
+    terms:
+      - Anti-tampering device
+      - Unique identifier
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: rules
+    parent: general
+    title: Rules for the safety features
+    blocks:
+      - p: >-
+          Before the safety features of a pack are removed or covered, for example for repackaging, the
+          integrity of the anti-tampering device and the authenticity of the unique identifier are verified,
+          and the unique identifier is decommissioned if it is replaced.
+        when: {eq: [rules.maker, true]}
+        basis: [REG161-16]
+      - p: >-
+          A pack whose packaging may have been tampered with, or whose safety features show it may not be
+          authentic, is not released, supplied or exported, and the competent authorities are informed at once
+          ({{sop:EV-10}}).
+        basis: [REG161-18, REG161-24]
+      - p: >-
+          Records of every operation on a unique identifier are kept in {{serialisation_system}} for at least one
+          year after the expiry date of the pack or five years after its release, whichever is longer.
+        when: {eq: [rules.maker, true]}
+        basis: [REG161-15]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Staff who pack, verify, release or dispatch products for the EU market are trained in this procedure.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

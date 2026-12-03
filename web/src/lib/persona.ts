@@ -5,7 +5,7 @@ import { cache } from "react";
 import { getPersonas, type Persona } from "@/lib/api";
 
 export const PERSONA_COOKIE = "persona";
-const DEFAULT_PERSONA = "qa-analyst-a";
+const DEFAULT_PERSONA = "consultant-halcyra";
 
 // Demo stand-in for real sign-in: the chosen persona lives in a cookie.
 // cache(): the sidebar and the page share one lookup per request.

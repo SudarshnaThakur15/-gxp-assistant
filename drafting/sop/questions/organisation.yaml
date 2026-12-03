@@ -1,0 +1,54 @@
+# Questions for the organisation SOP (PE-02): the procedures it hands over to (L3) and its own questions
+# (L6).
+#
+# No regulation prescribes the review interval or the records below. The defaults are labelled industry
+# practice (P), are NOT validated by a subject matter expert, and policy defaults are only offered.
+
+questions:
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      PE-01: Training and qualification
+      DC-01: Document control
+    profile: sop_index
+    required: false
+
+  - id: chart_kept
+    layer: L6
+    group: Organisation
+    text: Where is the organisation chart kept?
+    type: text
+    required: true
+    default: {value: "in the quality manual, as a controlled document", class: P, mode: apply}
+
+  - id: jd_review
+    layer: L6
+    group: Job descriptions
+    text: How often are job descriptions reviewed?
+    type: choice
+    options:
+      two_years: every two years, and whenever the role changes
+      three_years: every three years, and whenever the role changes
+    policy: true
+    required: true
+    default: {value: two_years, class: P, note: Common practice.}
+
+  - id: signature_list
+    layer: L6
+    group: Signatures
+    text: Who keeps the signature list, and what does it hold?
+    type: text
+    required: true
+    default: {value: "QA keeps it, with the name, initials and signature of everyone who signs GMP records, and the dates they started and stopped signing", class: P, mode: apply}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are job descriptions, delegations and signature lists kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure.", class: C, mode: apply}

@@ -1,91 +1,85 @@
+import { Ban, CircleCheck, CircleX, Clock, Search, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 
+import { DisclosureSummary } from "@/components/icons";
 import { PackButton } from "@/components/pack-button";
 import { Tabs } from "@/components/tabs";
 import { AskTeamForm } from "@/components/team-forms";
-import { ByBadge, CheckList, CitationChip, Citations, formatTime, Mono, Pill, TONE_PILL } from "@/components/ui";
-import type { Citation, Gate, Outcome, PackSection, RunDetail } from "@/lib/api";
+import { ByBadge, CheckList, CitationChip, Citations, formatTime, Code, Pill, TONE_PILL } from "@/components/ui";
+import type { Gate, Outcome, PackSection, RunDetail } from "@/lib/api";
 import { GATE_PLAIN, plainReasons, STATUS } from "@/lib/plain";
 
-// Who must act next, for every outcome.
-const NEXT: Record<Outcome, string> = {
-  released: "Passed every check, so it was answered straight away. QA and auditors can review it at any time.",
-  not_found: "The documents don't answer this. The person who asked can send the question to a team.",
-  held: "A QA Manager has to review and sign this before it can be used.",
-  approved: "Approved and signed by a QA Manager. It can be used.",
-  rejected: "Rejected by a QA Manager. Do not use it.",
-  refused: "Not answered. The reason is shown above.",
+const ANSWER_ICON: Record<Outcome, LucideIcon> = {
+  released: CircleCheck,
+  not_found: Search,
+  held: Clock,
+  approved: CircleCheck,
+  rejected: CircleX,
+  refused: Ban,
 };
 
-// The tier, in words a reader understands without knowing the scale.
-const RISK: Record<string, string> = { T1: "Low risk", T2: "Medium risk", T3: "High risk" };
-
-// One line under the status: why the rules reached this outcome, before anyone opens a tab.
-function whyLine(run: RunDetail, passed: number, counted: number): string {
-  const code = (pattern: RegExp) => run.reasons.map((r) => r.match(pattern)?.[0]).find(Boolean);
-  if (run.outcome === "not_found") return "No passage in the documents you can see answers this";
-  if (run.outcome === "refused" && !run.checks.length) {
-    const rule = code(/^S\d+\b/);
-    return rule ? `Stopped by rule ${rule} before the AI drafted anything` : "Stopped at screening before the AI drafted anything";
-  }
-  const failed = run.checks.filter((c) => c.status === "fail" && c.severity === "hard").map((c) => c.id);
-  if (run.outcome === "refused") {
-    return failed.length ? `Failed check ${failed.join(", ")}, so nothing from the draft is shown` : "Stopped by the rules";
-  }
-  const n = run.answer?.citations?.length ?? 0;
-  const parts = [`${n} approved, in-force ${n === 1 ? "source" : "sources"}`, `${passed} of ${counted} checks passed`];
-  if (run.outcome === "released") parts.push("no QA review needed");
-  if (run.outcome === "held") parts.push(`QA review required by rule ${code(/^(R-[A-Z-]+|V\d+)/) ?? "set"}`);
-  if (run.outcome === "approved") parts.push("signed by QA");
-  if (run.outcome === "rejected") parts.push("rejected by QA");
-  return parts.join(" · ");
-}
+const NEXT: Record<Outcome, string> = {
+  released: "Read the answer below or open its sources.",
+  not_found: "Try a more specific question or send it to the responsible team.",
+  held: "The approved answer will appear here after the Qualified Person signs.",
+  approved: "The Qualified Person signed this answer for use.",
+  rejected: "The draft was rejected. See the reviewer’s reason below.",
+  refused: "See why the assistant could not answer below.",
+};
 
 function TabHeading({ children }: { children: React.ReactNode }) {
-  return <h3 className="text-base font-semibold text-strong">{children}</h3>;
+  return <h3 className="text-strong">{children}</h3>;
 }
 
 // One answer: a plain status line and the answer first; the proof one click away in tabs.
 export function AnswerCard({ run, viewerId }: { run: RunDetail; viewerId: string }) {
   const status = STATUS[run.outcome];
+  const StatusIcon = ANSWER_ICON[run.outcome];
   const isRequester = viewerId === run.requested_by.id;
   const citations = run.answer?.citations ?? [];
   const passed = run.checks.filter((c) => c.status === "pass" || c.status === "fixed").length;
   const counted = run.checks.filter((c) => c.status !== "skip").length;
 
   return (
-    <article className="overflow-hidden rounded-card border border-line bg-white shadow-card">
-      <div className={`flex flex-wrap items-center justify-between gap-2 px-5 py-3 sm:px-6 ${TONE_PILL[status.tone]}`}>
+    <article className="overflow-hidden rounded-card border border-line bg-card shadow-card">
+      <header className={`px-5 py-3 sm:px-6 ${TONE_PILL[status.tone]}`}>
         <p className="flex items-center gap-2 font-semibold">
-          <span aria-hidden className="text-base">{status.icon}</span>
-          {status.title}
-          {run.tier !== "n/a" && (
-            <span className="rounded-md bg-white/70 px-1.5 py-0.5 font-mono text-[11px] font-semibold" title={`Tier ${run.tier.slice(1)} of 3, set by the rules from the kind of question`}>
-              {RISK[run.tier] ?? run.tier}
-            </span>
-          )}
+          <StatusIcon aria-hidden="true" className="size-4 shrink-0" /> {status.title}
         </p>
-        <p className="w-full text-xs opacity-90 sm:order-last">{whyLine(run, passed, counted)}</p>
-        <p className="text-xs opacity-80">
-          Run <Mono>#{run.seq}</Mono> · {formatTime(run.recorded_at)}{run.test && " · test run"}
+        <p className="mt-1 text-sm">
+          {run.team_input?.status === "waiting"
+            ? `Waiting for ${run.team_input.team.name} to reply.`
+            : run.team_input
+              ? `${run.team_input.team.name} replied. See their answer below.`
+              : NEXT[run.outcome]}
         </p>
-      </div>
-      <div className="px-5 pb-6 pt-3 sm:px-6">
-        <Tabs
-          items={[
-            { id: "answer", label: "Answer", content: <AnswerTab run={run} isRequester={isRequester} /> },
-            { id: "sources", label: "Sources", count: citations.length || run.rule_sources.length, content: <SourcesTab run={run} /> },
-            { id: "checks", label: "Checks", count: counted || undefined, content: <ChecksTab run={run} passed={passed} counted={counted} /> },
-            { id: "trace", label: "Steps", content: <TraceTab run={run} /> },
-            { id: "record", label: "History", content: <RecordTab run={run} /> },
-          ]}
-        />
+      </header>
+      <div className="flex flex-col gap-4 px-5 pb-5 pt-4 sm:px-6">
+        <AnswerTab run={run} isRequester={isRequester} />
+        {(citations.length > 0 || run.rule_sources.length > 0) && (
+          <details className="rounded-lg border border-line-soft px-3 py-2">
+            <DisclosureSummary className="text-sm font-semibold text-brand-text">
+              View source quotes ({citations.length || run.rule_sources.length})
+            </DisclosureSummary>
+            <div className="pt-3"><SourcesTab run={run} /></div>
+          </details>
+        )}
+        <details className="rounded-lg border border-line-soft px-3 py-2">
+          <DisclosureSummary className="text-sm font-semibold text-brand-text">Checks and audit details</DisclosureSummary>
+          <div className="pt-3">
+            <Tabs items={[
+              { id: "checks", label: "Checks", count: counted || undefined, content: <ChecksTab run={run} passed={passed} counted={counted} /> },
+              { id: "trace", label: "Processing steps", content: <TraceTab run={run} /> },
+              { id: "record", label: "Audit history", content: <RecordTab run={run} /> },
+            ]} />
+          </div>
+        </details>
       </div>
     </article>
   );
 }
 
-function Reasons({ run, title, sources = [] }: { run: RunDetail; title: string; sources?: Citation[] }) {
+function Reasons({ run, title }: { run: RunDetail; title: string }) {
   const reasons = plainReasons(run.reasons);
   if (!reasons.length) return null;
   return (
@@ -94,15 +88,6 @@ function Reasons({ run, title, sources = [] }: { run: RunDetail; title: string; 
       <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 text-sm text-body">
         {reasons.map((r) => <li key={r}>{r}</li>)}
       </ul>
-      {sources.length > 0 && (
-        <div className="mt-4 border-t border-line-soft pt-3">
-          <p className="mb-2.5 text-sm font-semibold text-strong">Based on these documents</p>
-          <Citations citations={sources} />
-        </div>
-      )}
-      <p className="mt-3 text-xs text-faint">
-        This is a fixed rule, applied the same way every time.{sources.length > 0 && " The quotes are copied exactly from the current approved versions."}
-      </p>
     </div>
   );
 }
@@ -112,18 +97,13 @@ function AnswerTab({ run, isRequester }: { run: RunDetail; isRequester: boolean 
   const citations = a?.citations ?? [];
   return (
     <div className="flex flex-col gap-4">
-      {run.outcome === "held" && isRequester && (
-        <p className="text-[15px] leading-relaxed text-body">
-          A QA Manager must check this answer before you can use it. It will appear here as soon as it is signed.
-        </p>
-      )}
       {run.outcome === "rejected" && (
-        <p className="text-[15px] leading-relaxed text-body">
-          A QA Manager rejected the draft, so it was never released{run.review?.reason ? `. Their reason: “${run.review.reason}”` : "."}
+        <p className="text-base leading-relaxed text-body">
+          A QP reviewer rejected the draft, so it was never released{run.review?.reason ? `. Their reason: “${run.review.reason}”` : "."}
         </p>
       )}
       {run.outcome === "refused" && (
-        <p className="text-[15px] leading-relaxed text-body">
+        <p className="text-base leading-relaxed text-body">
           {run.rule_sources.length > 0 || run.tier === "T3"
             ? "The assistant can tell you what a procedure or record says, but it can't make this decision."
             : "The draft answer didn't pass the automatic checks, so it isn't shown."}
@@ -133,11 +113,11 @@ function AnswerTab({ run, isRequester }: { run: RunDetail; isRequester: boolean 
         <div className="flex flex-col gap-3">
           {a.withheld && (
             <p className="w-fit rounded-md bg-wait-bg px-2 py-1 text-xs font-semibold text-wait-text">
-              Draft, not yet approved · only QA and auditors can see it
+              Draft, not yet approved · only eligible QP reviewers and auditors can see it
             </p>
           )}
           {a.sections && run.pack ? <PackSections subject={run.pack.subject} sections={a.sections} />
-            : <p className="text-[17px] leading-relaxed text-strong">{a.text}</p>}
+            : <p className="text-lg leading-relaxed text-strong">{a.text}</p>}
           {a.notices?.map((n) => (
             <p key={n} className="rounded-lg bg-brand-soft px-3 py-2 text-sm text-brand-text">{n}</p>
           ))}
@@ -160,23 +140,13 @@ function AnswerTab({ run, isRequester }: { run: RunDetail; isRequester: boolean 
       {run.review && <p className="text-sm text-muted">{run.review.signature}</p>}
       {run.outcome === "not_found" && !run.team_input && (
         <p className="text-sm text-muted">
-          Try naming the document (for example SOP-QA-012), or check that the question is about a programme you work on.
+          Try naming the document (for example SOP-QA-110), or check that the question is about an engagement you work on.
         </p>
       )}
       <TeamInputBox run={run} isRequester={isRequester} />
-      {run.outcome === "held" && <Reasons run={run} title="Why QA needs to check it" />}
-      {run.outcome === "refused" && <Reasons run={run} title="Why it can't be answered" sources={run.rule_sources} />}
+      {run.outcome === "held" && <Reasons run={run} title="Why QP review is required" />}
+      {run.outcome === "refused" && <Reasons run={run} title="Why it can't be answered" />}
       {run.pack_offer && isRequester && <PackButton deviation={run.pack_offer} chatId={run.chat.id} />}
-      <p className="flex flex-wrap items-baseline gap-x-2 border-t border-line-soft pt-3 text-sm">
-        <span className="font-semibold text-strong">Next step</span>
-        <span className="text-body">
-          {run.team_input?.status === "waiting"
-            ? `Waiting for ${run.team_input.team.name} to reply.`
-            : run.team_input
-              ? `${run.team_input.team.name} replied. Their answer is not from an approved document.`
-              : NEXT[run.outcome]}
-        </span>
-      </p>
     </div>
   );
 }
@@ -200,8 +170,8 @@ function PackSections({ subject, sections }: { subject: string; sections: PackSe
       </p>
       {sections.map((s) => (
         <section key={s.section} className="flex flex-col gap-1.5">
-          <h4 className="text-sm font-semibold text-strong">{s.section === "subject" ? `What ${subject} records` : PACK_HEADINGS[s.section]}</h4>
-          <ul className="flex list-disc flex-col gap-1 pl-5 text-[15px] leading-relaxed text-body">
+          <h4 className="text-strong">{s.section === "subject" ? `What ${subject} records` : PACK_HEADINGS[s.section]}</h4>
+          <ul className="flex list-disc flex-col gap-1 pl-5 text-base leading-relaxed text-body">
             {s.items.map((item, i) => <li key={i}>{item.text} <span className="text-xs font-semibold text-faint">[{item.n}]</span></li>)}
           </ul>
         </section>
@@ -225,10 +195,9 @@ function TeamInputBox({ run, isRequester }: { run: RunDetail; isRequester: boole
         <p className="mt-1 text-sm text-muted">“{t.question}”</p>
         {t.answer ? (
           <>
-            <p className="mt-3 text-[15px] leading-relaxed text-strong">{t.answer.text}</p>
+            <p className="mt-3 text-base leading-relaxed text-strong">{t.answer.text}</p>
             <p className="mt-2 text-xs text-faint">
-              Answered by {t.answer.by_name ?? t.answer.by} · {formatTime(t.answer.recorded_at)}. This is the team&apos;s own
-              answer, not taken from an approved document, so it was not checked automatically.
+              Answered by {t.answer.by_name ?? t.answer.by} · {formatTime(t.answer.recorded_at)}. The team&apos;s own answer: not from an approved document, so not checked automatically.
             </p>
           </>
         ) : (
@@ -242,8 +211,7 @@ function TeamInputBox({ run, isRequester }: { run: RunDetail; isRequester: boole
     <div className="rounded-xl bg-page p-4">
       <p className="text-sm font-semibold text-strong">Ask a team</p>
       <p className="mb-3 mt-1 text-sm text-muted">
-        The documents don&apos;t cover this. You can ask the team responsible for this area. Their reply is saved in the
-        audit trail and shown here, marked as theirs.
+        The documents don&apos;t cover this. You can ask the team responsible; their reply appears here.
       </p>
       <AskTeamForm askSeq={run.seq} question={run.standalone_question ?? run.question} />
     </div>
@@ -266,7 +234,7 @@ function SourcesTab({ run }: { run: RunDetail }) {
       <div className="flex flex-col gap-4">
         <TabHeading>The documents behind this rule</TabHeading>
         <p className="text-sm text-body">
-          Nothing was searched: a fixed rule stopped the question first. These approved documents are what the rule rests on.
+          These source passages explain the restriction shown above.
         </p>
         <Citations citations={run.rule_sources} />
       </div>
@@ -274,7 +242,7 @@ function SourcesTab({ run }: { run: RunDetail }) {
   }
   return (
     <p className="text-sm text-muted">
-      {run.outcome === "held" ? "The sources are shown together with the answer once QA has signed it." : "No document was quoted."}
+      {run.outcome === "held" ? "The sources are shown together with the answer once the QP reviewer has signed it." : "No document was quoted."}
     </p>
   );
 }
@@ -287,12 +255,11 @@ function ChecksTab({ run, passed, counted }: { run: RunDetail; passed: number; c
     <div className="flex flex-col gap-3">
       <TabHeading>Automatic checks on this answer</TabHeading>
       <p className="text-sm text-body">
-        <span className="font-semibold text-strong">{passed} of {counted}</span> checks passed. The checks are ordinary code,
-        not AI, so they give the same result every time (rule set <Mono>{run.ruleset.version}</Mono>).
+        <span className="font-semibold text-strong">{passed} of {counted}</span> checks passed. The checks are ordinary code, not AI (rule set <Code>{run.ruleset.version}</Code>).
       </p>
       <CheckList checks={run.checks} />
       {run.checks.some((c) => c.detail === null) && (
-        <p className="text-xs text-faint">Details quote the draft, so only QA and auditors see them until it is released.</p>
+        <p className="text-xs text-faint">Details quote the draft, so only eligible QP reviewers and auditors see them until it is released.</p>
       )}
     </div>
   );
@@ -305,7 +272,7 @@ function TraceTab({ run }: { run: RunDetail }) {
         const plain = GATE_PLAIN[g.gate];
         return (
           <li key={g.n} className="relative">
-            <span className="absolute -left-[27px] top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-ink text-[11px] font-semibold text-white">
+            <span className="absolute -left-[27px] top-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-ink text-xs font-semibold text-white">
               {g.n}
             </span>
             <div className="flex flex-wrap items-center gap-2">
@@ -330,12 +297,12 @@ function GateDetail({ gate: g }: { gate: Gate }) {
         <div className={small}>
           {g.followup && (
             <p>
-              The AI read this follow-up as “{g.followup}”. The rules checked both versions, together with anything the
-              chat mentioned earlier.
+              Read as “{g.followup}”. The rules checked both wordings and what the chat mentioned earlier.
             </p>
           )}
+          {g.read_as && <p>Documents it refers to were read as exact codes: “{g.read_as}”.</p>}
           {g.rules && g.rules.length > 0 && <p>Rule fired: {g.rules.map((r) => `${r.rule} ${r.title}`).join("; ")}</p>}
-          {g.ai_intent && <p>AI classified it as <Mono>{g.ai_intent}</Mono>{g.ai_reason && `: ${g.ai_reason}`}</p>}
+          {g.ai_intent && <p>AI classified it as <Code>{g.ai_intent}</Code>{g.ai_reason && `: ${g.ai_reason}`}</p>}
         </div>
       );
     case "Retrieve":
@@ -355,11 +322,11 @@ function GateDetail({ gate: g }: { gate: Gate }) {
         </div>
       );
     case "Generate":
-      return g.llm ? <p className={small}>{g.claims} claim(s) · {g.llm.input_tokens} in / {g.llm.output_tokens} out tokens · prompt <Mono>{g.prompt?.version}</Mono></p> : null;
+      return g.llm ? <p className={small}>{g.claims} claim(s) · {g.llm.input_tokens} in / {g.llm.output_tokens} out tokens · prompt <Code>{g.prompt?.version}</Code></p> : null;
     case "Validate":
       return g.summary ? <p className={small}>{g.summary.checks} checks · {g.summary.failed.length ? `failed: ${g.summary.failed.join(", ")}` : "none failed"}</p> : null;
     case "Record":
-      return <p className={small}>Audit <Mono>#{g.audit_seq}</Mono> · <Mono>{g.audit_hash?.slice(0, 16)}…</Mono></p>;
+      return <p className={small}>Audit <Code>#{g.audit_seq}</Code> · <Code mono>{g.audit_hash?.slice(0, 16)}…</Code></p>;
     default:
       return null;
   }
@@ -369,9 +336,9 @@ function RecordTab({ run }: { run: RunDetail }) {
   const rows: [string, React.ReactNode][] = [
     ["Asked by", `${run.requested_by.name}${run.test ? " (automated test account)" : ""}`],
     ["When", formatTime(run.recorded_at)],
-    ["Audit entry", <span key="a"><Mono>#{run.seq}</Mono> · <Mono>{run.hash.slice(0, 24)}…</Mono></span>],
-    ["Rule set", <span key="r"><Mono>{run.ruleset.version}</Mono> · <Mono>{run.ruleset.fingerprint.slice(0, 12)}</Mono></span>],
-    ["AI model", run.model ? <Mono key="m">{run.model}</Mono> : "Not called: decided by rules alone"],
+    ["Audit entry", <span key="a"><Code>#{run.seq}</Code> · <Code mono>{run.hash.slice(0, 24)}…</Code></span>],
+    ["Rule set", <span key="r"><Code>{run.ruleset.version}</Code> · <Code mono>{run.ruleset.fingerprint.slice(0, 12)}</Code></span>],
+    ["AI model", run.model ? <Code key="m">{run.model}</Code> : "Not called: decided by rules alone"],
     ["Tier", run.tier],
   ];
   return (
@@ -389,7 +356,7 @@ function RecordTab({ run }: { run: RunDetail }) {
           <p className="font-semibold text-strong">Electronic signature</p>
           <p className="mt-1 text-body">{run.review.signature}</p>
           {run.review.reason && <p className="text-muted">Reason: {run.review.reason}</p>}
-          <p className="mt-1 text-xs text-faint">Signed content <Mono>{run.review.content_hash.slice(0, 16)}…</Mono>: if it changes, the answer is refused.</p>
+          <p className="mt-1 text-xs text-faint">Signed content <Code mono>{run.review.content_hash.slice(0, 16)}…</Code>: if it changes, the answer is refused.</p>
         </div>
       )}
       <div>
@@ -397,7 +364,7 @@ function RecordTab({ run }: { run: RunDetail }) {
         <ol className="flex flex-col gap-2.5 border-l-2 border-line-soft pl-4">
           {run.history.map((h) => (
             <li key={h.seq} className="text-sm">
-              <p className="text-xs text-faint"><Mono>#{h.seq}</Mono> · {formatTime(h.recorded_at)} · <Mono>{h.hash.slice(0, 10)}…</Mono></p>
+              <p className="text-xs text-faint"><Code>#{h.seq}</Code> · {formatTime(h.recorded_at)} · <Code mono>{h.hash.slice(0, 10)}…</Code></p>
               <p className="text-body">{h.text}</p>
             </li>
           ))}

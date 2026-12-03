@@ -1,0 +1,82 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "RL-01.batch-review",
+  "version": "0.1.0",
+  "sop_type": "RL-01",
+  "title": "Batch record review and disposition",
+  "note": "The status flow archetype (S): the batch record is reviewed (by Production, then QA, or by QA from the contract manufacturer's documentation), discrepancies are investigated, and QA approves or rejects the batch. In the EU and GB an approved batch goes on to QP certification.",
+  "lanes": [
+    {"id": "prod", "role": "R-PROD",
+     "duties": "Reviews the completed batch record for completeness and correctness before passing it to QA.",
+     "basis": ["Q7-6.71", "P"]},
+    {"id": "qa", "role": "R-QA",
+     "duties": "Reviews the batch record and test results, has discrepancies investigated, and approves or rejects the batch.",
+     "basis": ["CFR-211.192-review", "CFR-211.22a", "EU-CH1-1.9-vi"]}
+  ],
+  "phases": [
+    {"id": "review", "title": "Review"},
+    {"id": "decide", "title": "Disposition"}
+  ],
+  "nodes": [
+    {"id": "br.start", "kind": "start", "label": "Record and results complete", "lane": "qa", "phase": "review",
+     "text": [
+       {"when": {"eq": ["rules.contract", true]}, "text": "The contract manufacturer has sent the documentation for a batch"},
+       {"text": "A batch has been made and its record and test results are complete"}
+     ],
+     "basis": ["P"]},
+    {"id": "br.prod", "kind": "task", "label": "Review the batch record", "lane": "prod", "phase": "review",
+     "when": {"all": [{"eq": ["rules.own", true]}, {"eq": ["answers.production_review", true]}]},
+     "text": "Review the completed batch record for completeness and correctness, have any errors corrected following good documentation practice ({{sop:DC-02}}), and pass the record to QA.",
+     "records": ["Production review of the batch record"], "basis": ["Q7-6.71", "P"]},
+    {"id": "br.qa", "kind": "task", "label": "QA review", "lane": "qa", "phase": "review",
+     "text": [
+       {"when": {"eq": ["rules.contract", true]}, "text": "Review {{contract_documents}} against the approved specifications and the quality agreement, and check every deviation and out-of-specification result raised for the batch ({{sop:EV-05}})."},
+       {"text": "Review the production and control records of the batch, including packaging and labelling, its test results against the specifications, and every deviation, investigation and out-of-specification report raised for it ({{sop:EV-05}})."}
+     ],
+     "records": ["QA batch record review"],
+     "basis": ["CFR-211.192-review", "CFR-211.165a", "EU-CH1-1.9-vi", "Q7-6.70", "Q7-6.72", "CFR-211.22a-contract"]},
+    {"id": "br.discrepancy", "kind": "decision", "label": "Discrepancy?", "lane": "qa", "phase": "review",
+     "text": "Decide whether the review found an unexplained discrepancy or a failure to meet a specification.",
+     "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "No"}],
+     "basis": ["CFR-211.192-investigate"]},
+    {"id": "br.investigate", "kind": "subprocess", "label": "Investigate", "lane": "qa", "phase": "review",
+     "calls": ["EV-01"],
+     "text": "Have the discrepancy investigated, whether or not the batch has been distributed, extend the investigation to other batches and products associated with the discrepancy, and record its conclusions and follow-up ({{sop:EV-01}}).",
+     "records": ["Investigation report"], "basis": ["CFR-211.192-investigate", "CFR-211.192-extend"]},
+    {"id": "br.decide", "kind": "decision", "label": "Approve the batch?", "lane": "qa", "phase": "decide",
+     "text": "Decide whether the batch is approved or rejected, and record the decision with the reasons.",
+     "outcomes": [{"id": "approve", "label": "Approve"}, {"id": "reject", "label": "Reject"}],
+     "records": ["Disposition decision"], "basis": ["CFR-211.22a", "Q7-2.22-release", "EU-CH4-4.27-release"]},
+    {"id": "br.to_qp", "kind": "subprocess", "label": "Pass to QP certification", "lane": "qa", "phase": "decide",
+     "when": {"eq": ["rules.eu_gb", true]},
+     "calls": ["RL-02"],
+     "text": "Record the batch as approved and pass it to QP certification and release ({{sop:RL-02}}).",
+     "basis": ["EU-CH1-1.9-vii"]},
+    {"id": "br.approve", "kind": "task", "label": "Approve for release", "lane": "qa", "phase": "decide",
+     "when": {"eq": ["rules.eu_gb", false]},
+     "text": "Record the batch as approved and tell the warehouse that it can be released for distribution.",
+     "records": ["Release for distribution"], "basis": ["CFR-211.22a"]},
+    {"id": "br.approved", "kind": "end", "label": "Batch approved", "lane": "qa", "phase": "decide",
+     "text": "The batch is approved", "basis": ["CFR-211.22a"]},
+    {"id": "br.reject", "kind": "task", "label": "Reject the batch", "lane": "qa", "phase": "decide",
+     "text": "Record the batch as rejected, keep it segregated and labelled so that it cannot be used, and decide what happens to it ({{sop:MA-04}}).",
+     "records": ["Rejection record"], "basis": ["CFR-211.22a", "Q7-2.22-release"]},
+    {"id": "br.rejected", "kind": "end", "label": "Batch rejected", "lane": "qa", "phase": "decide",
+     "text": "The batch is rejected", "basis": ["CFR-211.22a"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "br.start", "to": "br.prod", "kind": "sequence"},
+    {"id": "e02", "from": "br.prod", "to": "br.qa", "kind": "sequence"},
+    {"id": "e03", "from": "br.qa", "to": "br.discrepancy", "kind": "sequence"},
+    {"id": "e04", "from": "br.discrepancy", "to": "br.investigate", "kind": "outcome", "outcome": "yes"},
+    {"id": "e05", "from": "br.discrepancy", "to": "br.decide", "kind": "outcome", "outcome": "no"},
+    {"id": "e06", "from": "br.investigate", "to": "br.decide", "kind": "sequence"},
+    {"id": "e07", "from": "br.decide", "to": "br.to_qp", "kind": "outcome", "outcome": "approve", "when": {"eq": ["rules.eu_gb", true]}},
+    {"id": "e08", "from": "br.decide", "to": "br.approve", "kind": "outcome", "outcome": "approve", "when": {"eq": ["rules.eu_gb", false]}},
+    {"id": "e09", "from": "br.decide", "to": "br.reject", "kind": "outcome", "outcome": "reject"},
+    {"id": "e10", "from": "br.to_qp", "to": "br.approved", "kind": "sequence"},
+    {"id": "e11", "from": "br.approve", "to": "br.approved", "kind": "sequence"},
+    {"id": "e12", "from": "br.reject", "to": "br.rejected", "kind": "sequence"}
+  ],
+  "routes": []
+}

@@ -1,0 +1,170 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "PR-03.cross-contamination",
+ "version": "0.1.0",
+ "sop_type": "PR-03",
+ "title": "Cross-contamination control based on toxicological evaluation",
+ "note": "Governance (G) with a sequence: new product or change, toxicological evaluation, risk assessment, decide the measures, set cleaning limits, periodic review.",
+ "lanes": [
+  {
+   "id": "owner",
+   "role": "R-QRMLEAD",
+   "duties": "Leads the risk assessment and the review of the measures.",
+   "basis": [
+    "CH5-5.20",
+    "CH5-5.22"
+   ]
+  },
+  {
+   "id": "qa",
+   "role": "R-QA",
+   "duties": "Approves the assessment and the measures.",
+   "basis": [
+    "CH5-5.20-dedicate"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "assess",
+   "title": "Assessment"
+  },
+  {
+   "id": "review",
+   "title": "Review"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "xc.start",
+   "kind": "start",
+   "label": "New product or change",
+   "lane": "owner",
+   "phase": "assess",
+   "text": "A product is introduced to shared premises or equipment, or a change affects them",
+   "basis": [
+    "CH5-5.20"
+   ]
+  },
+  {
+   "id": "xc.tox",
+   "kind": "task",
+   "label": "Obtain the toxicological evaluation",
+   "lane": "owner",
+   "phase": "assess",
+   "text": "Obtain a toxicological evaluation of the product from a qualified expert, with its health-based exposure limit.",
+   "records": [
+    "Toxicological evaluation"
+   ],
+   "basis": [
+    "CH5-5.20",
+    "ANX15-10.6-tox"
+   ]
+  },
+  {
+   "id": "xc.risk",
+   "kind": "task",
+   "label": "Assess the risk",
+   "lane": "owner",
+   "phase": "assess",
+   "text": "Assess the cross-contamination risk with quality risk management, and propose the measures and the cleaning limits.",
+   "records": [
+    "Cross-contamination risk assessment"
+   ],
+   "basis": [
+    "CH5-5.20",
+    "CH5-5.20-dedicate",
+    "CH5-5.18"
+   ]
+  },
+  {
+   "id": "xc.approve",
+   "kind": "decision",
+   "label": "Measures adequate?",
+   "lane": "qa",
+   "phase": "assess",
+   "text": "Review the assessment and decide whether the proposed measures control the risk.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "No"
+    }
+   ],
+   "basis": [
+    "CH5-5.20-dedicate"
+   ]
+  },
+  {
+   "id": "xc.review",
+   "kind": "task",
+   "label": "Review periodically",
+   "lane": "owner",
+   "phase": "review",
+   "text": "Review the measures and their effectiveness at the set interval, and when products or the facility change.",
+   "records": [
+    "Periodic review"
+   ],
+   "basis": [
+    "CH5-5.22",
+    "CFR-211.67a-cc"
+   ]
+  },
+  {
+   "id": "xc.end",
+   "kind": "end",
+   "label": "Risk controlled",
+   "lane": "owner",
+   "phase": "review",
+   "text": "The cross-contamination risk is controlled",
+   "basis": [
+    "CH5-5.18"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "xc.start",
+   "to": "xc.tox",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "xc.tox",
+   "to": "xc.risk",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "xc.risk",
+   "to": "xc.approve",
+   "kind": "sequence"
+  },
+  {
+   "id": "e04",
+   "from": "xc.approve",
+   "to": "xc.review",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e05",
+   "from": "xc.approve",
+   "to": "xc.risk",
+   "kind": "rework",
+   "outcome": "no",
+   "label": "Strengthen the measures"
+  },
+  {
+   "id": "e06",
+   "from": "xc.review",
+   "to": "xc.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

@@ -1,0 +1,104 @@
+# Temperature excursions in storage and transport (taxonomy EV-11), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/excursions.yaml, or an evidence class).
+
+id: EV-11
+title: Temperature excursions in storage and transport
+archetype: C
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a temperature excursion in storage or transport is reported, the product held, the excursion assessed
+  against the product's stability data with the marketing authorisation holder, and the product released or
+  rejected.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- excursions
+rules:
+- excursions
+requirements:
+- excursions
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} handles a temperature excursion in storage or transport, so that
+      no product is supplied unless the excursion is shown not to have affected it.
+    basis:
+    - GDP-9.2-excursion
+    - CFR-211.142b
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to excursions outside the labelled storage conditions of materials and products
+      stored at {{sites}} or in transit to or from them.
+    basis:
+    - GDP-3.2.1
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rules
+  parent: general
+  title: Rules
+  blocks:
+  - p: >-
+      Storage and transport conditions are monitored and recorded. An excursion is reported at once, including
+      to the distributor and recipient of products affected in transport, and the products are held until it
+      is assessed.
+    basis:
+    - GDP-3.2.1
+    - ANX15-6.4-exc
+    - GDP-9.2-excursion
+  - p: >-
+      The excursion is assessed from its duration and extremes against the product's stability data, with the
+      marketing authorisation holder where it is another company ({{sop:LB-04}}). Customers who ask are given
+      the evidence that their products stayed within their storage conditions.
+    basis:
+    - GDP-9.2-excursion
+    - GDP-9.4-info
+    - CFR-211.142b
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: Warehouse, despatch and QA staff are trained in this procedure.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

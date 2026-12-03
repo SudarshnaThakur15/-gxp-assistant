@@ -1,0 +1,28 @@
+{
+  "schema": "gxp.procedure/v1", "id": "FE-02.calibration", "version": "0.1.0", "sop_type": "FE-02",
+  "title": "Calibration",
+  "note": "The periodic programme archetype (P): calibration due, calibrate, pass (label and record) or fail (out of use, deviation, impact assessment, repair).",
+  "lanes": [
+    {"id": "eng", "role": "R-ENG", "duties": "Keeps the calibration register, calibrates instruments and takes failed ones out of use.", "basis": ["CFR-211.68a-cal", "EU-CH4-4.29-cal"]},
+    {"id": "qa", "role": "R-QA", "duties": "Approves the impact assessment when a calibration fails.", "basis": ["P"]}
+  ],
+  "phases": [{"id": "cal", "title": "Calibration"}, {"id": "fail", "title": "Calibration failures"}],
+  "nodes": [
+    {"id": "c.start", "kind": "start", "label": "Calibration due", "lane": "eng", "phase": "cal", "text": "An instrument's calibration falls due, or it is new, repaired or moved", "basis": ["CFR-211.68a-cal"]},
+    {"id": "c.cal", "kind": "decision", "label": "Within tolerance?", "lane": "eng", "phase": "cal", "text": "Calibrate the instrument by its procedure with traceable standards, recording the as-found and as-left results, and decide whether it was within tolerance.", "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "No"}], "records": ["Calibration record"], "basis": ["CFR-211.68a-cal", "EU-CH4-4.29-cal"]},
+    {"id": "c.label", "kind": "task", "label": "Label and record", "lane": "eng", "phase": "cal", "text": "Label the instrument with its status and next due date, and update {{cal_register}}.", "basis": ["CFR-211.68a-cal"]},
+    {"id": "c.ok", "kind": "end", "label": "Instrument in use", "lane": "eng", "phase": "cal", "text": "The instrument is in use until its next calibration", "basis": ["CFR-211.68a-cal"]},
+    {"id": "c.out", "kind": "task", "label": "Take out of use", "lane": "eng", "phase": "fail", "text": "Label the instrument out of use, raise a deviation ({{sop:EV-01}}), and have it adjusted or repaired and recalibrated before use.", "records": ["Deviation"], "basis": ["P"]},
+    {"id": "c.impact", "kind": "task", "label": "Assess the impact", "lane": "qa", "phase": "fail", "text": "Assess and approve the impact on product made since the instrument's last passing calibration.", "records": ["Impact assessment"], "basis": ["P"]},
+    {"id": "c.closed", "kind": "end", "label": "Failure closed", "lane": "qa", "phase": "fail", "text": "The failure and its impact are closed", "basis": ["P"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "c.start", "to": "c.cal", "kind": "sequence"},
+    {"id": "e02", "from": "c.cal", "to": "c.label", "kind": "outcome", "outcome": "yes"},
+    {"id": "e03", "from": "c.cal", "to": "c.out", "kind": "outcome", "outcome": "no"},
+    {"id": "e04", "from": "c.label", "to": "c.ok", "kind": "sequence"},
+    {"id": "e05", "from": "c.out", "to": "c.impact", "kind": "sequence"},
+    {"id": "e06", "from": "c.impact", "to": "c.closed", "kind": "sequence"}
+  ],
+  "routes": []
+}

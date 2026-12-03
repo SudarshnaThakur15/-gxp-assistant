@@ -1,0 +1,157 @@
+# Corrective and preventive action SOP (taxonomy EV-03), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/capa.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: EV-03
+title: Corrective and preventive action (CAPA)
+archetype: C
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client raises, plans, implements, checks and closes corrective and preventive actions, from
+  every source of quality problems, and trends them for management review.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, capa]
+rules: [capa]
+requirements: [capa]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} raises, plans, implements, checks and closes
+          corrective and preventive actions (CAPAs), so that the causes of quality problems are
+          removed and products and processes improve.
+        basis: [Q10-3.2.2-system, Q10-3.2.2-improvement, EU-CH1-1.4-xiv-capa]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: "This procedure applies to {{sites}}. A CAPA can come from:"
+        basis: [Q10-3.2.2-system]
+      - bullets: {from: capa_sources}
+        basis: [Q10-3.2.2-system, EU-CH8-8.18]
+      - p: >-
+          The investigation that finds the cause belongs to the source procedure, such as deviation
+          management ({{sop:EV-01}}). This procedure starts when corrective or preventive action is
+          needed.
+        basis: [Q10-3.2.2-structured]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: definitions
+    parent: terms
+    title: Definitions
+    generate: definitions
+    terms:
+      - Corrective action
+      - Preventive action
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: priorities
+    parent: general
+    title: Priorities and deadlines
+    blocks:
+      - p: >-
+          Each CAPA gets a priority that reflects the risk of the problem it addresses. The priority
+          sets when its actions are due and how its effectiveness is checked. The effort, formality
+          and documentation of a CAPA are proportionate to that risk.
+        basis: [Q10-3.2.2-commensurate]
+      - table: {id: capa_priorities, from: capa_priorities, caption: CAPA priorities}
+        basis: [C]
+      - p: >-
+          An action that cannot be completed by its due date gets an extension approved by
+          {{extension_approval}} before the due date, with a written justification and a new date.
+        basis: [C]
+
+  - id: plan
+    parent: general
+    title: The CAPA plan
+    blocks:
+      - p: >-
+          Every CAPA has a plan that states the problem and its root cause, each action with its owner
+          and due date, and how and when the effectiveness of the actions will be checked, with the
+          criteria for success.
+        basis: [EU-CH1-1.4-xiv-effectiveness, Q10-3.2.2-structured]
+      - p: >-
+          An action that changes a validated process, a document, a computerised system or a product
+          is carried out through change control ({{sop:EV-04}}).
+        basis: [Q10-3.2.3-drive]
+
+  - id: effectiveness
+    parent: general
+    title: Effectiveness checks
+    blocks:
+      - p: >-
+          The effectiveness of every CAPA is monitored and assessed, {{effectiveness_timing}}, using
+          one or more of:
+        basis: [EU-CH1-1.4-xiv-effectiveness, Q10-3.2.4-effectiveness]
+      - bullets: {from: effectiveness_methods}
+        basis: [P]
+      - p: >-
+          A CAPA that was not effective is not closed: the cause is reviewed and further action is
+          planned.
+        basis: [Q10-3.2.2-improvement]
+
+  - id: trending
+    parent: general
+    title: Trending and review
+    blocks:
+      - p: >-
+          CAPAs are trended {{trend_frequency}}: open and overdue actions, the results of effectiveness
+          checks, and problems that recur. The trends are reported to {{trend_forum|list}}.
+        basis: [Q10-3.2.4-effectiveness, EU-CH1-1.10-iv]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: >-
+          CAPA owners are trained in this procedure before they own a CAPA. People affected by a CAPA
+          are trained on any procedure it changes ({{sop:PE-01}}).
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

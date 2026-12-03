@@ -1,0 +1,147 @@
+# Defined terms, each quoted word for word from its source (checked against the corpus by
+# pack_check). An SOP lists the terms it uses in its `definitions` section.
+
+terms:
+  - term: Decision maker(s)
+    definition: >-
+      Person(s) with the competence and authority to make appropriate and timely quality risk
+      management decisions.
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Detectability
+    definition: The ability to discover or determine the existence, presence, or fact of a hazard.
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Harm
+    definition: Damage to health, including the damage that can occur from loss of product quality or availability.
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Hazard
+    definition: The potential source of harm (ISO/IEC Guide 51:2014).
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Quality risk management
+    definition: >-
+      A systematic process for the assessment, control, communication and review of risks to the
+      quality of the drug (medicinal) product across the product lifecycle.
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Risk
+    definition: >-
+      The combination of the probability of occurrence of harm and the severity of that harm
+      (ISO/IEC Guide 51:2014).
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Risk acceptance
+    definition: An informed decision to take a particular risk. (ISO Guide 73:2009).
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Risk analysis
+    definition: The estimation of the risk associated with the identified hazards.
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Risk assessment
+    definition: >-
+      A systematic process of organizing information to support a risk decision to be made within a
+      risk management process. It consists of the identification of hazards and the analysis and
+      evaluation of risks associated with exposure to those hazards.
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Risk-based decision-making
+    definition: >-
+      An approach to, or a process of, making decisions that considers knowledge about risks relevant
+      to the decision and whether risks are at an acceptable level.
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Risk communication
+    definition: >-
+      The sharing of information about risk and risk management between the decision maker and other
+      stakeholders.
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Risk control
+    definition: Actions implementing risk management decisions (ISO Guide 73:2009).
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Risk evaluation
+    definition: >-
+      The comparison of the estimated risk to given risk criteria using a quantitative or qualitative
+      scale to determine the significance of the risk.
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Risk reduction
+    definition: Actions taken to lessen the probability of occurrence of harm and the severity of that harm.
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Risk review
+    definition: >-
+      Review or monitoring of output/results of the risk management process considering (if
+      appropriate) new knowledge and experience about the risk.
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Severity
+    definition: A measure of the possible consequences of a hazard.
+    source: ICH-Q9R1
+    locator: "7"
+  - term: Deviation
+    definition: Departure from an approved instruction or established standard.
+    source: ICH-Q7
+    locator: "20 (Glossary)"
+  - term: Corrective action
+    definition: Action to eliminate the cause of a detected non-conformity or other undesirable situation.
+    source: ICH-Q10
+    locator: "5 (Glossary)"
+  - term: Preventive action
+    definition: Action to eliminate the cause of a potential non-conformity or other undesirable potential situation.
+    source: ICH-Q10
+    locator: "5 (Glossary)"
+  - term: Data integrity
+    definition: >-
+      the degree to which data are complete, consistent, accurate, trustworthy, reliable and that these
+      characteristics of the data are maintained throughout the data life cycle.
+    source: MHRA-GXP-DI
+    locator: "6.4"
+  - term: Certification of the finished product batch
+    definition: >-
+      The certification in a register or equivalent document by a QP, as defined in Article 51 of
+      Directive 2001/83/EC, as amended, and Article 55 of Directive 2001/82/EC, and represents the
+      quality release of the batch before the batch is released for sale or distribution.
+    source: EU-GMP-ANX16
+    locator: "5, Glossary"
+  - term: Confirmation
+    definition: >-
+      A signed statement by a QP that a process or test has been conducted in accordance with GMP and
+      the relevant marketing authorisation or clinical trial authorisation, product specification file
+      and/or technical agreement, as applicable, as agreed in writing with the QP responsible for
+      certifying the finished product batch before release. The QP providing a confirmation takes
+      responsibility for those activities being confirmed.
+    source: EU-GMP-ANX16
+    locator: "5, Glossary"
+  - term: Qualified Person (QP)
+    definition: >-
+      The person defined in Article 48 of Directive 2001/83/EC, as amended, and Article 52 of Directive
+      2001/82/EC.
+    source: EU-GMP-ANX16
+    locator: "5, Glossary"
+  - term: Blinding
+    definition: >-
+      A procedure in which one or more parties to the trial are kept unaware of the treatment
+      assignment(s).
+    source: EU-GMP-ANX13
+    locator: "Glossary"
+  - term: Unblinding
+    definition: Unblinding shall mean the disclosure of the identity of blinded products.
+    source: EU-GMP-ANX13
+    locator: "Glossary"
+  - term: Unique identifier
+    definition: >-
+      the safety feature enabling the verification of the authenticity and the identification of an
+      individual pack of a medicinal product
+    source: EU-REG-2016-161
+    locator: "Article 3(2)(a)"
+  - term: Anti-tampering device
+    definition: >-
+      the safety feature allowing the verification of whether the packaging of a medicinal product has
+      been tampered with
+    source: EU-REG-2016-161
+    locator: "Article 3(2)(b)"

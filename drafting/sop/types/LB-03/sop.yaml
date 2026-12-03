@@ -1,0 +1,87 @@
+# Laboratory instrument qualification and calibration (taxonomy LB-03), knowledge pack v0.1.0. Every
+# block names its basis (requirement IDs from requirements/lab-instruments.yaml, or a class).
+
+id: LB-03
+title: Laboratory instrument qualification and calibration
+archetype: P
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How laboratory instruments are qualified before use, calibrated on a written schedule with limits,
+  labelled with their status, taken out of use when they fail, and how the impact of a failed calibration on
+  earlier results is assessed.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, lab-instruments]
+rules: [lab-instruments]
+requirements: [lab-instruments]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} makes sure that every laboratory instrument used for GMP
+          testing is qualified, calibrated and fit for use, so that its results can be relied on.
+        basis: [EU-CH6-6.7-iii, CFR-211.160b4, CFR-211.68a]
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to laboratory instruments, apparatus, gauges and recording devices at {{sites}}.
+          Their computerised parts are also covered by {{sop:FE-08}}, and wider qualification by {{sop:FE-01}}.
+        basis: [P]
+  - id: terms
+    title: Definitions, acronyms and related documents
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: QA, meaning: Quality assurance}
+      - {term: QC, meaning: Quality control}
+      - {term: SOP, meaning: Standard operating procedure}
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+  - id: general
+    title: General requirements
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+  - id: programme
+    parent: general
+    title: Qualification and calibration programme
+    blocks:
+      - p: >-
+          Each instrument is qualified from its user requirements through installation and operation before GMP
+          use, and is listed in {{instrument_register}} with its calibration schedule, its limits for accuracy
+          and precision and its current status. Each instrument is evaluated periodically to confirm it remains
+          in a state of control.
+        basis: [ANX15-stages, ANX15-periodic, CFR-211.160b4, EU-CH6-6.7-iii]
+      - p: >-
+          An instrument that fails its calibration, or is overdue, is labelled out of use and not used until it
+          passes. The impact on earlier results is assessed for {{oot_impact}}.
+        basis: [CFR-211.160b4, C]
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: The people who qualify or calibrate instruments are trained in this procedure and on the instruments.
+        basis: [P]
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+  - id: history
+    title: History of changes
+    generate: history

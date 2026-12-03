@@ -1,0 +1,31 @@
+# Decision tables for artwork change (PK-02).
+
+tables:
+- id: D-01.references
+  hit_policy: collect
+  rules:
+  - when:
+      includes:
+      - answers.markets
+      - EU
+    then:
+      cite:
+      - EU-DIR-2001-83
+    basis: Directive 2001/83/EC Article 61(3)
+  - when:
+      includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    then:
+      cite:
+      - EU-GMP-CH5
+    basis: EU GMP 5.48
+  - when:
+      includes:
+      - answers.markets
+      - US
+    then:
+      cite:
+      - US-CFR-211
+    basis: 21 CFR 211.125(b)

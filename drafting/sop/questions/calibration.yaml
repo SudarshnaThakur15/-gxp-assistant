@@ -1,0 +1,38 @@
+questions:
+  - id: cal_register
+    layer: L4
+    group: Systems
+    text: Where are instruments and their calibration schedule recorded?
+    type: text
+    required: true
+    default: {value: the engineering calibration register, class: C, mode: apply}
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      EV-01: Deviation management
+      LB-03: Laboratory instrument qualification and calibration
+      FE-03: Preventive maintenance
+    profile: sop_index
+    required: false
+  - id: criticality
+    layer: L6
+    group: Classification
+    text: How are instruments classified for calibration?
+    type: choice
+    options:
+      three: "critical (affects product quality or GMP data), non-critical (process monitoring only) or reference only (no calibration needed)"
+      two: "GMP (affects product quality or GMP data) or non-GMP"
+    policy: true
+    required: true
+    default: {value: three, class: P, note: Common practice.}
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are calibration records kept?
+    type: text
+    required: true
+    default: {value: "For the life of the instrument, and then as set in the client's record retention procedure.", class: C, mode: apply}

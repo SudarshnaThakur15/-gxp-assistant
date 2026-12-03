@@ -1,0 +1,76 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "CT-01.imp-supply",
+  "version": "0.1.0",
+  "sop_type": "CT-01",
+  "title": "Investigational product labelling, release, shipping, returns and destruction",
+  "note": "The status flow archetype (S): label, release and ship (RL-03), record shipments, receive returns, reconcile (investigating any discrepancy), authorise and carry out destruction.",
+  "lanes": [
+    {"id": "qa", "role": "R-QA",
+     "duties": [
+       {"when": {"eq": ["rules.sponsor", true]}, "text": "Approves the labels, reconciles the quantities for each trial site and authorises destruction in writing."},
+       {"text": "Checks the labels, reconciles the quantities for each trial site and obtains the sponsor's written authorisation before destruction."}
+     ],
+     "basis": ["E6-3.15.2-a-label", "ANX13-54", "ANX13-53"]},
+    {"id": "dist", "role": "R-DIST",
+     "duties": "Records every shipment, receives and stores returned product, and has it destroyed once authorised.",
+     "basis": ["CFR-312.57a", "ANX13-52", "ANX13-55"]}
+  ],
+  "phases": [
+    {"id": "supply", "title": "Labelling and supply"},
+    {"id": "returns", "title": "Returns and reconciliation"},
+    {"id": "destroy", "title": "Destruction"}
+  ],
+  "nodes": [
+    {"id": "is.start", "kind": "start", "label": "Product for a trial", "lane": "qa", "phase": "supply",
+     "text": "Investigational product is to be labelled and supplied to a trial", "basis": ["P"]},
+    {"id": "is.label", "kind": "task", "label": "Approve the labels", "lane": "qa", "phase": "supply",
+     "text": [
+       {"when": {"eq": ["rules.sponsor", true]}, "text": "Approve the label text against the particulars the applicable regulation requires and the protocol, coded so that it protects the blinding, and have the labelling done at an authorised manufacturing site."},
+       {"text": "Check the label text the sponsor approved against the particulars the applicable regulation requires, and label the product at the authorised site."}
+     ],
+     "records": ["Approved label text"], "basis": ["E6-3.15.2-a-label", "IMP-6.6-labelling", "MHRA-CT-labelling", "CFR-312.6a"]},
+    {"id": "is.release", "kind": "subprocess", "label": "Release and ship", "lane": "qa", "phase": "supply",
+     "calls": ["RL-03"],
+     "text": "Have each batch certified, released for the trial and shipped to the trial sites ({{sop:RL-03}}).",
+     "basis": ["P"]},
+    {"id": "is.record", "kind": "task", "label": "Record each shipment", "lane": "dist", "phase": "supply",
+     "text": "Record each shipment in {{distribution_system}}: the investigator it goes to, the date, the quantity and the batch or code mark.",
+     "records": ["Shipment records"], "basis": ["CFR-312.57a", "E6-3.15.3-ii"]},
+    {"id": "is.returns", "kind": "task", "label": "Receive returns", "lane": "dist", "phase": "returns",
+     "text": "Receive unused and returned product from the trial sites on the agreed conditions, identify it clearly, store it in a controlled, dedicated area, and keep its inventory.",
+     "records": ["Inventory of returned product"], "basis": ["ANX13-51", "ANX13-52", "IMP-11.2", "CFR-312.59"]},
+    {"id": "is.reconcile", "kind": "decision", "label": "Reconciled?", "lane": "qa", "phase": "returns",
+     "text": "Reconcile the delivered, used and recovered quantities for the trial site or trial period, and decide whether the reconciliation can be accepted.",
+     "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "Discrepancy"}],
+     "records": ["Reconciliation"], "basis": ["ANX13-54", "IMP-11.3-reconcile"]},
+    {"id": "is.investigate", "kind": "subprocess", "label": "Investigate the discrepancy", "lane": "qa", "phase": "returns",
+     "calls": ["EV-01"],
+     "text": "Investigate the discrepancy and record a satisfactory explanation before reconciling again ({{sop:EV-01}}).",
+     "records": ["Discrepancy investigation"], "basis": ["ANX13-54", "IMP-11.3-reconcile"]},
+    {"id": "is.authorise", "kind": "task", "label": "Authorise destruction", "lane": "qa", "phase": "destroy",
+     "text": [
+       {"when": {"eq": ["rules.sponsor", true]}, "text": "Authorise the destruction in writing."},
+       {"text": "Obtain the sponsor's written authorisation for the destruction before it takes place."}
+     ],
+     "records": ["Written authorisation of destruction"], "basis": ["ANX13-53", "IMP-11.3-authorise", "E6-3.15.3-iv"]},
+    {"id": "is.destroy", "kind": "task", "label": "Destroy and certify", "lane": "dist", "phase": "destroy",
+     "text": "Have the product destroyed {{destruction_route}}, and obtain a dated certificate or receipt of destruction that identifies the batches or patient numbers and the quantities destroyed.",
+     "records": ["Certificate of destruction"], "basis": ["ANX13-55", "IMP-11.3-records"]},
+    {"id": "is.end", "kind": "end", "label": "Product accounted for", "lane": "dist", "phase": "destroy",
+     "text": "Every unit of the product is accounted for", "basis": ["ANX13-54"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "is.start", "to": "is.label", "kind": "sequence"},
+    {"id": "e02", "from": "is.label", "to": "is.release", "kind": "sequence"},
+    {"id": "e03", "from": "is.release", "to": "is.record", "kind": "sequence"},
+    {"id": "e04", "from": "is.record", "to": "is.returns", "kind": "sequence"},
+    {"id": "e05", "from": "is.returns", "to": "is.reconcile", "kind": "sequence"},
+    {"id": "e06", "from": "is.reconcile", "to": "is.authorise", "kind": "outcome", "outcome": "yes"},
+    {"id": "e07", "from": "is.reconcile", "to": "is.investigate", "kind": "outcome", "outcome": "no"},
+    {"id": "e08", "from": "is.investigate", "to": "is.reconcile", "kind": "rework", "label": "Reconcile again"},
+    {"id": "e09", "from": "is.authorise", "to": "is.destroy", "kind": "sequence"},
+    {"id": "e10", "from": "is.destroy", "to": "is.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

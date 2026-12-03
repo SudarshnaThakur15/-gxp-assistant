@@ -1,0 +1,136 @@
+# Requirements for transport and temperature control (DS-02). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+- id: GDP-9.1
+  source: EU-GDP
+  locator: "9.1"
+  quote: >-
+    Regardless of the mode of transport, it should be possible to demonstrate that the medicines have not been
+    exposed to conditions that may compromise their quality and integrity. A risk-based approach should be
+    utilised when planning transportation.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: GDP-9.2
+  source: EU-GDP
+  locator: "9.2"
+  quote: >-
+    The required storage conditions for medicinal products should be maintained during transportation within
+    the defined limits as described by the manufacturers or on the outer packaging.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: GDP-9.2-routes
+  source: EU-GDP
+  locator: "9.2"
+  quote: >-
+    Risk assessment of delivery routes should be used to determine where temperature controls are required.
+    Equipment used for temperature monitoring during transport within vehicles and/or containers should be
+    maintained and calibrated at regular intervals at least once a year.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: GDP-9.2-third
+  source: EU-GDP
+  locator: "9.2"
+  quote: >-
+    Where transportation is performed by a third party, the contract in place should encompass the requirements
+    of Chapter 7. Transportation providers should be made aware by the wholesale distributor of the relevant
+    transport conditions applicable to the consignment.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: GDP-9.4-qualified
+  source: EU-GDP
+  locator: "9.4"
+  quote: >-
+    For temperature-sensitive products, qualified equipment (e.g. thermal packaging, temperature-controlled
+    containers or temperature-controlled vehicles) should be used to ensure correct transport conditions are
+    maintained between the manufacturer, wholesale distributor and customer.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: ANX15-6.2-6.3
+  source: EU-GMP-ANX15
+  locator: 6.2 and 6.3
+  quote: >-
+    A risk assessment should be performed to consider the impact of variables in the transportation process
+    other than those conditions which are continuously controlled or monitored
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes_any:
+      - answers.org_types
+      - - manufacturer
+        - contract_manufacturer
+        - importer
+- id: ANX15-6.4
+  source: EU-GMP-ANX15
+  locator: "6.4"
+  quote: >-
+    Due to the variable conditions expected during transportation, continuous monitoring and recording of any
+    critical environmental conditions to which the product may be subjected should be performed, unless otherwise
+    justified.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes_any:
+      - answers.org_types
+      - - manufacturer
+        - contract_manufacturer
+        - importer
+- id: CFR-211.150b
+  source: US-CFR-211
+  locator: 211.150(b)
+  quote: >-
+    A system by which the distribution of each lot of drug product can be readily determined to facilitate
+    its recall if necessary.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US

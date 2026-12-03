@@ -1,0 +1,12 @@
+# Decision tables for out-of-specification and out-of-trend investigation (EV-05).
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH6]}
+        basis: EU GMP 6.7 and 6.9
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211, FDA-OOS]}
+        basis: 21 CFR 211.160(a) and 211.192; FDA guidance on OOS results (2022)

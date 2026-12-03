@@ -1,0 +1,66 @@
+# Requirements for premises cleaning, sanitation and pest control (FE-05). Quotes checked word for word.
+requirements:
+  - id: EU-CH4-4.29-clean
+    source: EU-GMP-CH4
+    locator: "4.29"
+    quote: Maintenance, cleaning and sanitation;
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.gmp, true]}]}
+  - id: EU-CH4-4.29-pest
+    source: EU-GMP-CH4
+    locator: "4.29"
+    quote: Pest control;
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.gmp, true]}]}
+  - id: GDP-3.2-clean
+    source: EU-GDP
+    locator: "3.2"
+    quote: >-
+      Premises and storage facilities should be clean and free from litter and dust. Cleaning programmes,
+      instructions and records should be in place.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.gdp, true]}]}
+  - id: GDP-3.2-pest
+    source: EU-GDP
+    locator: "3.2"
+    quote: >-
+      Premises should be designed and equipped so as to afford protection against the entry of insects,
+      rodents or other animals. A preventive pest control programme should be in place.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.gdp, true]}]}
+  - id: CFR-211.56a
+    source: US-CFR-211
+    locator: "211.56(a)"
+    quote: >-
+      Any building used in the manufacture, processing, packing, or holding of a drug product shall be
+      maintained in a clean and sanitary condition, Any such building shall be free of infestation by rodents,
+      birds, insects, and other vermin (other than laboratory animals).
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.56b
+    source: US-CFR-211
+    locator: "211.56(b)"
+    quote: >-
+      There shall be written procedures assigning responsibility for sanitation and describing in sufficient
+      detail the cleaning schedules, methods, equipment, and materials to be used in cleaning the buildings and
+      facilities; such written procedures shall be followed.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.56c
+    source: US-CFR-211
+    locator: "211.56(c)"
+    quote: >-
+      There shall be written procedures for use of suitable rodenticides, insecticides, fungicides, fumigating
+      agents, and cleaning and sanitizing agents. Such written procedures shall be designed to prevent the
+      contamination of equipment, components, drug product containers, closures, packaging, labeling
+      materials, or drug products and shall be followed.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.56d
+    source: US-CFR-211
+    locator: "211.56(d)"
+    quote: >-
+      Sanitation procedures shall apply to work performed by contractors or temporary employees as well as
+      work performed by full-time employees during the ordinary course of operations.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

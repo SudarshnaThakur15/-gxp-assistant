@@ -1,0 +1,41 @@
+# Requirements for logbooks (DC-05). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+- id: CH4-4.31
+  source: EU-GMP-CH4
+  locator: "4.31"
+  quote: >-
+    Logbooks should be kept for major or critical analytical testing, production equipment, and areas where
+    product has been processed. They should be used to record in chronological order, as appropriate, any use
+    of the area, equipment/method, calibrations, maintenance, cleaning or repair operations, including the
+    dates and identity of people who carried these operations out.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: MHRA-DI-6.7-books
+  source: MHRA-GXP-DI
+  locator: "6.7"
+  quote: >-
+    Similarly, bound paginated notebooks, stamped or formally issued by a document control group allow detection
+    of unofficial notebooks and any gaps in notebook pages.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - GB
+- id: CFR-211.182-log
+  source: US-CFR-211
+  locator: "211.182"
+  quote: >-
+    A written record of major equipment cleaning, maintenance (except routine maintenance such as lubrication
+    and adjustments), and use shall be included in individual equipment logs that show the date, time, product,
+    and lot number of each batch processed.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US

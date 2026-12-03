@@ -1,0 +1,21 @@
+# Decision tables for the regulatory reporting SOP (EV-08). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH8]}
+        basis: EU GMP 8.15 and 8.26; MHRA applies the EU GMP Guide in Great Britain
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {includes: [answers.org_types, contract_manufacturer]}]}
+        then: {cite: [EU-GMP-CH5]}
+        basis: EU GMP 5.71 (supply constraints reported to the MAH)
+      - when: {includes: [answers.markets, GB]}
+        then: {cite: [MHRA-GXP-DI]}
+        basis: MHRA GXP data integrity guidance 3.9
+      - when: {eq: [answers.us_nda, true]}
+        then: {cite: [US-CFR-314.81], set: {us: true}}
+        basis: 21 CFR 314.81(b)(1) (field alert reports)
+      - when: {eq: [answers.us_bla, true]}
+        then: {cite: [US-CFR-600.14], set: {us: true}}
+        basis: 21 CFR 600.14 (biological product deviation reports)

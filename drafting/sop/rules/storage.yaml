@@ -1,0 +1,24 @@
+# Decision tables for storage, stock rotation and status labelling (MA-02).
+
+tables:
+- id: D-01.references
+  hit_policy: collect
+  rules:
+  - when:
+      includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    then:
+      cite:
+      - EU-GMP-CH5
+      - EU-GMP-CH4
+    basis: EU GMP 4.24, 5.7, 5.13 and 5.32
+  - when:
+      includes:
+      - answers.markets
+      - US
+    then:
+      cite:
+      - US-CFR-211
+    basis: 21 CFR 211.80 and 211.142

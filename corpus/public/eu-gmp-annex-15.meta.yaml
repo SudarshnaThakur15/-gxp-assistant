@@ -1,0 +1,15 @@
+code: EU-GMP-ANX15
+title: "EudraLex Volume 4, Annex 15: Qualification and Validation"
+version: "2015"
+status: effective
+doc_type: guideline
+effective_date: 2015-10-01
+review_date: null
+owner: European Commission
+tenant: public
+client: null
+confidentiality: public
+regulatory_status: in_force
+jurisdiction: [EU, GB]  # in force before the UK left the EU; Great Britain applies the same text
+source_url: https://health.ec.europa.eu/document/download/7c6c5b3c-4902-46ea-b7ab-7608682fb68d_en?filename=2015-10_annex15.pdf
+retrieved: 2026-11-27

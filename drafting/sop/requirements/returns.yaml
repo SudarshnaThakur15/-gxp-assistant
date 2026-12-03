@@ -1,0 +1,54 @@
+# Requirements for returned goods (EV-09). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+- id: CH5-5.70
+  source: EU-GMP-CH5
+  locator: "5.70"
+  quote: >-
+    Products returned from the market and which have left the control of the manufacturer should be destroyed
+    unless without doubt their quality is satisfactory
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CH5-5.70-assess
+  source: EU-GMP-CH5
+  locator: "5.70"
+  quote: >-
+    The nature of the product, any special storage conditions it requires, its condition and history, and the
+    time elapsed since it was issued should all be taken into account in this assessment.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: GDP-6.3
+  source: EU-GDP
+  locator: "6.3"
+  quote: >-
+    Returned products must be handled according to a written, risk-based process taking into account the product
+    concerned, any specific storage requirements and the time elapsed since the medicinal product was originally
+    dispatched.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - includes:
+      - answers.org_types
+      - distributor
+- id: CFR-211.204
+  source: US-CFR-211
+  locator: "211.204"
+  quote: Returned drug products shall be identified as such and held.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US

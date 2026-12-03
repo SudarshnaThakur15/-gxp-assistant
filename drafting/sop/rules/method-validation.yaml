@@ -1,0 +1,27 @@
+# Decision tables for analytical method validation, verification and transfer (LB-02).
+
+tables:
+  - id: D-MV.develop
+    hit_policy: first
+    rules:
+      - when: {includes_any: [answers.org_types, [manufacturer, qc_lab]]}
+        then: {set: {develops_default: true}}
+        basis: Manufacturers and testing laboratories usually develop some of their own methods
+      - when: {}
+        then: {set: {develops_default: false}}
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q2R2]}
+        basis: ICH Q2(R2)
+      - when: {eq: [answers.develops_methods, true]}
+        then: {cite: [ICH-Q14]}
+        basis: ICH Q14 (analytical procedure development)
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH6]}
+        basis: EU GMP 6.15 and 6.37 to 6.40
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211]}
+        basis: 21 CFR 211.165(e) and 211.194(a)(2), (b)

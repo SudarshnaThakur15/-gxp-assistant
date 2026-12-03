@@ -1,0 +1,19 @@
+# Requirements for telling the mah about supply constraints (PR-06). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+# No US rule on this is in the corpus (shortage notification to FDA under section 506C of the FD&C Act is not), so the US side rests on practice.
+
+requirements:
+- id: CH5-5.71
+  source: EU-GMP-CH5
+  locator: "5.71"
+  quote: >-
+    The manufacturer should report to the marketing authorisation holder (MAH) any constraints in manufacturing
+    operations which may result in abnormal restriction in the supply. This should be done in a timely manner
+    to facilitate reporting of the restriction in supply by the MAH, to the relevant competent authorities,
+    in accordance with its legal obligations
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB

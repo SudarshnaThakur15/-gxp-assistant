@@ -1,0 +1,96 @@
+# Validation master plan, qualification and requalification (taxonomy FE-01), knowledge pack v0.1.0.
+id: FE-01
+title: Validation master plan, qualification and requalification
+archetype: L
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How the site's qualification and validation programme is planned in a validation master plan, how
+  equipment, facilities, utilities and systems are specified and qualified (DQ, IQ, OQ, PQ) under approved
+  protocols, released for use, and kept in a qualified state.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, qualification]
+rules: [qualification]
+requirements: [qualification]
+procedure: procedure.json
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} plans qualification and validation and qualifies equipment,
+          facilities, utilities and systems, so that each is fit for its intended use and stays so.
+        basis: [ANX15-1.1, ANX15-1.4, CFR-211.63]
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to the equipment, facilities, utilities and systems used for GMP activities at
+          {{sites}}. Computerised systems also follow {{sop:FE-08}}, and processes {{sop:PR-02}}. Where the work is
+          done by a contract manufacturer, {{client}} reviews its qualification through its oversight of that
+          manufacturer.
+        basis: [ANX15-1.1, P]
+  - id: terms
+    title: Definitions, acronyms and related documents
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: DQ, meaning: Design qualification}
+      - {term: IQ, meaning: Installation qualification}
+      - {term: OQ, meaning: Operational qualification}
+      - {term: PQ, meaning: Performance qualification}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+      - {term: URS, meaning: User requirements specification}
+      - {term: VMP, meaning: Validation master plan}
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+  - id: general
+    title: General requirements
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+  - id: programme
+    parent: general
+    title: The programme
+    blocks:
+      - p: >-
+          The qualification and validation programme is set out in {{vmp}}: its policy, organisation, the items in
+          scope and their status, and planned work. Qualification takes account of the whole life cycle, uses
+          quality risk management ({{sop:QS-03}}), and is documented under written procedures and protocols.
+        basis: [ANX15-1.1, ANX15-1.4, ANX15-1.7, EU-CH4-4.29-val]
+      - p: >-
+          Each item is specified in user requirements, then qualified in stages (design, installation, operation
+          and performance), each under an approved protocol with acceptance criteria and reported against them.
+          Each stage is formally released before the next starts. Equipment is of a design, size and location
+          that suit its use, cleaning and maintenance.
+        basis: [ANX15-3.2, ANX15-2.4, ANX15-2.9, ANX15-2.10, ANX15-3.8-13, CFR-211.63]
+      - p: >-
+          Qualified items are evaluated periodically to confirm they remain in a state of control, and
+          requalification is decided {{requalification}}. Changes go through change control ({{sop:EV-04}}).
+        basis: [ANX15-4.1-requal, ANX15-4.2]
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: The people who write, execute or approve qualification protocols are trained in this procedure.
+        basis: [P]
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+  - id: history
+    title: History of changes
+    generate: history

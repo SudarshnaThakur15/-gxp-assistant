@@ -1,0 +1,210 @@
+# Requirements for self-inspection (AU-01). One quote each, word for word from the source (pack_check
+# verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+  - id: Q10-4.1-self
+    source: ICH-Q10
+    locator: "4.1 (b)(3)"
+    quote: Self-assessment processes including risk assessments, trending, and audits;
+    class: U
+  - id: Q10-3.2.2-system
+    source: ICH-Q10
+    locator: "3.2.2"
+    quote: >-
+      The pharmaceutical company should have a system for implementing corrective actions and
+      preventive actions resulting from the investigation of complaints, product rejections,
+      non-conformances, recalls, deviations, audits, regulatory inspections and findings, and trends
+      from process performance and product quality monitoring.
+    class: U
+  - id: Q10-3.2.4-audits
+    source: ICH-Q10
+    locator: "3.2.4 (a)(1)"
+    quote: >-
+      The results of regulatory inspections and findings, audits and other assessments, and
+      commitments made to regulatory authorities;
+    class: U
+  - id: Q9-II.1-audits
+    source: ICH-Q9R1
+    locator: "Annex II.1, Auditing/Inspection"
+    quote: >-
+      To define the frequency and scope of audits, both internal and external, taking into account
+      factors such as:
+    class: U
+
+  # --- ICH Q7 (EU GMP Part II; FDA guidance): manufacturers of active substances
+  - id: Q7-2.40
+    source: ICH-Q7
+    locator: "2.40"
+    quote: >-
+      In order to verify compliance with the principles of GMP for APIs, regular internal audits should
+      be performed in accordance with an approved schedule.
+    class: U
+    applies_when: {eq: [rules.api, true]}
+  - id: Q7-2.41
+    source: ICH-Q7
+    locator: "2.41"
+    quote: >-
+      Audit findings and corrective actions should be documented and brought to the attention of
+      responsible management of the firm. Agreed corrective actions should be completed in a timely and
+      effective manner.
+    class: U
+    applies_when: {eq: [rules.api, true]}
+
+  # --- EU GMP Chapter 1 and Annex 16 (EU and GB): self-inspection within the quality system
+  - id: EU-CH1-1.4-xvii
+    source: EU-GMP-CH1
+    locator: "1.4 (xvii)"
+    quote: >-
+      There is a process for self-inspection and/or quality audit, which regularly appraises the
+      effectiveness and applicability of the Pharmaceutical Quality System.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.part1, true]}]}
+  - id: EU-CH1-1.11
+    source: EU-GMP-CH1
+    locator: "1.11"
+    quote: >-
+      There should be management procedures for the ongoing management and review of these actions and
+      the effectiveness of these procedures verified during self-inspection.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.part1, true]}, {eq: [rules.pqr, true]}]}
+  - id: EU-ANX16-1.7.19
+    source: EU-GMP-ANX16
+    locator: "1.7 and 1.7.19 (the QP ensures)"
+    quote: The self-inspection programme is active and current.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.qp_certification, true]}]}
+
+  # --- EU GMP Part IV (EU and GB): manufacturers of ATMPs
+  - id: ATMP-1.25
+    source: EU-GMP-ATMP
+    locator: "1.25"
+    quote: >-
+      The manufacturer should conduct self-inspections as part of the pharmaceutical quality system in
+      order to monitor the implementation and respect of good manufacturing practice and to propose any
+      necessary corrective measures and/or preventive actions.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.atmp, true]}]}
+  - id: ATMP-1.25-records
+    source: EU-GMP-ATMP
+    locator: "1.25"
+    quote: Records should be maintained of such self-inspections and any corrective actions subsequently taken.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.atmp, true]}]}
+
+  # --- MHRA GXP data integrity guidance (GB)
+  - id: MHRA-DI-3.5
+    source: MHRA-GXP-DI
+    locator: "3.5"
+    quote: >-
+      Systems should maintain appropriate levels of control whilst wider data governance measures should
+      ensure that periodic audits can detect opportunities for data integrity failures within the
+      organisation's systems.
+    class: R
+    applies_when: {includes: [answers.markets, GB]}
+
+  # --- EU GMP Chapter 9 (EU and GB)
+  - id: EU-CH9-principle
+    source: EU-GMP-CH9
+    locator: "Principle"
+    quote: >-
+      Self inspections should be conducted in order to monitor the implementation and compliance with
+      Good Manufacturing Practice principles and to propose necessary corrective measures.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.part1, true]}]}
+  - id: EU-CH9-9.1
+    source: EU-GMP-CH9
+    locator: "9.1"
+    quote: >-
+      Personnel matters, premises, equipment, documentation, production, quality control, distribution of
+      the medicinal products, arrangements for dealing with complaints and recalls, and self inspection,
+      should be examined at intervals following a pre-arranged programme in order to verify their
+      conformity with the principles of Quality Assurance.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.part1, true]}]}
+  - id: EU-CH9-9.2
+    source: EU-GMP-CH9
+    locator: "9.2"
+    quote: >-
+      Self inspections should be conducted in an independent and detailed way by designated competent
+      person(s) from the company.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.part1, true]}]}
+  - id: EU-CH9-9.2-external
+    source: EU-GMP-CH9
+    locator: "9.2"
+    quote: Independent audits by external experts may also be useful.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.part1, true]}]}
+  - id: EU-CH9-9.3
+    source: EU-GMP-CH9
+    locator: "9.3"
+    quote: >-
+      All self inspections should be recorded. Reports should contain all the observations made during
+      the inspections and, where applicable, proposals for corrective measures.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.part1, true]}]}
+  - id: EU-CH9-9.3-actions
+    source: EU-GMP-CH9
+    locator: "9.3"
+    quote: Statements on the actions subsequently taken should also be recorded.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.part1, true]}]}
+
+  # --- EU GDP guidelines, Chapters 2 and 8 (EU and GB, wholesale distribution)
+  - id: EU-GDP-2.2-viii
+    source: EU-GDP
+    locator: "2.2 (viii), responsibilities of the Responsible Person"
+    quote: >-
+      ensuring that self-inspections are performed at appropriate regular intervals following a
+      prearranged programme and necessary corrective measures are put in place;
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.gdp, true]}]}
+  - id: EU-GDP-8.1
+    source: EU-GDP
+    locator: "8.1"
+    quote: >-
+      Self-inspections should be conducted in order to monitor implementation and compliance with GDP
+      principles and to propose necessary corrective measures.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.gdp, true]}]}
+  - id: EU-GDP-8.2-programme
+    source: EU-GDP
+    locator: "8.2"
+    quote: >-
+      A self-inspection programme should be implemented covering all aspects of GDP and compliance with
+      the regulations, guidelines and procedures within a defined time frame.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.gdp, true]}]}
+  - id: EU-GDP-8.2-impartial
+    source: EU-GDP
+    locator: "8.2"
+    quote: >-
+      Self-inspections should be conducted in an impartial and detailed way by designated competent
+      company personnel.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.gdp, true]}]}
+  - id: EU-GDP-8.2-external
+    source: EU-GDP
+    locator: "8.2"
+    quote: >-
+      Audits by independent external experts may also be useful but may not be used as a substitute for
+      self-inspection.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.gdp, true]}]}
+  - id: EU-GDP-8.2-report
+    source: EU-GDP
+    locator: "8.2"
+    quote: >-
+      All self-inspections should be recorded. Reports should contain all the observations made during
+      the inspection. A copy of the report should be provided to the management and other relevant
+      persons.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.gdp, true]}]}
+  - id: EU-GDP-8.2-capa
+    source: EU-GDP
+    locator: "8.2"
+    quote: >-
+      In the event that irregularities and/or deficiencies are observed, their cause should be determined
+      and the corrective and preventive actions (CAPA) should be documented and followed up.
+    class: R
+    applies_when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [rules.gdp, true]}]}

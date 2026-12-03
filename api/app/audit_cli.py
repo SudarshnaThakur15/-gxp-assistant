@@ -37,7 +37,7 @@ def cmd_append(count: int) -> None:
             question = SAMPLE_QUESTIONS[i % len(SAMPLE_QUESTIONS)]
             entry = append_event(
                 conn,
-                actor="qa-analyst-a",
+                actor="consultant-halcyra",
                 event_type="demo.query",
                 payload={"question": question, "outcome": "released", "tier": "T1"},
             )

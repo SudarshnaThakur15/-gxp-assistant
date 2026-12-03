@@ -21,7 +21,8 @@ from psycopg.rows import dict_row
 from app.corpus import DOC_REF
 from app.embedding import embed_query, to_pgvector
 
-TOP_K = 5             # chunks returned to the answer step (kept small: free-tier LLM token limits)
+TOP_K = 8             # chunks returned to the answer step (small for free-tier LLM token limits; raised from 5
+                      # when the library grew to ~840 chunks: at 5 the right passage often lost its place)
 CANDIDATES = 30       # per search arm, before fusion
 MAX_PER_DOC = 2
 MAX_NAMED_CHUNKS = 10  # bound for documents named in the question (token budget)
@@ -110,10 +111,17 @@ vec AS (
     SELECT id, row_number() OVER (ORDER BY embedding <=> %(qv)s::vector) AS r
       FROM allowed ORDER BY embedding <=> %(qv)s::vector LIMIT %(n)s
 ),
-kw AS (
-    SELECT id, row_number() OVER (ORDER BY ts_rank_cd(tsv, q) DESC) AS r
-      FROM allowed, websearch_to_tsquery('english', %(kq)s) q
-     WHERE tsv @@ q ORDER BY ts_rank_cd(tsv, q) DESC LIMIT %(n)s
+terms AS (  -- the question's word stems, each weighted by how rare it is among the allowed passages
+    SELECT t.l, ln(1 + (SELECT count(*) FROM allowed)::float8 / count(a.id)) AS w
+      FROM unnest(tsvector_to_array(to_tsvector('english', %(question)s))) t(l)
+      JOIN allowed a ON a.tsv @@ to_tsquery('simple', quote_literal(t.l))
+     GROUP BY t.l
+),
+kw AS (  -- rare words count for more than common ones ("day rate" over "GMP audit"); ties by density
+    SELECT a.id, row_number() OVER (ORDER BY sum(t.w) DESC, ts_rank_cd(a.tsv, q) DESC) AS r
+      FROM allowed a JOIN terms t ON a.tsv @@ to_tsquery('simple', quote_literal(t.l)),
+           websearch_to_tsquery('english', %(kq)s) q
+     GROUP BY a.id, a.tsv, q ORDER BY sum(t.w) DESC, ts_rank_cd(a.tsv, q) DESC LIMIT %(n)s
 ),
 fused AS (
     SELECT coalesce(vec.id, kw.id) AS id,
@@ -190,7 +198,7 @@ def retrieve(conn: psycopg.Connection, persona: str, question: str, others: int 
     t1 = time.perf_counter()
     codes = DOC_REF.findall(question.upper())
     with conn.cursor(row_factory=dict_row) as cur:
-        rows = cur.execute(SQL, {"persona": persona, "qv": qv, "kq": keyword_query(question),
+        rows = cur.execute(SQL, {"persona": persona, "qv": qv, "kq": keyword_query(question), "question": question,
                                  "n": CANDIDATES, "rrf": RRF_K, "cap": MAX_PER_DOC, "codes": codes}).fetchall()
     t2 = time.perf_counter()
 

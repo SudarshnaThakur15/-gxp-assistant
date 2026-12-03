@@ -1,0 +1,24 @@
+# Decision tables for reference and retention samples (LB-05).
+
+tables:
+  - id: D-RS.maker
+    hit_policy: first
+    rules:
+      - when: {includes_any: [answers.org_types, [manufacturer, contract_manufacturer]]}
+        then: {set: {maker: true}}
+        basis: A manufacturer keeps samples of its starting materials as well as of its finished batches
+      - when: {}
+        then: {set: {maker: false}}
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-CH6]}
+        basis: EU GMP 6.14
+      - when: {includes: [answers.markets, EU]}
+        then: {cite: [EU-GMP-ANX19]}
+        basis: EU GMP Annex 19 (revised 2026)
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211]}
+        basis: 21 CFR 211.170

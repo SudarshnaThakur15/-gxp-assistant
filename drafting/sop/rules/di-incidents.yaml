@@ -1,0 +1,18 @@
+# Decision tables for data integrity incidents (EV-12). Hit policy and outputs as in qrm.yaml.
+
+tables:
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {cite: [ICH-Q10]}
+        basis: ICH Q10 3.2.2 (CAPA from investigations)
+      - when: {includes_any: [answers.markets, [EU, GB]]}
+        then: {cite: [EU-GMP-ANX11]}
+        basis: EU GMP Annex 11, 13 (incident management)
+      - when: {includes: [answers.markets, GB]}
+        then: {cite: [MHRA-GXP-DI]}
+        basis: MHRA GXP data integrity guidance 3.9 and 6.5
+      - when: {includes: [answers.markets, US]}
+        then: {cite: [US-CFR-211, US-CFR-11, FDA-DI-QA]}
+        basis: 21 CFR 211.192 and 11.10(j); FDA data integrity guidance Q18

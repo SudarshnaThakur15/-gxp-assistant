@@ -1,0 +1,171 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "PE-03.hygiene",
+ "version": "0.1.0",
+ "sop_type": "PE-03",
+ "title": "Hygiene, gowning and health",
+ "note": "The task archetype (T): medical examination at recruitment, hygiene and gowning training, daily health check and gowning at entry, exclusion and return to work.",
+ "lanes": [
+  {
+   "id": "person",
+   "role": "R-DOER",
+   "duties": "Reports illness, gowns and follows the hygiene rules.",
+   "basis": [
+    "CH2-2.17",
+    "CFR-211.28"
+   ]
+  },
+  {
+   "id": "area",
+   "role": "R-AREA",
+   "duties": "Checks fitness for work, excludes people who are unwell and authorises entry.",
+   "basis": [
+    "CFR-211.28d",
+    "CFR-211.28c"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "start",
+   "title": "Before starting work"
+  },
+  {
+   "id": "daily",
+   "title": "Each day"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "hy.start",
+   "kind": "start",
+   "label": "New starter",
+   "lane": "area",
+   "phase": "start",
+   "text": "A person is to start work in a production or control area",
+   "basis": [
+    "CH2-2.16"
+   ]
+  },
+  {
+   "id": "hy.medical",
+   "kind": "task",
+   "label": "Medical and training",
+   "lane": "area",
+   "phase": "start",
+   "text": "Arrange the medical examination and the hygiene and gowning training, and authorise entry once both are complete ({{sop:PE-01}}).",
+   "records": [
+    "Medical clearance",
+    "Training record"
+   ],
+   "basis": [
+    "CH2-2.16",
+    "CH2-2.15",
+    "CFR-211.28c",
+    "ANX1-7.4"
+   ]
+  },
+  {
+   "id": "hy.health",
+   "kind": "decision",
+   "label": "Fit to work?",
+   "lane": "person",
+   "phase": "daily",
+   "text": "Before entering, report any illness, infection or open wound to your supervisor.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Fit"
+    },
+    {
+     "id": "no",
+     "label": "Unwell"
+    }
+   ],
+   "basis": [
+    "CH2-2.17",
+    "CFR-211.28d"
+   ]
+  },
+  {
+   "id": "hy.exclude",
+   "kind": "task",
+   "label": "Exclude from product contact",
+   "lane": "area",
+   "phase": "daily",
+   "text": "Keep the person away from direct product contact until a competent person clears their return, and record it.",
+   "records": [
+    "Exclusion record"
+   ],
+   "basis": [
+    "CFR-211.28d",
+    "CH2-2.17"
+   ]
+  },
+  {
+   "id": "hy.gown",
+   "kind": "task",
+   "label": "Gown and enter",
+   "lane": "person",
+   "phase": "daily",
+   "text": "Wash your hands, put on the clothing set for the area in the set order, and follow the hygiene rules while inside.",
+   "basis": [
+    "CH2-2.18-19",
+    "CH2-2.20-21",
+    "CFR-211.28"
+   ]
+  },
+  {
+   "id": "hy.end",
+   "kind": "end",
+   "label": "Working safely",
+   "lane": "person",
+   "phase": "daily",
+   "text": "The person works without risk of contaminating products",
+   "basis": [
+    "CH2-2.15"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "hy.start",
+   "to": "hy.medical",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "hy.medical",
+   "to": "hy.health",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "hy.health",
+   "to": "hy.gown",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e04",
+   "from": "hy.health",
+   "to": "hy.exclude",
+   "kind": "outcome",
+   "outcome": "no"
+  },
+  {
+   "id": "e05",
+   "from": "hy.exclude",
+   "to": "hy.end",
+   "kind": "sequence"
+  },
+  {
+   "id": "e06",
+   "from": "hy.gown",
+   "to": "hy.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

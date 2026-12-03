@@ -1,0 +1,97 @@
+# Requirements for aseptic process simulation and sterile operations (PR-04). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+# FDA's guidance on sterile drug products produced by aseptic processing (2004) is not in the corpus.
+
+requirements:
+- id: ANX1-9.32
+  source: EU-GMP-ANX1
+  locator: "9.32"
+  quote: >-
+    Periodic verification of the effectiveness of the controls in place for aseptic processing should include
+    an APS using a sterile nutrient media and/or surrogate in place of the product.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - eq:
+      - answers.sterile
+      - true
+- id: ANX1-9.38
+  source: EU-GMP-ANX1
+  locator: "9.38"
+  quote: >-
+    APS should be performed as part of the initial validation, with at least three consecutive satisfactory
+    simulation tests that cover all working shifts that the aseptic process may occur in
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - eq:
+      - answers.sterile
+      - true
+- id: ANX1-9.38-freq
+  source: EU-GMP-ANX1
+  locator: "9.38"
+  quote: >-
+    Normally, APS (periodic revalidation) should be repeated twice a year (approximately every six months)
+    for each aseptic process, each filling line and each shift. Each operator should participate in at least
+    one successful APS annually.
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - eq:
+      - answers.sterile
+      - true
+- id: ANX1-9.46
+  source: EU-GMP-ANX1
+  locator: "9.46"
+  quote: The target should be zero growth. Any contaminated unit should result in a failed APS
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - eq:
+      - answers.sterile
+      - true
+- id: ANX1-9.47
+  source: EU-GMP-ANX1
+  locator: "9.47"
+  quote: >-
+    All APS runs should be fully documented and include a reconciliation of units processed (e.g. units filled,
+    incubated and not incubated).
+  class: R
+  applies_when:
+    all:
+    - includes_any:
+      - answers.markets
+      - - EU
+        - GB
+    - eq:
+      - answers.sterile
+      - true
+- id: CFR-211.113b
+  source: US-CFR-211
+  locator: 211.113(b)
+  quote: Such procedures shall include validation of all aseptic and sterilization processes.
+  class: R
+  applies_when:
+    all:
+    - includes:
+      - answers.markets
+      - US
+    - eq:
+      - answers.sterile
+      - true

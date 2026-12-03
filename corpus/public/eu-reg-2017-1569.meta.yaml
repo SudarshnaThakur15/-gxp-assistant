@@ -1,0 +1,17 @@
+code: EU-REG-2017-1569
+title: "Commission Delegated Regulation (EU) 2017/1569: principles of and guidelines for good manufacturing practice for investigational medicinal products for human use"
+version: "OJ L 238, 16 September 2017"
+status: effective
+doc_type: regulation
+effective_date: 2022-01-31  # applies from the date Regulation (EU) No 536/2014 applies
+review_date: null
+owner: European Commission
+tenant: public
+client: null
+confidentiality: public
+# Replaced Annex 13 in the EU and Northern Ireland; Great Britain still applies Annex 13 (see eu-gmp-annex-13.meta.yaml).
+regulatory_status: in_force
+jurisdiction: [EU, NI]
+required_qualifier: "Regulation (EU) 2017/1569 applies in the EU and Northern Ireland. In Great Britain, GMP for investigational medicinal products follows Annex 13 (2010)."
+source_url: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32017R1569
+retrieved: 2026-11-30

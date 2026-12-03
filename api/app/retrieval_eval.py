@@ -11,6 +11,7 @@ import yaml
 
 from app.corpus import REPO_ROOT
 from app.db import connect
+from app.references import Library
 from app.retrieval import retrieve
 
 
@@ -24,7 +25,8 @@ def main() -> None:
     hit_needed = hit_got = leaks = 0
     with connect() as conn:
         for q in questions:
-            r = retrieve(conn, q["persona"], q["question"])
+            # as the pipeline searches: with document references resolved and spelling corrected
+            r = retrieve(conn, q["persona"], Library.load(conn, q["persona"]).read(q["question"]).search_text)
             got = {(h.code, h.version) for h in r.hits}
             missing = [c for c, v in map(doc_key, q.get("must_cite", [])) if (c, v) not in got]
             leaked = [f"{c} v{v}" if v else c for c, v in map(doc_key, q.get("must_not_cite", []))

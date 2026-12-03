@@ -1,0 +1,68 @@
+# Requirements for management review (QS-02). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+  - id: Q10-2.6a
+    source: ICH-Q10
+    locator: "2.6 (a)"
+    quote: >-
+      Senior management should be responsible for pharmaceutical quality system governance through
+      management review to ensure its continuing suitability and effectiveness.
+    class: U
+  - id: Q10-2.6b
+    source: ICH-Q10
+    locator: "2.6 (b)"
+    quote: >-
+      Management should assess the conclusions of periodic reviews of process performance and product
+      quality and of the pharmaceutical quality system
+    class: U
+  - id: Q10-4.1
+    source: ICH-Q10
+    locator: "4.1"
+    quote: Management should have a formal process for reviewing the pharmaceutical quality system on a periodic basis.
+    class: U
+  - id: Q10-4.1-indicators
+    source: ICH-Q10
+    locator: "4.1 (b)"
+    quote: Complaint, deviation, CAPA and change management processes;
+    class: U
+  - id: Q10-4.2
+    source: ICH-Q10
+    locator: "4.2 (a)"
+    quote: Emerging regulations, guidance and quality issues that can impact the Pharmaceutical Quality System;
+    class: U
+  - id: Q10-4.3-resources
+    source: ICH-Q10
+    locator: "4.3 (f)"
+    quote: Allocation or reallocation of resources and/or personnel training;
+    class: U
+  - id: Q10-4.3-communicate
+    source: ICH-Q10
+    locator: "4.3 (h)"
+    quote: >-
+      Documentation and timely and effective communication of the results of the management review and
+      actions, including escalation of appropriate issues to senior management.
+    class: U
+  - id: Q10-3.2.4-followup
+    source: ICH-Q10
+    locator: "3.2.4 (a)(3)"
+    quote: Any follow-up actions from previous management reviews.
+    class: U
+  - id: EU-CH1-1.5
+    source: EU-GMP-CH1
+    locator: "1.5"
+    quote: >-
+      Senior management has the ultimate responsibility to ensure an effective Pharmaceutical Quality
+      System is in place, adequately resourced and that roles, responsibilities, and authorities are
+      defined, communicated and implemented throughout the organisation.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH1-1.6
+    source: EU-GMP-CH1
+    locator: "1.6"
+    quote: >-
+      There should be periodic management review, with the involvement of senior management, of the
+      operation of the Pharmaceutical Quality System to identify opportunities for continual improvement
+      of products, processes and the system itself.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}

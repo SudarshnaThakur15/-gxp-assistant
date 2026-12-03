@@ -1,0 +1,87 @@
+# Requirements for organisation, job descriptions, deputies, delegation and signature lists (PE-02).
+# One quote each, word for word from the source (pack_check verifies every quote against the corpus
+# copy). `class`: U universal, R regime-specific.
+
+requirements:
+  # --- EU GMP Chapters 2 and 4 (EU and GB)
+  - id: EU-CH2-principle
+    source: EU-GMP-CH2
+    locator: "Principle"
+    quote: Individual responsibilities should be clearly understood by the individuals and recorded.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH2-2.1-resources
+    source: EU-GMP-CH2
+    locator: "2.1"
+    quote: >-
+      Senior management should determine and provide adequate and appropriate resources (human, financial,
+      materials, facilities and equipment) to implement and maintain the quality management system and
+      continually improve its effectiveness.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH2-2.1-load
+    source: EU-GMP-CH2
+    locator: "2.1"
+    quote: The responsibilities placed on any one individual should not be so extensive as to present any risk to quality.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH2-2.2
+    source: EU-GMP-CH2
+    locator: "2.2"
+    quote: >-
+      The manufacturer must have an organisation chart in which the relationships between the heads of
+      Production, Quality Control and where applicable Head of Quality Assurance or Quality Unit referred
+      to in point 2.5 and the position of the Qualified Person(s) are clearly shown in the managerial
+      hierarchy.
+    class: R
+    applies_when: {eq: [rules.site_eu, true]}
+  - id: EU-CH2-2.3-jd
+    source: EU-GMP-CH2
+    locator: "2.3"
+    quote: >-
+      People in responsible positions should have specific duties recorded in written job descriptions and
+      adequate authority to carry out their responsibilities.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH2-2.3-deputies
+    source: EU-GMP-CH2
+    locator: "2.3"
+    quote: Their duties may be delegated to designated deputies of a satisfactory qualification level.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH2-2.3-gaps
+    source: EU-GMP-CH2
+    locator: "2.3"
+    quote: >-
+      There should be no gaps or unexplained overlaps in the responsibilities of those personnel concerned
+      with the application of Good Manufacturing Practice.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH4-4.29-signatures
+    source: EU-GMP-CH4
+    locator: "4.29"
+    quote: >-
+      Personnel matters including signature lists, training in GMP and technical matters, clothing and
+      hygiene and verification of the effectiveness of training.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+
+  # --- 21 CFR 211.25 (US)
+  - id: CFR-211.25b
+    source: US-CFR-211
+    locator: "211.25(b)"
+    quote: >-
+      Each person responsible for supervising the manufacture, processing, packing, or holding of a drug
+      product shall have the education, training, and experience, or any combination thereof, to perform
+      assigned functions in such a manner as to provide assurance that the drug product has the safety,
+      identity, strength, quality, and purity that it purports or is represented to possess.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.25c
+    source: US-CFR-211
+    locator: "211.25(c)"
+    quote: >-
+      There shall be an adequate number of qualified personnel to perform and supervise the manufacture,
+      processing, packing, or holding of each drug product.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

@@ -1,0 +1,15 @@
+code: MHRA-GXP-DI
+title: "MHRA GXP Data Integrity Guidance and Definitions, Revision 1"
+version: "2018"
+status: effective
+doc_type: guideline
+effective_date: 2018-03-09  # Revision 1, March 2018
+review_date: null
+owner: MHRA
+tenant: public
+client: null
+confidentiality: public
+regulatory_status: in_force
+jurisdiction: GB
+source_url: https://assets.publishing.service.gov.uk/media/5aa2b9ede5274a3e391e37f3/MHRA_GxP_data_integrity_guide_March_edited_Final.pdf
+retrieved: 2026-11-27

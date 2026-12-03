@@ -1,0 +1,142 @@
+# Organisation profiles for SOP drafting (questionnaire layers L1-L4), keyed by the client ids in
+# clients.yaml.
+#
+# Synthetic: written for this demo to match the fictional clients in clients.yaml and the demo
+# library. Titles, systems and SOP codes are invented. In use, the client confirms its profile and
+# every SOP draft records the values it used and who gave them.
+
+notice: Fictional organisation profiles, written for this demo.
+
+profiles:
+  halcyra:                      # Bluefield Therapeutics, Inc.: clinical-stage gene therapy sponsor
+    org_types: [virtual_sponsor]
+    markets: [US, GB]           # US company; trial BLF-201-102 runs at UK sites
+    sterile: false              # manufactures nothing itself; its contract manufacturers do
+    computerised_systems: true
+    qp_certification: false     # the investigational product is QP-certified by the importer, not by Bluefield
+    sites: Bluefield's head office in Boston, Massachusetts, and its oversight of contract manufacturers and clinical supply
+    owner_department: Quality Assurance
+    review_interval: 2
+    systems:
+      qrm: the quality risk log in Bluefield's electronic quality management system
+      deviation: the deviation module of Bluefield's electronic quality management system
+      capa: the CAPA module of Bluefield's electronic quality management system
+      change: the change control module of Bluefield's electronic quality management system
+      documents: the document management module of Bluefield's electronic quality management system
+      training: Bluefield's learning management system
+      complaints: the complaints module of Bluefield's electronic quality management system
+      distribution: the clinical supply distribution records kept by Bluefield's clinical supply vendor
+      regulatory_reports: the regulatory correspondence log kept by Regulatory Affairs
+      management_review: the Quality Council folder in Bluefield's document management system
+      approved_suppliers: the approved vendor list in Bluefield's electronic quality management system
+      archive: Bluefield's document management system and its contracted off-site paper archive
+    roles:
+      R-INIT: Process owner
+      R-DM: Director of Quality Assurance
+      R-QRMLEAD: QA Manager
+      R-QRMTEAM: Risk assessment team (QA, CMC and Clinical Supply)
+      R-QA: Quality Assurance
+      R-AREA: Function lead (CMC or Clinical Supply)
+      R-INV: Investigation lead
+      R-CAPAOWNER: CAPA owner (named in each CAPA)
+      R-CHGOWNER: Change owner (named in each change)
+      R-ASSESSOR: Subject matter experts (CMC, Clinical Supply, QA)
+      R-RA: Regulatory Affairs
+      R-CCB: Change Review Board
+      R-AUTHOR: Document author
+      R-REVIEWER: Document reviewers
+      R-DOCCTRL: QA Document Control
+      R-DOER: Person carrying out the activity
+      R-VERIFIER: Second checker
+      R-TRAINER: Approved trainer
+      R-MGMT: Executive leadership team
+      R-DIOWNER: Director of Quality Assurance
+      R-SYSOWNER: System owner
+      R-CMPHANDLER: Medical Information and QA
+      R-RECALL: Recall team (Head of QA, Clinical Supply, Clinical Operations)
+      R-DIST: Clinical supply vendor
+      R-AUDITOR: QA auditor
+      R-OUTOWNER: CMC or Clinical Supply lead
+      R-PURCH: Procurement
+      R-ARCHIVIST: QA Records Coordinator
+      R-QC: CMC (oversight of contract laboratories)
+      R-PROD: CMC (oversight of contract manufacturers)
+      R-ENG: CMC (oversight of contract manufacturers)
+      R-VAL: CMC (oversight of contract manufacturers)
+      R-RP: Responsible Person (of the distributor used)
+    sop_index:
+      DC-01: BLF-QA-SOP-001 Document Control
+      QS-03: BLF-QA-SOP-004 Quality Risk Management
+      EV-01: BLF-QA-SOP-005 Deviation Management
+      EV-04: BLF-QA-SOP-006 Change Control
+      EV-03: BLF-QA-SOP-007 Corrective and Preventive Action
+      PE-01: BLF-QA-SOP-010 Training
+
+  ferrowmoor:                   # Kingsley Pharma Services Ltd: UK sterile contract manufacturer
+    org_types: [contract_manufacturer]
+    markets: [GB, US]           # aseptic filling; one product is supplied to the US market
+    sterile: true
+    products: [medicinal]       # sterile medicinal products; no active substances or ATMPs
+    computerised_systems: true
+    qp_certification: true
+    sites: Kingsley's aseptic filling site in the United Kingdom
+    owner_department: Quality
+    review_interval: 3
+    systems:
+      qrm: the risk management module of Kingsley's eQMS
+      deviation: the deviation module of Kingsley's eQMS
+      capa: the CAPA module of Kingsley's eQMS
+      change: the change control module of Kingsley's eQMS
+      documents: the document management module of Kingsley's eQMS
+      training: the training module of Kingsley's eQMS
+      complaints: the complaints module of Kingsley's eQMS
+      distribution: the dispatch records in Kingsley's ERP system
+      regulatory_reports: the regulatory reporting log in Kingsley's eQMS
+      management_review: the management review records in Kingsley's eQMS
+      approved_suppliers: the approved supplier list in Kingsley's ERP system
+      archive: the QA archive room and the archive module of Kingsley's eQMS
+      qp_register: the QP certification register in Kingsley's eQMS
+    roles:
+      R-INIT: Process owner
+      R-DM: Head of Quality
+      R-QRMLEAD: QA Risk Lead
+      R-QRMTEAM: Cross-functional risk team (Production, Engineering, QC, Microbiology, QA)
+      R-QA: Quality Assurance
+      R-AREA: Area manager
+      R-INV: Investigator
+      R-QP: Qualified Person
+      R-CAPAOWNER: CAPA owner
+      R-CHGOWNER: Change owner
+      R-ASSESSOR: Impact assessors (Production, Engineering, QC, Validation, QA)
+      R-RA: Regulatory Affairs
+      R-CCB: Change Control Board
+      R-AUTHOR: Document author
+      R-REVIEWER: Document reviewers
+      R-DOCCTRL: Document Control
+      R-DOER: Operator or analyst
+      R-VERIFIER: Verifier
+      R-TRAINER: Approved trainer
+      R-MGMT: Site leadership team
+      R-DIOWNER: Data Integrity Lead
+      R-SYSOWNER: Process or system owner
+      R-CMPHANDLER: QA Complaints Coordinator
+      R-RECALL: Recall team (Head of Quality, QP, Supply Chain)
+      R-DIST: Warehouse and dispatch
+      R-AUDITOR: Self-inspection auditor
+      R-OUTOWNER: Business owner
+      R-PURCH: Purchasing
+      R-ARCHIVIST: QA Archivist
+      R-PROD: Production
+      R-QC: Quality Control
+      R-ENG: Engineering
+      R-VAL: Validation
+      R-RP: Responsible Person
+    sop_index:
+      DC-01: KPS-QA-001 Document Control
+      QS-03: KPS-QA-011 Quality Risk Management
+      FE-01: KPS-VAL-001 Validation Master Plan
+      EV-01: KPS-QA-015 Deviation Management
+      PE-01: KPS-QA-005 Training
+      EV-04: KPS-QA-020 Change Control
+      RL-01: KPS-QA-030 Batch Record Review and Release
+      # CAPA procedure not yet in the index: the draft lists it as a gap

@@ -1,0 +1,39 @@
+# Requirements for artwork change (PK-02). One quote each, word for word from the source
+# (pack_check verifies every quote against the corpus copy). `class`: U universal, R regime-specific.
+
+requirements:
+- id: DIR-61-3
+  source: EU-DIR-2001-83
+  locator: Article 61(3)
+  quote: >-
+    All proposed changes to an aspect of the labelling or the package leaflet covered by this Title and not
+    connected with the summary of product characteristics shall be submitted to the authorities competent for
+    authorizing marketing.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - EU
+- id: CH5-5.48-art
+  source: EU-GMP-CH5
+  locator: "5.48"
+  quote: >-
+    Outdated or obsolete primary packaging material or printed packaging material should be destroyed and this
+    disposal recorded.
+  class: R
+  applies_when:
+    includes_any:
+    - answers.markets
+    - - EU
+      - GB
+- id: CFR-211.125b-art
+  source: US-CFR-211
+  locator: 211.125(b)
+  quote: >-
+    Labeling materials issued for a batch shall be carefully examined for identity and conformity to the labeling
+    specified in the master or batch production records.
+  class: R
+  applies_when:
+    includes:
+    - answers.markets
+    - US

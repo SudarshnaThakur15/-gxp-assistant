@@ -1,0 +1,27 @@
+{
+  "schema": "gxp.procedure/v1", "id": "FE-05.premises", "version": "0.1.0", "sop_type": "FE-05",
+  "title": "Premises cleaning, sanitation and pest control",
+  "note": "The periodic programme archetype (P): clean areas to schedule, inspect pest control devices, act on findings, review the trend.",
+  "lanes": [
+    {"id": "area", "role": "R-AREA", "duties": "Has each area cleaned to its schedule and records it.", "basis": ["CFR-211.56b"]},
+    {"id": "qa", "role": "R-QA", "duties": "Oversees the pest control programme, reviews its findings and trend, and acts on infestation.", "basis": ["GDP-3.2-pest", "CFR-211.56a"]}
+  ],
+  "phases": [{"id": "routine", "title": "Routine cleaning and inspection"}, {"id": "act", "title": "Findings"}],
+  "nodes": [
+    {"id": "p.start", "kind": "start", "label": "Cleaning or visit due", "lane": "area", "phase": "routine", "text": "A scheduled cleaning or a pest control visit falls due", "basis": ["CFR-211.56b"]},
+    {"id": "p.clean", "kind": "task", "label": "Clean and record", "lane": "area", "phase": "routine", "text": "Clean the area by its schedule with the approved agents and methods, and record the clean.", "records": ["Cleaning records"], "basis": ["CFR-211.56b", "CFR-211.56c", "GDP-3.2-clean"]},
+    {"id": "p.inspect", "kind": "decision", "label": "Pest activity?", "lane": "qa", "phase": "routine", "text": "Review the contractor's inspection of the pest control devices and decide whether there is pest activity.", "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "No"}], "records": ["Pest control visit report"], "basis": ["GDP-3.2-pest", "EU-CH4-4.29-pest"]},
+    {"id": "p.act", "kind": "task", "label": "Act on the finding", "lane": "qa", "phase": "act", "text": "Have the cause removed, assess any risk to materials and products as a deviation ({{sop:EV-01}}), and record the action.", "records": ["Action record"], "basis": ["CFR-211.56a", "P"]},
+    {"id": "p.trend", "kind": "task", "label": "Review the trend", "lane": "qa", "phase": "act", "text": "Review the trend of findings as set in {{ref:section.rules}}, and adjust the programme where needed.", "records": ["Trend review"], "basis": ["GDP-3.2-pest", "C"]},
+    {"id": "p.end", "kind": "end", "label": "Premises in control", "lane": "qa", "phase": "act", "text": "The premises are clean and free of pests", "basis": ["CFR-211.56a"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "p.start", "to": "p.clean", "kind": "sequence"},
+    {"id": "e02", "from": "p.clean", "to": "p.inspect", "kind": "sequence"},
+    {"id": "e03", "from": "p.inspect", "to": "p.act", "kind": "outcome", "outcome": "yes"},
+    {"id": "e04", "from": "p.inspect", "to": "p.trend", "kind": "outcome", "outcome": "no"},
+    {"id": "e05", "from": "p.act", "to": "p.trend", "kind": "sequence"},
+    {"id": "e06", "from": "p.trend", "to": "p.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

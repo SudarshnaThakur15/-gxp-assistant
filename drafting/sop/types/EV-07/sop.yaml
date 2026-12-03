@@ -1,0 +1,148 @@
+# Quality defects and recall SOP, including mock recall (taxonomy EV-07), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/recall.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: EV-07
+title: Quality defects and recall
+archetype: C
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client decides on and carries out a recall or another risk-reducing action for a defective
+  product: the recall team, the strategy, telling the authorities, retrieving stock, reconciliation and
+  the regular test of the arrangements.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, recall]
+rules: [recall]
+requirements: [recall]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} decides on, carries out and closes a recall or another
+          risk-reducing action when a product may be defective, so that patients are protected promptly.
+        basis: [EU-CH8-8.20, Q10-3.2.2-system]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}}. Any retrieval of a product from the distribution network
+          because of a quality defect, after it has been placed on the market, is handled as a recall.
+        basis: [EU-CH8-8.21]
+      - p: >-
+          As a contract manufacturer, {{client}} supports the recalls its contract givers decide on,
+          {{contract_support}}, and follows this procedure for its own part in them.
+        when: {includes: [answers.org_types, contract_manufacturer]}
+        basis: [C]
+      - p: >-
+          How quality defects are found and investigated is covered by {{sop:EV-06}}, and the reporting
+          of quality defects to the authorities by {{sop:EV-08}}.
+        basis: [P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: FDA, meaning: US Food and Drug Administration, when: {eq: [rules.us, true]}}
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QP, meaning: Qualified Person, when: {eq: [rules.qp_site, true]}}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: readiness
+    parent: general
+    title: Readiness at any time
+    blocks:
+      - p: >-
+          A recall can be started promptly, at any time of day. The recall team is reached through
+          {{recall_contacts}}.
+        basis: [EU-CH8-8.22]
+      - p: >-
+          The distribution records ({{distribution_system}}) are available to the recall team at any
+          time. They show every wholesaler and directly supplied customer, with addresses and contact
+          numbers inside and outside working hours, and the batches and quantities delivered, including
+          exports and medical samples.
+        basis: [EU-CH8-8.23]
+      - p: >-
+          For investigational products, every trial site and country of destination is identified, and
+          blinded products can be unblinded rapidly where a prompt recall needs it ({{sop:CT-02}}).
+        when: {eq: [rules.imp, true]}
+        basis: [EU-CH8-8.24-sites, EU-CH8-8.24-unblind]
+
+  - id: strategy
+    parent: general
+    title: The recall strategy
+    blocks:
+      - p: "The strategy for each recall states:"
+        basis: [EU-CH8-8.25, CFR-7.42b1]
+      - bullets:
+          - "the batches recalled"
+          - "how far into the distribution network the recall extends, set by the risk and agreed with the competent authorities"
+          - "whether a public warning is needed, which is only for urgent cases where other means are not enough"
+          - "how its effectiveness is checked with every consignee"
+          - "the effect on supply, where the product has no authorised alternative"
+        basis: [EU-CH8-8.25, EU-CH8-8.27-shortage, CFR-7.42b1, CFR-7.42b2, CFR-7.42b3]
+      - p: >-
+          Other risk-reducing actions, such as a caution to healthcare professionals about a batch, are
+          considered case by case and discussed with the competent authorities. A decision not to take
+          an action that would otherwise be required is agreed with the competent authority in advance.
+        basis: [EU-CH8-8.31, EU-CH8-8.27-agree]
+
+  - id: mock
+    parent: general
+    title: Testing the recall arrangements
+    blocks:
+      - p: >-
+          The recall arrangements are tested {{mock_recall}} by a mock recall, alternating between working
+          hours and outside them, to confirm they still work. Each test is documented and its findings
+          followed up ({{sop:EV-03}}).
+        basis: [EU-CH8-8.30, EU-CH8-8.30-hours]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Members of the recall team and their deputies are trained in this procedure and take part in mock recalls.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

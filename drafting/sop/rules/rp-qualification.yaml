@@ -1,0 +1,19 @@
+# Decision tables for responsible person duties and qualifying suppliers and customers (DS-01).
+
+tables:
+- id: D-01.references
+  hit_policy: collect
+  rules:
+  - when:
+      all:
+      - includes_any:
+        - answers.markets
+        - - EU
+          - GB
+      - includes:
+        - answers.org_types
+        - distributor
+    then:
+      cite:
+      - EU-GDP
+    basis: EU GDP 2.2, 5.2 and 5.3

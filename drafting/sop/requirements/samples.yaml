@@ -1,0 +1,94 @@
+# Requirements for reference and retention samples (LB-05). One quote each, word for word from the
+# source (pack_check verifies every quote against the corpus copy). `class`: R regime-specific.
+# The revised Annex 19 (2026) applies in the EU; the MHRA position on it for Great Britain is to be
+# confirmed, so a GB client's procedure rests here on EU GMP 6.14 and practice.
+
+requirements:
+  - id: EU-CH6-6.14
+    source: EU-GMP-CH6
+    locator: "6.14"
+    quote: Further guidance on reference and retention samples is given in Annex 19.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: ANX19-2.4
+    source: EU-GMP-ANX19
+    locator: "2.4"
+    quote: Records of traceability of samples should be maintained and be available for review by competent authorities.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: ANX19-3.1
+    source: EU-GMP-ANX19
+    locator: "3.1"
+    quote: >-
+      Reference and retention samples from each batch of finished product should be retained for at least
+      one year after the expiry date.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: ANX19-3.2
+    source: EU-GMP-ANX19
+    locator: "3.2"
+    quote: >-
+      samples of starting materials (other than solvents, gases or water used in the manufacturing process)
+      shall be retained for at least two years after the release of the finished product.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.maker, true]}]}
+  - id: ANX19-4.1
+    source: EU-GMP-ANX19
+    locator: "4.1"
+    quote: >-
+      The reference sample should be of sufficient size to permit the carrying out, on at least two
+      occasions, of the full analytical controls on the batch in accordance with the Marketing Authorisation
+      File which has been assessed and approved by the relevant Competent Authority / Authorities.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: ANX19-4.4
+    source: EU-GMP-ANX19
+    locator: "4.4"
+    quote: >-
+      It should be ensured that all necessary analytical materials and equipment are still available, or are
+      readily obtainable, in order to carry out all tests given in the specification until one year after
+      expiry of the last batch manufactured.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: ANX19-5.2
+    source: EU-GMP-ANX19
+    locator: "5.2"
+    quote: Storage conditions should be in accordance with the marketing authorisation (e.g. refrigerated storage where relevant).
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: ANX19-8.1
+    source: EU-GMP-ANX19
+    locator: "8.1"
+    quote: >-
+      retention samples should in all cases be located within the EEA. These should preferably be stored at
+      the site where the Qualified Person (QP) certifying the finished product batch is located.
+    class: R
+    applies_when: {includes: [answers.markets, EU]}
+  - id: CFR-211.170a
+    source: US-CFR-211
+    locator: "211.170(a)"
+    quote: >-
+      An appropriately identified reserve sample that is representative of each lot in each shipment of each
+      active ingredient shall be retained. The reserve sample consists of at least twice the quantity
+      necessary for all tests required to determine whether the active ingredient meets its established
+      specifications, except for sterility and pyrogen testing.
+    class: R
+    applies_when: {all: [{includes: [answers.markets, US]}, {eq: [rules.maker, true]}]}
+  - id: CFR-211.170b
+    source: US-CFR-211
+    locator: "211.170(b)"
+    quote: >-
+      An appropriately identified reserve sample that is representative of each lot or batch of drug product
+      shall be retained and stored under conditions consistent with product labeling. The reserve sample
+      shall be stored in the same immediate container-closure system in which the drug product is marketed or
+      in one that has essentially the same characteristics.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.170b1
+    source: US-CFR-211
+    locator: "211.170(b)(1)"
+    quote: >-
+      For a drug product other than those described in paragraphs (b) (2) and (3) of this section, the reserve
+      sample shall be retained for 1 year after the expiration date of the drug product.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

@@ -1,0 +1,54 @@
+{
+  "schema": "gxp.procedure/v1",
+  "id": "PE-04.consultants",
+  "version": "0.1.0",
+  "sop_type": "PE-04",
+  "title": "Use of consultants",
+  "note": "Governance (G) with a short sequence: define the subject, check the consultant's qualifications, agree the engagement, introduce the consultant to the relevant procedures, record.",
+  "lanes": [
+    {"id": "area", "role": "R-AREA",
+     "duties": "Defines the subject of the advice, proposes the consultant, agrees the engagement and introduces the consultant to the relevant procedures.",
+     "basis": ["P"]},
+    {"id": "qa", "role": "R-QA",
+     "duties": "Checks that the consultant is qualified for the subject and keeps the consultant records.",
+     "basis": ["EU-CH2-2.23", "CFR-211.34"]}
+  ],
+  "phases": [
+    {"id": "select", "title": "Selection"},
+    {"id": "engage", "title": "Engagement"}
+  ],
+  "nodes": [
+    {"id": "cn.start", "kind": "start", "label": "Advice needed", "lane": "area", "phase": "select",
+     "text": "Advice from a consultant is needed on a GMP matter", "basis": ["P"]},
+    {"id": "cn.propose", "kind": "task", "label": "Define the subject", "lane": "area", "phase": "select",
+     "text": "Define the subject and scope of the advice, and propose a consultant with their CV and evidence of their qualifications.",
+     "basis": ["EU-CH2-2.23", "CFR-211.34"]},
+    {"id": "cn.check", "kind": "decision", "label": "Qualified?", "lane": "qa", "phase": "select",
+     "text": "Check that the consultant's education, training and experience fit the subject, and record the decision.",
+     "outcomes": [{"id": "yes", "label": "Yes"}, {"id": "no", "label": "No"}],
+     "records": ["Qualification check"], "basis": ["EU-CH2-2.23", "CFR-211.34", "Q7-3.30"]},
+    {"id": "cn.no", "kind": "end", "label": "Not engaged", "lane": "qa", "phase": "select",
+     "text": "The consultant is not engaged for this subject", "basis": ["P"]},
+    {"id": "cn.agree", "kind": "task", "label": "Agree the engagement", "lane": "area", "phase": "engage",
+     "text": "Agree the engagement in writing: the subject, the scope, confidentiality and access to records. Where the consultant will carry out GMP work rather than advise, handle it as an outsourced activity ({{sop:AU-03}}).",
+     "records": ["Engagement agreement"], "basis": ["P"]},
+    {"id": "cn.induct", "kind": "task", "label": "Introduce the procedures", "lane": "area", "phase": "engage",
+     "text": "Introduce the consultant to the procedures that apply to the work, and record it ({{sop:PE-01}}).",
+     "records": ["Record of the introduction"], "basis": ["P"]},
+    {"id": "cn.record", "kind": "task", "label": "Record the consultant", "lane": "qa", "phase": "engage",
+     "text": "Record the consultant's name, address and qualifications and the type of service in {{consultant_register}}.",
+     "records": ["Consultant record"], "basis": ["EU-CH2-2.23-records", "CFR-211.34"]},
+    {"id": "cn.end", "kind": "end", "label": "Consultant engaged", "lane": "qa", "phase": "engage",
+     "text": "The consultant is engaged and recorded", "basis": ["P"]}
+  ],
+  "edges": [
+    {"id": "e01", "from": "cn.start", "to": "cn.propose", "kind": "sequence"},
+    {"id": "e02", "from": "cn.propose", "to": "cn.check", "kind": "sequence"},
+    {"id": "e03", "from": "cn.check", "to": "cn.agree", "kind": "outcome", "outcome": "yes"},
+    {"id": "e04", "from": "cn.check", "to": "cn.no", "kind": "outcome", "outcome": "no"},
+    {"id": "e05", "from": "cn.agree", "to": "cn.induct", "kind": "sequence"},
+    {"id": "e06", "from": "cn.induct", "to": "cn.record", "kind": "sequence"},
+    {"id": "e07", "from": "cn.record", "to": "cn.end", "kind": "sequence"}
+  ],
+  "routes": []
+}

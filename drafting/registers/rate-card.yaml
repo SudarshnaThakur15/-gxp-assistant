@@ -1,0 +1,33 @@
+# Rate card for statements of work.
+#
+# Synthetic: every role, code and number below was made up for this demo and is not PQP's cost base
+# or price list. The repo is public, so real rates must never be written here.
+#
+# Each role has a grade code, an internal cost per hour (what an hour costs PQP) and a client rate
+# per hour. A profile scales the client rates (a framework agreement is cheaper than the list
+# price); internal cost never changes with the profile. Effort is estimated in hours and shown to
+# clients in days of `hours_per_day`.
+
+currency: USD
+label: Illustrative rates for this demo, not PQP's cost base or price list.
+hours_per_day: 8
+minimum_margin: 0.35          # below this, a draft is flagged for commercial approval
+travel_per_onsite_day: 650    # budget for travel and subsistence per person-day on site, billed at cost
+max_discount: 0.2
+
+profiles:
+  standard: {label: Standard rates, multiplier: 1.0}
+  framework: {label: Framework agreement rates, multiplier: 0.9}
+
+roles:
+  PM2: {name: Project manager, discipline: Management, cost: 70, rate: 150}
+  C2: {name: Consultant, discipline: Consulting, cost: 85, rate: 190}
+  C3: {name: Senior consultant, discipline: Consulting, cost: 110, rate: 240}
+  C4: {name: Principal consultant, discipline: Consulting, cost: 145, rate: 310}
+  A2: {name: Auditor, discipline: Audit, cost: 95, rate: 210}
+  A3: {name: Lead auditor, discipline: Audit, cost: 120, rate: 260}
+  V3: {name: Computerised systems specialist, discipline: Specialist, cost: 115, rate: 250}
+  R3: {name: Regulatory specialist, discipline: Specialist, cost: 115, rate: 250}
+  Q4: {name: Qualified Person, discipline: Specialist, cost: 160, rate: 340}
+  W1: {name: Technical writer, discipline: Delivery, cost: 55, rate: 120}
+  T1: {name: Trainer, discipline: Delivery, cost: 70, rate: 160}

@@ -1,0 +1,55 @@
+# Questions for release and import certification of investigational products (RL-03): where QP
+# certification is recorded (L4), the procedures it hands over to (L3) and its own questions (L6).
+#
+# Defaults are labelled with their class of evidence and are NOT validated by a subject matter expert.
+
+questions:
+  - id: qp_register
+    layer: L4
+    group: Systems
+    text: Where does the QP record the certification of each batch?
+    type: text
+    profile: systems.qp_register
+    required: true
+    visible_when: {eq: [rules.qp_site, true]}
+
+  - id: trial_file
+    layer: L4
+    group: Systems
+    text: Where are the certification and the release of each batch recorded for the trial?
+    type: text
+    required: true
+    default: {value: the trial master file, class: C, mode: apply}
+
+  - id: sop_refs
+    layer: L3
+    group: Related procedures
+    text: Which of the client's procedures does this SOP hand work over to?
+    help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+    type: sop_refs
+    sop_types:
+      RL-02: QP certification and batch release
+      CT-01: Investigational product labelling, release, shipping, returns and destruction
+      CT-02: Emergency unblinding and recall of investigational products
+      CT-03: Sponsor oversight of GMP vendors
+      EV-04: Change control
+    profile: sop_index
+    required: false
+
+  - id: listed_imports
+    layer: L6
+    group: Imports
+    text: Are batches certified by a QP in the EU or EEA supplied to trial sites in Great Britain?
+    help: The MHRA then requires a UK MIA(IMP) holder's QP to verify that certification before supply.
+    type: bool
+    required: true
+    visible_when: {includes: [answers.markets, GB]}
+    default: {value: false, class: C, mode: apply}
+
+  - id: retention
+    layer: L6
+    group: Records
+    text: How long are certification and release records kept?
+    type: text
+    required: true
+    default: {value: "As set in the client's record retention procedure, and for at least as long as the trial master file.", class: C, mode: apply}

@@ -1,0 +1,132 @@
+# Organisation, job descriptions, deputies, delegation and signature lists SOP (taxonomy PE-02),
+# knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/organisation.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: PE-02
+title: Organisation, job descriptions and delegation
+archetype: G
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client defines who does what: the organisation chart, written job descriptions with authority
+  and deputies, written delegation, the signature list, and the check that no responsibility is missing,
+  duplicated or too heavy for one person.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, organisation]
+rules: [organisation]
+requirements: [organisation]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} defines and records who is responsible for what, so that
+          every GMP responsibility is held by a qualified person with the authority to carry it out.
+        basis: [EU-CH2-principle, EU-CH2-2.3-jd, CFR-211.25b]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}} and to every role whose work can affect product quality.
+          Senior management provides the people and other resources the quality system needs.
+        basis: [EU-CH2-2.1-resources, CFR-211.25c]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QP, meaning: Qualified Person, when: {eq: [rules.site_eu, true]}}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: chart
+    parent: general
+    title: Organisation chart
+    blocks:
+      - p: "The organisation chart is kept {{chart_kept}}, and updated whenever the organisation changes."
+        basis: [P]
+      - p: >-
+          It shows the reporting relationships of the heads of Production, Quality Control and Quality
+          Assurance, and the position of the QP, in the management hierarchy.
+        when: {eq: [rules.site_eu, true]}
+        basis: [EU-CH2-2.2]
+
+  - id: jobs
+    parent: general
+    title: Job descriptions
+    blocks:
+      - p: >-
+          Everyone in a responsible position has a written job description that records their duties, the
+          authority they hold, their deputy, and the education, training and experience the role needs.
+          Each person signs to confirm they understand it. Job descriptions are reviewed {{jd_review}}.
+        basis: [EU-CH2-2.3-jd, EU-CH2-principle, CFR-211.25b]
+      - p: >-
+          Together, the job descriptions leave no gaps or unexplained overlaps in GMP responsibilities, and
+          no one person holds so many responsibilities that quality is put at risk.
+        basis: [EU-CH2-2.3-gaps, EU-CH2-2.1-load]
+
+  - id: delegation
+    parent: general
+    title: Deputies and delegation
+    blocks:
+      - p: >-
+          Duties may be delegated only to a designated deputy qualified for them. Each delegation is
+          recorded in writing, with the duties delegated and the period it covers. Responsibility stays
+          with the person who delegates.
+        basis: [EU-CH2-2.3-deputies, P]
+
+  - id: signatures
+    parent: general
+    title: Signature list
+    blocks:
+      - p: "A signature list is kept: {{signature_list}}. No one signs a GMP record before they are on it."
+        basis: [EU-CH4-4.29-signatures, P]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Managers are trained in this procedure. People are trained for their duties before they take them on ({{sop:PE-01}}).
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

@@ -1,0 +1,158 @@
+# Complaints SOP (taxonomy EV-06), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/complaints.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+
+id: EV-06
+title: Complaints
+archetype: C
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a client receives, records, assesses and investigates complaints: suspected adverse events passed
+  to pharmacovigilance, falsification checked, quality defects investigated and reported, and trends
+  reviewed.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, complaints]
+rules: [complaints]
+requirements: [complaints]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} receives, records, assesses, investigates and closes
+          complaints about its products, so that every potential quality defect is found and acted on.
+        basis: [EU-CH8-8.5, CFR-211.198a-procedure, Q10-3.2.2-system]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}} and to every written or oral complaint about a product,
+          received {{intake|list}}.
+        basis: [CFR-211.198a-procedure, EU-CH8-8.5]
+      - p: >-
+          Suspected adverse events are passed to {{pv_contact}}. Recalls and the reporting of quality
+          defects to authorities follow {{sop:EV-07}} and {{sop:EV-08}}.
+        basis: [EU-CH8-8.7, CFR-211.198a-ade]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: CAPA, meaning: Corrective and preventive action}
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QP, meaning: Qualified Person, when: {eq: [rules.qp_site, true]}}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: independence
+    parent: general
+    title: Who handles complaints
+    blocks:
+      - p: >-
+          Complaints are assessed and investigated by trained QA staff who are independent of sales and
+          marketing.
+        basis: [EU-CH8-8.1-independent, P]
+      - p: >-
+          The QP who certified an affected batch is kept formally aware of every investigation,
+          risk-reducing action and recall that concerns it.
+        when: {eq: [rules.qp_site, true]}
+        basis: [EU-CH8-8.1-qp]
+
+  - id: classes
+    parent: general
+    title: Classification and deadlines
+    blocks:
+      - p: >-
+          Every complaint is recorded within {{log_deadline}} of receipt. A complaint that may be a
+          quality defect is classified by its risk, using quality risk management ({{sop:QS-03}}); the
+          class sets how quickly it is assessed and closed.
+        basis: [EU-CH8-8.10-qrm, C]
+      - table: {id: complaint_classes, from: complaint_classes, caption: Complaint classes}
+        basis: [C]
+
+  - id: investigation
+    parent: general
+    title: Investigation
+    blocks:
+      - p: "An investigation of a potential quality defect considers:"
+        basis: [EU-CH8-8.10-qrm, CFR-211.198a-review]
+      - bullets:
+          - "a sample, or the return, of the product from the complainant, and its evaluation"
+          - "the reference or retention samples of the batch"
+          - "the batch record, the certification record and the distribution records, where relevant"
+          - "other batches, and in some cases other products, that may be affected"
+          - "earlier complaints and quality defects that may show a recurring problem"
+          - "the root cause, or the most likely root cause"
+        basis: [EU-CH8-8.9-return, EU-CH8-8.9-samples, EU-CH8-8.11, EU-CH8-8.12, EU-CH8-8.16]
+      - p: Every decision and measure taken because of a quality defect is documented.
+        basis: [EU-CH8-8.14]
+
+  - id: trending
+    parent: general
+    title: Trending
+    blocks:
+      - p: >-
+          Complaints and quality defects are trended {{trend_frequency}} for recurring problems, and the
+          trends are reported to {{trend_forum|list}}.
+        basis: [EU-CH8-8.19, Q10-3.2.2-system]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: us_records
+    parent: general
+    title: Complaint files for US products
+    when: {eq: [rules.us, true]}
+    blocks:
+      - p: >-
+          Complaints about products for the US market are kept in a file for drug product complaints,
+          for at least one year after the product's expiry date or one year after the complaint was
+          received, whichever is longer.
+        basis: [CFR-211.198b-record, CFR-211.198b-retention]
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: >-
+          Everyone who may receive a complaint is trained to recognise and pass it on. Complaint handlers
+          and investigators are trained in this procedure before they handle complaints.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

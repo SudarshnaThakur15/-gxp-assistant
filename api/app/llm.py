@@ -51,15 +51,18 @@ def _rate_limit_details(error: RateLimitError) -> dict:
 
 
 def complete_json(system: str, user: str, schema: dict, name: str, *, max_output_tokens: int,
-                  max_wait_s: float = INTERACTIVE_MAX_WAIT_S) -> tuple[dict, dict]:
-    """Return (JSON constrained to `schema`, usage metadata). Raises on any unusable outcome."""
+                  max_wait_s: float = INTERACTIVE_MAX_WAIT_S, reasoning: str | None = None) -> tuple[dict, dict]:
+    """Return (JSON constrained to `schema`, usage metadata). Raises on any unusable outcome.
+    `reasoning` ("low", "medium", "high") sets the model's reasoning effort; None keeps the provider's default."""
     waited = 0.0
+    extra = {"reasoning_effort": reasoning} if reasoning else {}
     while True:
         try:
             response = _client().chat.completions.create(
                 model=MODEL,
                 temperature=0,
                 max_completion_tokens=max_output_tokens,
+                **extra,
                 messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
                 response_format={"type": "json_schema",
                                  "json_schema": {"name": name, "schema": schema, "strict": True}},

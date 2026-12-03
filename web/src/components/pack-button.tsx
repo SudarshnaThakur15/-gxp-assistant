@@ -29,11 +29,11 @@ export function PackButton({ deviation, chatId }: { deviation: string; chatId: s
       <p className="text-sm font-semibold text-strong">The assistant can help with the investigation instead</p>
       <p className="text-sm text-body">
         It can gather what the records say about {deviation}, earlier similar deviations with the causes and CAPAs people
-        documented, and what the procedures require. A QA Manager signs it off, and the investigator decides.
+        documented, and what the procedures require. A QP reviewer signs it off, and the investigator decides.
       </p>
       {error && <p className="rounded-lg bg-fail-bg px-3 py-2 text-sm text-fail-text">{error}</p>}
       <button type="button" onClick={prepare} disabled={busy}
-        className="flex w-fit items-center gap-2 rounded-lg bg-brand-action px-4 py-2 text-sm font-semibold text-white shadow-brand transition-transform active:scale-[0.97] disabled:cursor-wait disabled:opacity-60">
+        className="flex w-fit items-center gap-2 rounded-full action-primary px-4 py-2 text-sm font-semibold shadow-brand motion-safe:active:scale-[0.98] disabled:cursor-wait disabled:opacity-60">
         {busy && <Spinner className="h-3.5 w-3.5" />}
         {busy ? "Preparing the pack…" : `Prepare an investigation pack for ${deviation}`}
       </button>

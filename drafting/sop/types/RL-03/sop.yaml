@@ -1,0 +1,163 @@
+# Release and import certification of investigational products (taxonomy RL-03), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/imp-release.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+#
+# A status flow (archetype S): certified by a QP, then released by the sponsor for the authorised trial,
+# then shipped. Written for a sponsor, for a manufacturer or importer whose QP certifies, or both.
+
+id: RL-03
+title: Release and import certification of investigational products
+archetype: S
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How each batch of investigational product is certified by a Qualified Person and then released by the
+  sponsor for use in an authorised trial, how batches certified in the EU or EEA are verified before
+  supply to Great Britain, and how they are shipped to trial sites.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, imp-release]
+rules: [imp-release]
+requirements: [imp-release]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how no batch of investigational product is used in a trial until a
+          Qualified Person has certified it and it has been released for the authorised trial, and how
+          {{client}} then ships it to the trial sites.
+        basis: [IMP-8-release, ANX13-38, ANX13-43]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}} and to every batch of investigational product supplied to
+          trials in the EU or Great Britain. Labelling, returns and destruction follow {{sop:CT-01}}.
+        basis: [P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: EEA, meaning: European Economic Area, when: {eq: [answers.listed_imports, true]}}
+      - {term: IMP, meaning: Investigational medicinal product}
+      - {term: MIA(IMP), meaning: Manufacturing and import authorisation for investigational medicinal products, when: {eq: [answers.listed_imports, true]}}
+      - {term: QA, meaning: Quality assurance}
+      - {term: QP, meaning: Qualified Person}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: statuses
+    parent: general
+    title: Statuses of a batch
+    blocks:
+      - table:
+          id: statuses
+          caption: Statuses of a batch of investigational product
+          header: [Status, Meaning, Moved on by, Next status]
+          rows:
+            - cells: [Quarantine, Made or received and not yet certified., "{{role:R-QP}}, by certifying it", Certified or not certified]
+              when: {eq: [rules.qp_site, true]}
+            - cells: [Quarantine, Made or received and not yet certified., The QP of the manufacturer or importer, Certified]
+              when: {eq: [rules.qp_site, false]}
+            - cells: [Certified, "Certified by a QP, but not yet released for the trial.", "{{role:R-QA}}, by releasing it once the trial is authorised", Released for the trial]
+            - cells: [Released for the trial, It can be shipped to the authorised trial sites., "{{role:R-DIST}}", Shipped]
+        basis: [ANX13-43, IMP-8-release]
+      - p: >-
+          The batch stays under the sponsor's control until both steps are complete: certification by a QP,
+          and release by the sponsor for the authorised trial. Both are recorded in {{trial_file}}. Where the
+          sponsor gives the release to the manufacturer, the agreement between them sets out how
+          ({{sop:CT-03}}).
+        basis: [ANX13-43, IMP-8-delegated]
+      - p: >-
+          Where a batch is made and packaged at sites with different QPs, the sharing of their
+          responsibilities is set out in a document agreed by all of them.
+        when: {includes: [answers.markets, EU]}
+        basis: [IMP-8-shared]
+
+  - id: certification
+    parent: general
+    title: Certification
+    when: {eq: [rules.qp_site, true]}
+    blocks:
+      - p: >-
+          The QP assesses each batch on the information in its product specification file, taking account of
+          the principles of Annex 16 ({{sop:RL-02}}), and certifies it in {{qp_register}}. The register is
+          kept up to date as operations are carried out and stays available to the competent authority for
+          at least five years after the end of the last trial in which the batch was used.
+        when: {includes: [answers.markets, EU]}
+        basis: [IMP-8-psf, IMP-8-annex16, REG1569-12-register, REG1569-12-keep]
+      - p: >-
+          The QP certifies each batch in {{qp_register}}, taking account of the trial application and the
+          product specification file ({{sop:RL-02}}).
+        when: {all: [{includes: [answers.markets, GB]}, {not: {includes: [answers.markets, EU]}}]}
+        basis: [ANX13-38]
+
+  - id: listed
+    parent: general
+    title: Batches certified in the EU or EEA for trial sites in Great Britain
+    when: {eq: [answers.listed_imports, true]}
+    blocks:
+      - p: >-
+          A batch certified by a QP in the EU or EEA is not made available to a trial site in Great Britain
+          until the QP named on a UK MIA(IMP) has verified that certification, from written evidence, before
+          the first shipment of the batch. The trial must be authorised by the MHRA first. Written agreements
+          between the sponsor and the organisations involved set out their responsibilities.
+        basis: [MHRA-IMP-verify, MHRA-IMP-evidence, MHRA-IMP-agreements, MHRA-IMP-authorised]
+
+  - id: shipping
+    parent: general
+    title: Shipping
+    blocks:
+      - p: >-
+          Batches are shipped as the sponsor's shipping order instructs, only after the decoding arrangements
+          are available to the people responsible at the trial site. An inventory of every shipment, naming
+          each addressee, is kept, and batches are stored and transported under conditions that maintain
+          their quality and the security of the supply chain.
+        basis: [ANX13-44, ANX13-45, ANX13-46, IMP-8-storage]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: The people who release or ship investigational products are trained in this procedure.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

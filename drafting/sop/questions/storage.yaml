@@ -1,0 +1,40 @@
+# Questions for storage, stock rotation and status labelling (MA-02). Defaults are labelled with their class of evidence and
+# are NOT validated by a subject matter expert; policy defaults are only offered.
+
+questions:
+- id: sop_refs
+  layer: L3
+  group: Related procedures
+  text: Which of the client's procedures does this SOP hand work over to?
+  help: Leave a row empty if the procedure does not exist yet; it is then listed as a gap.
+  type: sop_refs
+  sop_types:
+    MA-01: Receipt, quarantine, sampling and release of materials
+    EV-01: Deviation management
+    EV-11: Temperature excursions in storage and transport
+  profile: sop_index
+  required: false
+- id: rotation
+  layer: L6
+  group: Stock rotation
+  text: How is stock rotated?
+  type: choice
+  options:
+    fefo: first expiry, first out
+    fifo: first in, first out, unless an earlier expiry date requires otherwise
+  policy: true
+  required: true
+  default:
+    value: fefo
+    class: P
+    note: Common practice.
+- id: retention
+  layer: L6
+  group: Records
+  text: How long are the records of this procedure kept?
+  type: text
+  required: true
+  default:
+    value: As set in the client's record retention procedure.
+    class: C
+    mode: apply

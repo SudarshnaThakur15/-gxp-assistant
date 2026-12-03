@@ -1,0 +1,110 @@
+# Batch record execution, line clearance, in-process controls and yields (taxonomy PR-01), knowledge pack v0.1.0. Built from public regulatory texts only;
+# every block names its basis (requirement IDs from requirements/batch-execution.yaml, or an evidence class).
+
+id: PR-01
+title: Batch record execution, line clearance, in-process controls and yields
+archetype: T
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How a batch is made to its issued batch record: line clearance and identification, recording at the time,
+  second-person checks, in-process controls, yields and reconciliation, and handling of anything unexpected.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved. Not a compliance-ready
+  document.
+numbering:
+  prefix: SOPD
+  digits: 3
+questions:
+- profile
+- batch-execution
+rules:
+- batch-execution
+requirements:
+- batch-execution
+procedure: procedure.json
+sections:
+- id: purpose
+  title: Purpose
+  blocks:
+  - p: >-
+      This procedure describes how {{client}} makes each batch to its approved batch record, so that every
+      step is done and recorded as instructed and any departure is caught.
+    basis:
+    - CH4-4.20
+    - CFR-211.100b
+- id: scope
+  title: Scope
+  blocks:
+  - p: >-
+      This procedure applies to the manufacture of batches at {{sites}}, from line clearance to the hand-over
+      of the completed batch record. Packaging operations also follow {{sop:PK-01}}.
+    basis:
+    - P
+- id: terms
+  title: Definitions, acronyms and related documents
+- id: acronyms
+  parent: terms
+  title: Acronyms
+  generate: acronyms
+  acronyms:
+  - term: QA
+    meaning: Quality assurance
+  - term: SOP
+    meaning: Standard operating procedure
+- id: references
+  parent: terms
+  title: Related documents
+  generate: references
+- id: general
+  title: General requirements
+- id: responsibilities
+  parent: general
+  title: Responsibilities
+  generate: responsibilities
+- id: rules
+  parent: general
+  title: Rules
+  blocks:
+  - p: >-
+      Before work starts, the area and equipment are checked clean and clear of anything from earlier work,
+      and every room, item of equipment and container is labelled with the product, strength and batch number.
+    basis:
+    - CH5-5.40
+    - CH5-5.12
+  - p: >-
+      Each step is done as the batch record instructs and recorded at the time ({{sop:DC-02}}). Each material
+      added is added by one person and checked by a second. In-process controls are done and recorded.
+    basis:
+    - CH4-4.20
+    - CFR-211.100b
+    - CFR-211.101d
+    - CH5-5.43
+    - CFR-211.110a-ipc
+  - p: >-
+      Yields are calculated at each stage set in the record and checked by a second person. A yield outside
+      its limits, or any other departure from the record, is recorded and approved in writing as a deviation
+      ({{sop:EV-01}}).
+    basis:
+    - CFR-211.103
+    - CH5-5.44
+    - CH5-5.15
+    - CFR-211.100b
+- id: records
+  parent: general
+  title: Records
+  generate: records
+- id: training
+  parent: general
+  title: Training
+  blocks:
+  - p: Operators and supervisors are trained in this procedure and in the batch records they work to.
+    basis:
+    - P
+- id: procedure
+  title: Procedure
+  generate: procedure
+  diagram: start
+- id: history
+  title: History of changes
+  generate: history

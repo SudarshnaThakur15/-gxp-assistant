@@ -1,0 +1,182 @@
+# Emergency unblinding and recall of investigational products (taxonomy CT-02), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/unblinding-recall.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries
+# `notice`.
+#
+# Written for a sponsor (rules.sponsor) or for a manufacturer or importer of trial products working
+# with the sponsor. The investigator is not instructed: the SOP sets out what the client provides and
+# what it does with an investigator's report.
+
+id: CT-02
+title: Emergency unblinding and recall of investigational products
+archetype: C
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How an investigator can unblind a participant's treatment in an emergency without revealing anyone
+  else's, how premature unblinding is reported and recorded, and how investigational products are
+  recalled from trial sites, with rapid unblinding where the recall needs it.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, unblinding-recall]
+rules: [unblinding-recall]
+requirements: [unblinding-recall]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}}, as sponsor, makes sure that an investigator can unblind a
+          participant's treatment in an emergency, and how investigational products are recalled from trial
+          sites, with rapid unblinding where a recall needs it.
+        when: {eq: [rules.sponsor, true]}
+        basis: [E6-2.11-emergency, E6-3.15.3-retrieval, EU-CH8-8.24-unblind]
+      - p: >-
+          This procedure describes how {{client}}, as a manufacturer of investigational medicinal products,
+          recalls them from trial sites in cooperation with the sponsor, with rapid unblinding where a recall
+          needs it.
+        when: {eq: [rules.sponsor, false]}
+        basis: [REG1569-14-recall, REG1569-14-unblind]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to {{sites}} and to the investigational products supplied to clinical
+          trials. Recalls of marketed products follow {{sop:EV-07}}.
+        basis: [P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: definitions
+    parent: terms
+    title: Definitions
+    when: {eq: [answers.blinded, true]}
+    generate: definitions
+    terms:
+      - Blinding
+      - Unblinding
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: FDA, meaning: US Food and Drug Administration, when: {all: [{includes: [answers.markets, US]}, {eq: [rules.sponsor, true]}]}}
+      - {term: IMP, meaning: Investigational medicinal product}
+      - {term: IRT, meaning: Interactive response technology, when: {all: [{eq: [rules.sponsor, true]}, {eq: [answers.blinded, true]}]}}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: blinding
+    parent: general
+    title: Blinding and emergency unblinding
+    when: {eq: [answers.blinded, true]}
+    blocks:
+      - p: >-
+          A process keeps the people the protocol names unaware of the treatment assignment, and prevents
+          and detects inappropriate unblinding.
+        when: {eq: [rules.sponsor, true]}
+        basis: [E6-3.15.2-d-i]
+      - p: >-
+          From the start of each trial, an investigator can unblind a participant's treatment in a medical
+          emergency, without undue delay, through {{code_break}}. Unblinding one participant does not reveal
+          the treatment assignment of the others.
+        when: {eq: [rules.sponsor, true]}
+        basis: [E6-2.11-emergency, E6-3.15.2-d-ii, IMP-6.4, ANX13-21]
+      - p: >-
+          The investigator documents any premature unblinding, including accidental unblinding and
+          unblinding after a serious adverse event, and explains it to {{client}} promptly. QA records it.
+          Where a treatment assignment is unblinded for safety reporting, the blind of the trial is protected.
+        when: {eq: [rules.sponsor, true]}
+        basis: [E6-2.11-report, E6-3.15.2-d-iii]
+      - p: >-
+          Blinded products can still be identified when necessary, including their batch numbers before
+          blinding, and quickly in an emergency.
+        when: {eq: [rules.sponsor, false]}
+        basis: [IMP-6.4, ANX13-21]
+      - p: >-
+          Written procedures describe how each randomisation code used for packaging is specified, generated,
+          tested, kept secure, distributed, handled and retained, and how the code-break mechanism works.
+        basis: [IMP-5.4-codes, ANX13-22]
+
+  - id: arrangements
+    parent: general
+    title: Recall arrangements
+    blocks:
+      - p: >-
+          The procedure for retrieving investigational products, and for documenting the retrieval, is agreed
+          between the sponsor and the manufacturer, and the investigators and monitors are told their part in
+          it. An inventory of every shipment, by trial site and country of destination, is kept in
+          {{distribution_system}}.
+        basis: [IMP-11.1, ANX13-49, IMP-11.1-inventory, REG1569-14-sites, EU-CH8-8.24-sites, E6-3.15.3-retrieval]
+      - p: >-
+          Complaints about a defect are recorded and investigated ({{sop:EV-06}}). Any defect that could lead
+          to a recall or an abnormal restriction on supply is reported to the sponsor and to the competent
+          authorities concerned.
+        when: {includes: [answers.markets, EU]}
+        basis: [REG1569-14-inform, REG1569-14-recall]
+      - p: >-
+          {{client}} makes sure that the supplier of each comparator or other medication used in its trials
+          tells it when a product it supplied needs recalling.
+        when: {all: [{includes: [answers.markets, GB]}, {eq: [rules.sponsor, true]}]}
+        basis: [ANX13-50]
+      - p: >-
+          Where an investigational product or a comparator is an authorised medicinal product, a quality
+          defect that could concern it is also passed to its marketing authorisation holder.
+        when: {eq: [answers.authorised_products, true]}
+        basis: [EU-CH8-8.24-mah]
+
+  - id: us_discontinuation
+    parent: general
+    title: Discontinuing a US investigation
+    when: {all: [{includes: [answers.markets, US]}, {eq: [rules.sponsor, true]}]}
+    blocks:
+      - p: >-
+          Where {{client}} determines that an investigational drug presents an unreasonable and significant
+          risk to subjects, it discontinues the investigations that present the risk as soon as possible, and
+          no later than 5 working days after that determination. It notifies FDA, every institutional review
+          board and every investigator who has taken part, makes sure all remaining stock is returned or
+          otherwise disposed of ({{sop:CT-01}}), and sends FDA a full report of its actions.
+        basis: [CFR-312.56d, CFR-312.56d-time]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: Members of the recall team, QA and clinical supply staff are trained in this procedure.
+        basis: [P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

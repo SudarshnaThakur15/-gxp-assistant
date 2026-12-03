@@ -1,0 +1,92 @@
+# Requirements for analytical method validation, verification and transfer (LB-02). One quote each,
+# word for word from the source (pack_check verifies every quote against the corpus copy). `class`:
+# U universal, R regime-specific.
+
+requirements:
+  - id: Q2-objective
+    source: ICH-Q2R2
+    locator: "1.1"
+    quote: >-
+      The objective of validation of an analytical procedure is to demonstrate that the analytical procedure
+      is fit for the intended purpose.
+    class: U
+  - id: Q2-protocol
+    source: ICH-Q2R2
+    locator: "2.1"
+    quote: >-
+      Prior to the validation study, a validation protocol should be generated. The protocol should contain
+      information about the intended purpose of the analytical procedure, the performance characteristics
+      to be validated and the associated criteria.
+    class: U
+  - id: Q2-revalidation
+    source: ICH-Q2R2
+    locator: "2.2"
+    quote: >-
+      Changes may be required during the lifecycle of a validated analytical procedure. In such cases,
+      partial or full revalidation may be required.
+    class: U
+  - id: Q14-atp
+    source: ICH-Q14
+    locator: "2.1"
+    quote: >-
+      The anticipated performance criteria for relevant performance characteristics should be documented in
+      an analytical target profile (ATP).
+    class: U
+    applies_when: {eq: [answers.develops_methods, true]}
+  - id: EU-CH6-6.15
+    source: EU-GMP-CH6
+    locator: "6.15"
+    quote: >-
+      Testing methods should be validated. A laboratory that is using a testing method and which did not
+      perform the original validation, should verify the appropriateness of the testing method.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.37
+    source: EU-GMP-CH6
+    locator: "6.37"
+    quote: >-
+      Prior to transferring a test method, the transferring site should verify that the test method(s) comply
+      with those as described in the Marketing Authorisation or the relevant technical dossier.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.38
+    source: EU-GMP-CH6
+    locator: "6.38"
+    quote: >-
+      The transfer of testing methods from one laboratory (transferring laboratory) to another laboratory
+      (receiving laboratory) should be described in a detailed protocol.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: EU-CH6-6.40
+    source: EU-GMP-CH6
+    locator: "6.40"
+    quote: >-
+      Deviations from the protocol should be investigated prior to closure of the technical transfer process.
+      The technical transfer report should document the comparative outcome of the process and should
+      identify areas requiring further test method revalidation, if applicable.
+    class: R
+    applies_when: {includes_any: [answers.markets, [EU, GB]]}
+  - id: CFR-211.165e
+    source: US-CFR-211
+    locator: "211.165(e)"
+    quote: >-
+      The accuracy, sensitivity, specificity, and reproducibility of test methods employed by the firm shall
+      be established and documented.
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.194a2
+    source: US-CFR-211
+    locator: "211.194(a)(2)"
+    quote: The suitability of all testing methods used shall be verified under actual conditions of
+    class: R
+    applies_when: {includes: [answers.markets, US]}
+  - id: CFR-211.194b
+    source: US-CFR-211
+    locator: "211.194(b)"
+    quote: >-
+      Complete records shall be maintained of any modification of an established method employed in testing.
+      Such records shall include the reason for the modification and data to verify that the modification
+      produced results that are at least as accurate and reliable for the material being tested as the
+      established method.
+    class: R
+    applies_when: {includes: [answers.markets, US]}

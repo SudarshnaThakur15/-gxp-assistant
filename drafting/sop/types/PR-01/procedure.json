@@ -1,0 +1,243 @@
+{
+ "schema": "gxp.procedure/v1",
+ "id": "PR-01.batch-execution",
+ "version": "0.1.0",
+ "sop_type": "PR-01",
+ "title": "Batch record execution, line clearance, in-process controls and yields",
+ "note": "The task archetype (T): line clearance, execute and record, second-person checks, in-process controls, yields, hand over for review.",
+ "lanes": [
+  {
+   "id": "op",
+   "role": "R-DOER",
+   "duties": "Carries out and records each step at the time.",
+   "basis": [
+    "CFR-211.100b"
+   ]
+  },
+  {
+   "id": "chk",
+   "role": "R-VERIFIER",
+   "duties": "Checks material additions, critical steps and yield calculations.",
+   "basis": [
+    "CFR-211.101d",
+    "CFR-211.103"
+   ]
+  },
+  {
+   "id": "sup",
+   "role": "R-PROD",
+   "duties": "Clears the line, handles departures and hands the completed record to QA.",
+   "basis": [
+    "CH5-5.40",
+    "CH5-5.15"
+   ]
+  }
+ ],
+ "phases": [
+  {
+   "id": "start",
+   "title": "Start-up"
+  },
+  {
+   "id": "make",
+   "title": "Manufacture"
+  },
+  {
+   "id": "finish",
+   "title": "Completion"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "bx.start",
+   "kind": "start",
+   "label": "Batch to make",
+   "lane": "sup",
+   "phase": "start",
+   "text": "A batch is scheduled and its batch record has been issued",
+   "basis": [
+    "CH4-4.20"
+   ]
+  },
+  {
+   "id": "bx.clear",
+   "kind": "task",
+   "label": "Clear and label the line",
+   "lane": "sup",
+   "phase": "start",
+   "text": "Check the area and equipment are clean and clear of earlier materials and documents, label them with the product and batch, and record the line clearance.",
+   "records": [
+    "Line clearance record"
+   ],
+   "basis": [
+    "CH5-5.40",
+    "CH5-5.12"
+   ]
+  },
+  {
+   "id": "bx.do",
+   "kind": "task",
+   "label": "Do and record each step",
+   "lane": "op",
+   "phase": "make",
+   "text": "Carry out each step as the batch record instructs, record it at the time, and have each material addition checked.",
+   "records": [
+    "Batch record entries"
+   ],
+   "basis": [
+    "CFR-211.100b",
+    "CH4-4.20"
+   ]
+  },
+  {
+   "id": "bx.verify",
+   "kind": "task",
+   "label": "Check additions",
+   "lane": "chk",
+   "phase": "make",
+   "text": "Check each material added and each critical step, and sign the record.",
+   "basis": [
+    "CFR-211.101d"
+   ]
+  },
+  {
+   "id": "bx.ipc",
+   "kind": "decision",
+   "label": "Within limits?",
+   "lane": "op",
+   "phase": "make",
+   "text": "Carry out the in-process controls, record the results, and decide whether they are within limits.",
+   "outcomes": [
+    {
+     "id": "yes",
+     "label": "Yes"
+    },
+    {
+     "id": "no",
+     "label": "No"
+    }
+   ],
+   "records": [
+    "In-process control results"
+   ],
+   "basis": [
+    "CH5-5.43",
+    "CFR-211.110a-ipc"
+   ]
+  },
+  {
+   "id": "bx.dev",
+   "kind": "subprocess",
+   "label": "Raise a deviation",
+   "lane": "sup",
+   "phase": "make",
+   "calls": [
+    "EV-01"
+   ],
+   "text": "Stop where needed, and record the departure as a deviation for written approval ({{sop:EV-01}}).",
+   "basis": [
+    "CH5-5.15",
+    "CFR-211.100b"
+   ]
+  },
+  {
+   "id": "bx.yield",
+   "kind": "task",
+   "label": "Calculate the yield",
+   "lane": "chk",
+   "phase": "finish",
+   "text": "Calculate the actual and theoretical yields, check them against their limits, and record any departure as a deviation.",
+   "records": [
+    "Yield calculation"
+   ],
+   "basis": [
+    "CFR-211.103",
+    "CH5-5.44"
+   ]
+  },
+  {
+   "id": "bx.handover",
+   "kind": "subprocess",
+   "label": "Hand over the record",
+   "lane": "sup",
+   "phase": "finish",
+   "calls": [
+    "RL-01"
+   ],
+   "text": "Check the batch record is complete and hand it over for review ({{sop:RL-01}}).",
+   "basis": [
+    "CH4-4.20"
+   ]
+  },
+  {
+   "id": "bx.end",
+   "kind": "end",
+   "label": "Batch completed",
+   "lane": "sup",
+   "phase": "finish",
+   "text": "The batch is made and its record handed over",
+   "basis": [
+    "CH4-4.20"
+   ]
+  }
+ ],
+ "edges": [
+  {
+   "id": "e01",
+   "from": "bx.start",
+   "to": "bx.clear",
+   "kind": "sequence"
+  },
+  {
+   "id": "e02",
+   "from": "bx.clear",
+   "to": "bx.do",
+   "kind": "sequence"
+  },
+  {
+   "id": "e03",
+   "from": "bx.do",
+   "to": "bx.verify",
+   "kind": "sequence"
+  },
+  {
+   "id": "e04",
+   "from": "bx.verify",
+   "to": "bx.ipc",
+   "kind": "sequence"
+  },
+  {
+   "id": "e05",
+   "from": "bx.ipc",
+   "to": "bx.yield",
+   "kind": "outcome",
+   "outcome": "yes"
+  },
+  {
+   "id": "e06",
+   "from": "bx.ipc",
+   "to": "bx.dev",
+   "kind": "outcome",
+   "outcome": "no"
+  },
+  {
+   "id": "e07",
+   "from": "bx.dev",
+   "to": "bx.yield",
+   "kind": "sequence"
+  },
+  {
+   "id": "e08",
+   "from": "bx.yield",
+   "to": "bx.handover",
+   "kind": "sequence"
+  },
+  {
+   "id": "e09",
+   "from": "bx.handover",
+   "to": "bx.end",
+   "kind": "sequence"
+  }
+ ],
+ "routes": []
+}

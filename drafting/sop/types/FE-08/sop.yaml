@@ -1,0 +1,137 @@
+# Computerised systems (taxonomy FE-08), knowledge pack v0.1.0.
+#
+# Built from public regulatory texts only. Every block names its basis (requirement IDs from
+# requirements/computerised.yaml, or an evidence class). Placeholders as in QS-03. Status stays
+# `sme_review` until a subject matter expert approves the pack; until then every draft carries `notice`.
+
+id: FE-08
+title: Computerised systems
+archetype: L
+version: "0.1.0"
+status: sme_review
+summary: >-
+  How computerised systems used for GMP are specified, validated and released for use, then kept in a
+  validated state: access, audit-trail review, back-up and restore, change, incidents, periodic evaluation,
+  business continuity, electronic signatures and archiving, until they are retired.
+notice: >-
+  Draft for consultant review: generated from a knowledge pack that is not yet SME-approved.
+  Not a compliance-ready document.
+numbering: {prefix: SOPD, digits: 3}
+questions: [profile, computerised]
+rules: [computerised]
+requirements: [computerised]
+procedure: procedure.json
+
+sections:
+  - id: purpose
+    title: Purpose
+    blocks:
+      - p: >-
+          This procedure describes how {{client}} makes sure that each computerised system used for GMP is fit
+          for its purpose, validated, and kept in a validated state throughout its life, and that the records it
+          holds stay complete, secure and retrievable.
+        basis: [ANX11-principle, ANX11-11, CFR-11.10a]
+
+  - id: scope
+    title: Scope
+    blocks:
+      - p: >-
+          This procedure applies to every computerised system used for GMP activities at {{sites}}, including its
+          IT infrastructure and the systems run for {{client}} by suppliers.
+        when: {eq: [answers.computerised_systems, true]}
+        basis: [ANX11-principle, ANX11-3.1]
+      - p: >-
+          {{client}} uses no computerised system for GMP activities today. This procedure applies to any it
+          introduces.
+        when: {eq: [answers.computerised_systems, false]}
+        basis: [P]
+
+  - id: terms
+    title: Definitions, acronyms and related documents
+
+  - id: acronyms
+    parent: terms
+    title: Acronyms
+    generate: acronyms
+    acronyms:
+      - {term: GMP, meaning: Good manufacturing practice}
+      - {term: IT, meaning: Information technology}
+      - {term: QA, meaning: Quality assurance}
+      - {term: SOP, meaning: Standard operating procedure}
+      - {term: URS, meaning: User requirements specification}
+
+  - id: references
+    parent: terms
+    title: Related documents
+    generate: references
+
+  - id: general
+    title: General requirements
+
+  - id: responsibilities
+    parent: general
+    title: Responsibilities
+    generate: responsibilities
+
+  - id: operation
+    parent: general
+    title: Controls in use
+    blocks:
+      - p: >-
+          Access to each system is restricted to authorised people by physical and logical controls, and every
+          grant, change and removal of access is authorised and recorded.
+        basis: [ANX11-12, ANX11-12.3, CFR-11.10d, CFR-211.68b]
+      - p: >-
+          Critical data entered by hand are checked for accuracy by a second person or by validated electronic
+          means, and data passed to or from a system are checked as its validation sets out.
+        basis: [ANX11-6, CFR-211.68b]
+      - p: >-
+          Audit trails record who created, changed or deleted GMP data, when, and why, without obscuring what
+          was there before. They are reviewed {{audit_trail_review}}.
+        basis: [ANX11-9, CFR-11.10e, FDA-DI-audit-review]
+      - p: >-
+          Data are backed up regularly, and restoring them is tested {{restore_test}}.
+        basis: [ANX11-7.2, CFR-211.68b-backup]
+      - p: >-
+          Changes to a system, including its configuration, are made only through change control
+          ({{sop:EV-04}}). Incidents, not only failures and data errors, are reported and assessed, and the root
+          cause of a critical incident is the basis of its CAPA ({{sop:EV-12}}).
+        basis: [ANX11-10, ANX11-13]
+      - p: >-
+          Each system that supports a critical process has a documented and tested way to continue that process
+          if the system breaks down.
+        basis: [ANX11-16]
+      - p: >-
+          Electronic signatures are unique to one person, never reused or reassigned, permanently linked to
+          their record with the date and time they were applied, and carry the same weight as a handwritten
+          signature. Staff sign a statement that they are accountable for what they sign electronically.
+        when: {eq: [answers.e_signatures, true]}
+        basis: [ANX11-14, CFR-11.70-100, CFR-11.100a, CFR-11.10i-j]
+      - p: >-
+          Where a system records batch certification, only Qualified Persons can certify a batch, and the system
+          identifies and records the person who certified it.
+        when: {eq: [answers.qp_certification, true]}
+        basis: [ANX11-15]
+
+  - id: records
+    parent: general
+    title: Records
+    generate: records
+
+  - id: training
+    parent: general
+    title: Training
+    blocks:
+      - p: >-
+          The people who specify, validate, administer or use a computerised system are trained for their tasks
+          on it before they are given access ({{sop:PE-01}}).
+        basis: [CFR-11.10i-j, P]
+
+  - id: procedure
+    title: Procedure
+    generate: procedure
+    diagram: start
+
+  - id: history
+    title: History of changes
+    generate: history

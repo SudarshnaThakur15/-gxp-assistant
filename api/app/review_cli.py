@@ -1,10 +1,10 @@
 """QA review and electronic signature from the command line.
 
-    uv run python -m app.review_cli set-password qa-manager     # prompts; never pass a password as an argument
-    uv run python -m app.review_cli queue qa-manager
-    uv run python -m app.review_cli sign 131 --as qa-manager --approve
-    uv run python -m app.review_cli sign 131 --as qa-manager --reject --reason "Cites the wrong section"
-    uv run python -m app.review_cli status 131 --as qa-analyst-a
+    uv run python -m app.review_cli set-password qp-reviewer     # prompts; never pass a password as an argument
+    uv run python -m app.review_cli queue qp-reviewer
+    uv run python -m app.review_cli sign 131 --as qp-reviewer --approve
+    uv run python -m app.review_cli sign 131 --as qp-reviewer --reject --reason "Cites the wrong section"
+    uv run python -m app.review_cli status 131 --as consultant-halcyra
 
 Passwords are read with a hidden prompt and stored only as a scrypt hash.
 """
@@ -33,7 +33,9 @@ def cmd_set_password(user: str) -> None:
     if getpass.getpass("Repeat it: ") != password:
         sys.exit("Refused: the two entries differ.")
     with connect() as conn:
-        updated = conn.execute("UPDATE users SET signing_password_hash = %s WHERE id = %s AND can_sign",
+        # signers, and any PQP staff member who signs knowledge pack decisions as an SME
+        updated = conn.execute("UPDATE users SET signing_password_hash = %s WHERE id = %s "
+                               "AND (can_sign OR (tenant_id = 'pqp' AND role <> 'auditor'))",
                                (hash_password(password), user)).rowcount
         if not updated:
             sys.exit(f"Refused: {user} does not exist or may not sign.")

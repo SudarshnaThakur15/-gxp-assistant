@@ -1,0 +1,32 @@
+# Decision tables for release and import certification of investigational products (RL-03). Hit
+# policy and outputs as in qrm.yaml. Tables run in order: the first sets the flags the others read.
+
+tables:
+  - id: D-IR.role
+    hit_policy: collect
+    rules:
+      - when: {}
+        then: {set: {sponsor: false, qp_site: false}}
+        basis: Defaults; the rows below replace them where they apply (a later row wins)
+      - when: {includes: [answers.org_types, virtual_sponsor]}
+        then: {set: {sponsor: true}}
+        basis: The client sponsors trials and releases certified batches for use in them (Annex 13 43)
+      - when: {all: [{includes_any: [answers.markets, [EU, GB]]}, {eq: [answers.qp_certification, true]}]}
+        then: {set: {qp_site: true}}
+        basis: The client's own QP certifies investigational product batches
+
+  - id: D-01.references
+    hit_policy: collect
+    rules:
+      - when: {includes: [answers.markets, EU]}
+        then: {cite: [EU-GMP-IMP]}
+        basis: The Commission's IMP guidelines, section 8 (release of batches)
+      - when: {all: [{includes: [answers.markets, EU]}, {eq: [rules.qp_site, true]}]}
+        then: {cite: [EU-REG-2017-1569]}
+        basis: Regulation (EU) 2017/1569 Article 12 (the QP's register)
+      - when: {includes: [answers.markets, GB]}
+        then: {cite: [EU-GMP-ANX13]}
+        basis: Annex 13 (2010) 38 to 46, still applied to investigational products in Great Britain
+      - when: {all: [{includes: [answers.markets, GB]}, {eq: [answers.listed_imports, true]}]}
+        then: {cite: [MHRA-IMP-IMPORT]}
+        basis: MHRA guidance on importing investigational products from listed countries
