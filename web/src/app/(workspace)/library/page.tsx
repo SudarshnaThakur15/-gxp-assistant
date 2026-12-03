@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import { Route, ShieldCheck } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -28,12 +28,18 @@ async function Packs() {
   const next = entries.find((e) => e.regions.some((r) => e.status[r] === "in_review"));
   return (
     <>
-      <LibraryHeader title="Knowledge packs" actions={next && (
-        <Link href={`/library/${next.id}`} className={btn.primary}>
-          <ShieldCheck aria-hidden="true" className="size-[18px]" strokeWidth={1.75} />
-          Start reviewing
+      <LibraryHeader title="Knowledge packs" actions={<>
+        <Link href="/how-it-works?tab=pack" className={btn.secondary}>
+          <Route aria-hidden="true" className="size-[18px]" strokeWidth={1.75} />
+          How a pack is approved
         </Link>
-      )}>
+        {next && (
+          <Link href={`/library/${next.id}`} className={btn.primary}>
+            <ShieldCheck aria-hidden="true" className="size-[18px]" strokeWidth={1.75} />
+            Start reviewing
+          </Link>
+        )}
+      </>}>
         {INTRO}
       </LibraryHeader>
       <Summary entries={entries} />

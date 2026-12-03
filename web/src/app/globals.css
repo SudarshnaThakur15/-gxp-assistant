@@ -25,6 +25,7 @@
   --color-pqp-violet: #8c4aee;
   --color-pqp-blue: #0175d4;
   --color-pqp-sky: #4ac1ee;
+  --color-violet-soft: #efe6fd;
 
   --color-ink: #000e3c;
   --color-ink-2: #0a2a66;
@@ -217,6 +218,43 @@ details[open] > .disclosure-summary .disclosure-chevron {
   .workspace-mobile-panel {
     transition: none;
   }
+}
+
+/* The lifecycle walkthrough sits on a navy stage, the navigation's colour, so its light lanes and lit route
+   stand out. Only the ground is dark: lanes, steps and text keep the page's own colours. `--wire` is an
+   arrow grey that reads both on the lanes and on the navy between them. */
+.flow-stage {
+  --wire: #7f93b8;
+  background: radial-gradient(70rem 24rem at 50% -6rem, #0b2a63 0%, transparent 70%), var(--color-nav);
+}
+
+/* A step still to come is a ghost on the navy: light text on a faint glass box, its chips the same. */
+.flow-stage .ghost :is(.text-strong, .text-muted) {
+  color: var(--color-nav-muted);
+}
+
+.flow-stage .ghost .text-muted {
+  opacity: 0.8;
+}
+
+.flow-stage .ghost span:is(.rounded-md) {
+  background: rgb(255 255 255 / 0.1) !important;
+  border-color: rgb(255 255 255 / 0.14);
+}
+
+/* The arrow a lifecycle walkthrough is about to take marches towards the next step. */
+.wire-live {
+  stroke-dasharray: 7 5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wire-live {
+    animation: march 0.7s linear infinite;
+  }
+}
+
+@keyframes march {
+  to { stroke-dashoffset: -12; }
 }
 
 @keyframes fade-in {

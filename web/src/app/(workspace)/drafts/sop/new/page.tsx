@@ -58,7 +58,8 @@ async function NewSopDraft({ searchParams }: { searchParams: PageProps<"/drafts/
       <PageHeader eyebrow={client.name} title={original ? `Revise ${original.number}` : `${sopType.title} SOP`}>
         {original
           ? `Change the answers for version ${original.version + 1}; the reviewer's reason is shown below.`
-          : "Answer with the client's facts and decisions. The procedure text comes from the approved template; AI writes none of it."}
+          : <>Answer with the client&apos;s facts and decisions. The procedure text comes from the approved template; AI writes none of it.{" "}
+            <Link href="/how-it-works?tab=sop" className="font-medium text-brand-text underline underline-offset-2">How an SOP is made <LinkArrow /></Link></>}
       </PageHeader>
       {original?.review?.reason && (
         <div className="rounded-xl border border-line bg-card p-4 text-sm text-body">

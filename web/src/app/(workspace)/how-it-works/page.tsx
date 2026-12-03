@@ -2,18 +2,64 @@ import Link from "next/link";
 import { Suspense } from "react";
 
 import { LinkArrow } from "@/components/icons";
+import { LifecycleFlow } from "@/components/lifecycle-flow";
 import { ByBadge, Card, ErrorNote, PageHeader, Skeleton } from "@/components/ui";
 import { getAssurance, settle } from "@/lib/api";
+import { LIFECYCLES } from "@/lib/lifecycles";
 
-export default function HowItWorksPage() {
+const TABS = [{ id: "question", label: "Answering a question" }, ...LIFECYCLES.map((l) => ({ id: l.id, label: l.tab }))];
+
+export default function HowItWorksPage(props: PageProps<"/how-it-works">) {
   return (
     <>
-      <PageHeader eyebrow="How a question is handled" title="What happens to a question, step by step.">
-        Every question passes the same seven steps. The AI writes the draft in one; the rest is ordinary code. Counts are live from the audit trail.
+      <PageHeader title="How it works">
+        Who does each step, from a question to its answer and from a request to a signed document. The AI is used in only a few steps; everything else is fixed rules, and every decision that matters is a person&apos;s.
       </PageHeader>
       <Suspense fallback={<Skeleton lines={7} />}>
-        <Gates />
+        <Views searchParams={props.searchParams} />
       </Suspense>
+    </>
+  );
+}
+
+// The question's seven steps, or one document lifecycle, chosen by the tab in the address.
+async function Views({ searchParams }: { searchParams: PageProps<"/how-it-works">["searchParams"] }) {
+  const sp = await searchParams;
+  const flow = LIFECYCLES.find((l) => l.id === sp.tab);
+  return (
+    <>
+      <nav aria-label="How it works views" className="flex gap-x-6 overflow-x-auto border-b border-line">
+        {TABS.map((t) => {
+          const on = flow ? flow.id === t.id : t.id === "question";
+          return (
+            <Link key={t.id} href={t.id === "question" ? "/how-it-works" : `/how-it-works?tab=${t.id}`} aria-current={on ? "page" : undefined} scroll={false}
+              className={`-mb-px inline-flex h-11 shrink-0 items-center border-b-2 px-0.5 text-sm ${on
+                ? "border-brand font-semibold text-brand-text" : "border-transparent font-medium text-muted hover:text-strong"}`}>
+              {t.label}
+            </Link>
+          );
+        })}
+      </nav>
+      {flow ? (
+        <section className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <h2>{flow.title}</h2>
+            <p className="max-w-3xl text-muted">{flow.summary}</p>
+          </div>
+          <LifecycleFlow key={flow.id} flow={flow} />
+          <p className="text-xs text-faint">Status on 2 December 2026. Steps marked planned are not built yet; dashed arrows go back to an earlier step.</p>
+        </section>
+      ) : (
+        <section className="flex flex-col gap-4">
+          <div className="flex flex-col gap-1.5">
+            <h2>What happens to a question, step by step</h2>
+            <p className="max-w-3xl text-muted">Every question passes the same seven steps. The AI writes the draft in one; the rest is ordinary code. Counts are live from the audit trail.</p>
+          </div>
+          <Suspense fallback={<Skeleton lines={7} />}>
+            <Gates />
+          </Suspense>
+        </section>
+      )}
     </>
   );
 }
