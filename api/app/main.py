@@ -721,6 +721,12 @@ class AuditChecklist(BaseModel):
     auditee: str = Field(default="", max_length=200)
     site: str = Field(default="", max_length=300)
     reference: str = Field(default="", max_length=60)
+    start: str = Field(default="", max_length=10)
+    end: str = Field(default="", max_length=10)
+    mode: str = Field(default="Onsite", max_length=20)
+    lead: str = Field(default="", max_length=120)
+    auditors: str = Field(default="", max_length=300)
+    contact: str = Field(default="", max_length=200)
 
 
 @app.post("/audits/checklist")
@@ -730,7 +736,9 @@ def audits_checklist(req: AuditChecklist) -> Response:
         try:
             name, data = audits.checklist_file(conn, req.persona, site_type=req.site_type, markets=req.markets,
                                                areas=req.areas, qp_certification=req.qp_certification, client=req.client,
-                                               auditee=req.auditee, site=req.site, reference=req.reference)
+                                               auditee=req.auditee, site=req.site, reference=req.reference,
+                                               fields={"start": req.start, "end": req.end, "mode": req.mode, "lead": req.lead,
+                                                       "auditors": req.auditors, "contact": req.contact})
         except drafting.DraftRefused as e:
             raise _drafting_error(e) from e
     return Response(data, media_type=audits.XLSX, headers={"content-disposition": f'attachment; filename="{name}"'})
@@ -756,12 +764,7 @@ def audits_report(req: AuditReport) -> Response:
 
 
 class AuditPlan(AuditChecklist):
-    start: str = Field(max_length=10)
-    end: str = Field(default="", max_length=10)
-    mode: str = Field(default="Onsite", max_length=20)
-    lead: str = Field(default="", max_length=120)
-    auditors: str = Field(default="", max_length=300)
-    contact: str = Field(default="", max_length=200)
+    start: str = Field(max_length=10)   # the plan needs its first day
 
 
 @app.post("/audits/plan")

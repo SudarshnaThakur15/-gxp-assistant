@@ -241,7 +241,7 @@ export function AuditTool({ options }: { options: AuditOptions }) {
             Download audit plan
           </button>
           <button type="button" className={btn.secondary} disabled={busy !== null || !markets.length || !areas.length}
-            onClick={() => run("checklist", "/audits/checklist", json(audit), "The checklist could not be made.", "audit checklist.xlsx",
+            onClick={() => run("checklist", "/audits/checklist", json({ ...audit, start, end, mode, lead, auditors, contact }), "The checklist could not be made.", "audit checklist.xlsx",
               () => "Downloaded the checklist. Grade every row during the audit, then upload it below.")}>
             {spin("checklist")} {busy === "checklist" ? "Making the checklist…" : "Download checklist"}
           </button>

@@ -55,13 +55,16 @@ def options(conn: psycopg.Connection, persona_id: str) -> dict:
 
 
 def checklist_file(conn: psycopg.Connection, persona_id: str, *, site_type: str, markets: list[str], areas: list[str],
-                   qp_certification: bool, client: str, auditee: str, site: str, reference: str) -> tuple[str, bytes]:
+                   qp_certification: bool, client: str, auditee: str, site: str, reference: str,
+                   fields: dict | None = None) -> tuple[str, bytes]:
+    """`fields` are the audit details typed on the page (dates, mode, team), copied onto the Audit sheet."""
     _drafter(conn, persona_id)
     try:
         content = scope.build(site_type, markets, areas or None, qp_certification=qp_certification)
     except scope.ScopeError as e:
         raise DraftRefused("invalid", str(e)) from e
-    data = checklist.build(_with_approvals(conn, content), client=client, auditee=auditee, site=site, reference=reference)
+    data = checklist.build(_with_approvals(conn, content), client=client, auditee=auditee, site=site, reference=reference,
+                           fields={k: v for k, v in (fields or {}).items() if v})
     stem = re.sub(r"[^\w .()-]+", "", reference or auditee or content["site_type_title"]).strip()[:60] or "audit"
     return f"{stem} audit checklist.xlsx", data
 
